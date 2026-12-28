@@ -1,0 +1,169 @@
+export interface MediaAsset {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  sourceNote: string;
+}
+
+/**
+ * Centralized registry of verified Chate photography stored in /public/images.
+ */
+export const MEDIA_ASSETS = {
+  chateLogo: {
+    src: "/images/chate-logo.png",
+    alt: "Chate Residential School & Jr. College official logo",
+    width: 208,
+    height: 110,
+    sourceNote: "Provided official Chate oval brand logo",
+  },
+  homeHeroStudents: {
+    src: "/images/home-hero-students-campus.png",
+    alt: "Students of Chate Residential School & Jr. College in school uniform standing outside the campus building",
+    width: 1672,
+    height: 941,
+    sourceNote: "Provided standalone campus & students reference photograph",
+  },
+  academicsClassroom: {
+    src: "/images/academics-classroom-study.jpg",
+    alt: "Chate students writing attentively in a bright classroom with bookshelves in the background",
+    width: 1137,
+    height: 424,
+    sourceNote: "Extracted from attached high-resolution Academics reference",
+  },
+  academicsFaculty: {
+    src: "/images/academics-faculty-mentoring.jpg",
+    alt: "Faculty member teaching and guiding seated students in a Chate classroom",
+    width: 366,
+    height: 184,
+    sourceNote: "Extracted from attached high-resolution Academics reference",
+  },
+  campusBuilding: {
+    src: "/images/chate-campus-building.jpg",
+    alt: "Exterior facade of Chate Residential School & Jr. College campus building surrounded by greenery",
+    width: 460,
+    height: 162,
+    sourceNote: "Extracted from attached high-resolution Academics reference",
+  },
+  campusSportsField: {
+    src: "/images/chate-sports-football.jpg",
+    alt: "Students playing football on the green campus sports ground at Chate Residential School",
+    width: 1595,
+    height: 986,
+    sourceNote: "Provided high-resolution campus sports ground photograph",
+  },
+  admissionsCounselling: {
+    src: "/images/admissions-counselling.jpg",
+    alt: "Admission guidance conversation with a student on the Chate campus",
+    width: 326,
+    height: 105,
+    sourceNote: "Extracted from attached Admissions reference mockup",
+  },
+  // Official provided Chate Residential Campus photographs
+  chateCampusAerial: {
+    src: "/images/chate-campus-aerial.webp",
+    alt: "Aerial view of the Chate Residential Campus building, landscaped green courtyard, and academic wings",
+    width: 1600,
+    height: 900,
+    sourceNote: "Provided official Chate campus aerial asset (CRC-1.webp)",
+  },
+  chateCampusCourtyard: {
+    src: "/images/chate-campus-courtyard.webp",
+    alt: "Full aerial perspective of Chate Residential Campus central green lawn surrounded by residential and academic blocks",
+    width: 1170,
+    height: 1344,
+    sourceNote: "Provided official Chate campus asset (schools open full.webp)",
+  },
+  chateHostelRoom: {
+    src: "/images/chate-hostel-room.webp",
+    alt: "Clean, sunlit residential hostel dormitory room with bunk beds, crisp linens, and personal lockers",
+    width: 1600,
+    height: 900,
+    sourceNote: "Provided official Chate hostel asset (hostel-room.webp)",
+  },
+  chateHostelStudy: {
+    src: "/images/chate-hostel-study.webp",
+    alt: "Residential students wearing Chate uniforms studying quietly inside the supervised hostel wing",
+    width: 1600,
+    height: 1068,
+    sourceNote: "Provided official Chate hostel study photograph (DSC2341-scaled.webp)",
+  },
+  chateRegularTests: {
+    src: "/images/chate-regular-tests.webp",
+    alt: "Chate students attentively writing scheduled academic assessments in a spacious classroom",
+    width: 1535,
+    height: 1024,
+    sourceNote: "Provided official Chate assessment photograph (Regular-Tests.webp)",
+  },
+  chatePersonalMentoring: {
+    src: "/images/chate-personal-mentoring.webp",
+    alt: "Chate faculty mentor providing one-on-one academic guidance to a student at her classroom desk",
+    width: 1535,
+    height: 1024,
+    sourceNote: "Provided official Chate mentoring photograph (Personal-Mentoring.webp)",
+  },
+  chateMentoringSession: {
+    src: "/images/chate-mentoring-session.webp",
+    alt: "Academic leadership counselling and guiding residential students during a mentoring session at Chate",
+    width: 1423,
+    height: 1105,
+    sourceNote: "Provided official Chate mentoring session photograph (menttoring-session.webp)",
+  },
+  chateCounsellingGroup: {
+    src: "/images/chate-counselling-group.webp",
+    alt: "Chate students interacting closely with faculty leadership during an academic review session",
+    width: 1600,
+    height: 1068,
+    sourceNote: "Provided official Chate group counselling photograph (DSC2242-scaled.webp)",
+  },
+  chatePrincipalDesk: {
+    src: "/images/chate-principal-desk.webp",
+    alt: "Chate Jr. College of Science leadership desk with academic schedules and school values board",
+    width: 1600,
+    height: 1068,
+    sourceNote: "Provided official Chate leadership photograph (DSC2243-scaled.webp)",
+  },
+  chateDiningHall: {
+    src: "/images/chate-dining-hall.webp",
+    alt: "Chate residential students dining together in the clean stainless-steel campus dining hall",
+    width: 1600,
+    height: 1068,
+    sourceNote: "Provided official Chate dining hall photograph (DSC2266-scaled.webp)",
+  },
+  chateDiningStudents: {
+    src: "/images/chate-dining-students.webp",
+    alt: "Students enjoying freshly prepared meals in the hygienic residential mess at Chate",
+    width: 1600,
+    height: 1068,
+    sourceNote: "Provided official Chate dining photograph (DSC2267-scaled.webp)",
+  },
+  chateStudentCommunity: {
+    src: "/images/chate-student-community.webp",
+    alt: "Residential students smiling together in Chate house uniforms on campus",
+    width: 1600,
+    height: 1068,
+    sourceNote: "Provided official Chate student community photograph (DSC2298-scaled.webp)",
+  },
+  chateMorningYoga: {
+    src: "/images/chate-morning-yoga.webp",
+    alt: "Chate students practicing morning yoga on the green campus grounds in front of the residential campus",
+    width: 1452,
+    height: 1083,
+    sourceNote: "Provided official Chate morning yoga highlight (Yoga.webp)",
+  },
+  chateNutritiousMeal: {
+    src: "/images/chate-nutritious-meal.webp",
+    alt: "Balanced, hygienically prepared vegetarian Indian thali served at the Chate campus mess",
+    width: 1454,
+    height: 1082,
+    sourceNote: "Provided official Chate nutritious meal highlight (Meal.webp)",
+  },
+} as const satisfies Record<string, MediaAsset>;
+
+export const DOCUMENTED_PLACEHOLDERS = {
+  scienceLabs: {
+    label: "Science & Computer Laboratories",
+    placeholderCaption:
+      "Official 360° laboratory view — awaiting panoramic capture",
+  },
+} as const;
