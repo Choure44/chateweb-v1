@@ -3,12 +3,12 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   GUIDE_STORAGE_KEY,
   getGuidanceForPath,
 } from "./guide-content";
-import { owlEntranceVariants, type OwlMood } from "./guide-animations";
+import { GUIDE_SPRING, type OwlMood } from "./guide-animations";
 import { OwlCharacter } from "./OwlCharacter";
 import { GuideBubble } from "./GuideBubble";
 
@@ -45,6 +45,7 @@ function writeOnboardingDone(): void {
 
 export function SchoolGuide() {
   const pathname = usePathname();
+  const prefersReducedMotion = useReducedMotion();
   const [isReady, setIsReady] = useState(false);
   const [mode, setMode] = useState<GuideMode>("closed");
   const [mood, setMood] = useState<OwlMood>("idle");
@@ -67,10 +68,10 @@ export function SchoolGuide() {
     }
   }, []);
 
-  // Defer guide appearance until after the main website content has loaded
+  // Defer guide appearance slightly after initial React hydration/paint
+  // (never wait on window.load or requestIdleCallback, which can stall on slow deployed CDNs)
   useEffect(() => {
     let cancelled = false;
-    let delayId: number | null = null;
 
     const activateGuide = () => {
       if (cancelled) return;
@@ -92,29 +93,11 @@ export function SchoolGuide() {
       }
     };
 
-    const scheduleAfterPaint = () => {
-      if (typeof window.requestIdleCallback === "function") {
-        window.requestIdleCallback(
-          () => {
-            delayId = window.setTimeout(activateGuide, 550);
-          },
-          { timeout: 1100 }
-        );
-      } else {
-        delayId = window.setTimeout(activateGuide, 850);
-      }
-    };
-
-    if (document.readyState === "complete") {
-      scheduleAfterPaint();
-    } else {
-      window.addEventListener("load", scheduleAfterPaint, { once: true });
-    }
+    const delayId = window.setTimeout(activateGuide, 350);
 
     return () => {
       cancelled = true;
-      window.removeEventListener("load", scheduleAfterPaint);
-      if (delayId !== null) window.clearTimeout(delayId);
+      window.clearTimeout(delayId);
       clearMoodTimer();
       clearSleepTimer();
     };
@@ -221,7 +204,7 @@ export function SchoolGuide() {
   return (
     <aside
       aria-label="Chate Residential School virtual assistant"
-      className="pointer-events-none fixed bottom-3.5 right-3.5 z-50 flex flex-col items-end sm:bottom-5 sm:right-5"
+      className="pointer-events-none fixed bottom-4 right-4 z-[60] flex flex-col items-end sm:bottom-6 sm:right-6"
     >
       {/* Floating Speech Bubble / Guided Tour / Assistant Panel */}
       <div className="pointer-events-auto">
@@ -260,9 +243,13 @@ export function SchoolGuide() {
 
       {/* Interactive 3D-Styled Owl Trigger */}
       <motion.div
-        variants={owlEntranceVariants}
-        initial="hidden"
-        animate="visible"
+        initial={
+          prefersReducedMotion
+            ? false
+            : { opacity: 0.01, y: 18, scale: 0.86 }
+        }
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={GUIDE_SPRING}
         className="pointer-events-auto relative"
       >
         <button

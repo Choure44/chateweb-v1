@@ -88,6 +88,8 @@ export function OwlCharacter({
       aria-hidden="true"
     >
       <svg
+        width="104"
+        height="106"
         viewBox="0 0 180 184"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
