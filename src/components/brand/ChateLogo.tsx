@@ -19,7 +19,7 @@ export function ChateLogo({
   return (
     <Link
       href="/"
-      className={`group inline-flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B90016] rounded-md ${className}`}
+      className={`group inline-flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B90016] sm:gap-3 ${className}`}
       aria-label={`${SITE_CONFIG.schoolName}, ${SITE_CONFIG.city} — Home`}
     >
       {/* Official Chate Brand Logo */}
@@ -32,39 +32,39 @@ export function ChateLogo({
           priority={!isDark}
           className={
             compact
-              ? "h-9 w-auto object-contain"
-              : "h-10 w-auto object-contain sm:h-11"
+              ? "h-8 w-auto object-contain"
+              : "h-9 w-auto object-contain xl:h-10"
           }
         />
       </span>
 
-      {/* Hairline divider + full institutional name */}
+      {/* Hairline divider + institutional name visible cleanly without truncation */}
       {!compact && (
         <>
           <span
-            className={`hidden h-9 w-px sm:block ${
-              isDark ? "bg-white/25" : "bg-[#D9DCE3]"
+            className={`h-8 w-px shrink-0 sm:h-9 ${
+              isDark ? "bg-white/25" : "bg-[#E6E0D6]"
             }`}
             aria-hidden="true"
           />
-          <div className="hidden flex-col leading-tight sm:flex">
+          <div className="flex shrink-0 flex-col leading-snug">
             <span
-              className={`font-heading text-[13.5px] font-bold tracking-[-0.01em] ${
-                isDark ? "text-white" : "text-[#15171D]"
+              className={`whitespace-nowrap font-heading text-xs font-semibold tracking-[-0.01em] sm:text-[13px] ${
+                isDark ? "text-white" : "text-[#1C1B19]"
               }`}
             >
               Chate Residential
             </span>
             <span
-              className={`font-heading text-[13.5px] font-bold tracking-[-0.01em] ${
-                isDark ? "text-white" : "text-[#15171D]"
+              className={`whitespace-nowrap font-heading text-xs font-semibold tracking-[-0.01em] sm:text-[13px] ${
+                isDark ? "text-white" : "text-[#1C1B19]"
               }`}
             >
               School &amp; Jr. College
             </span>
             <span
-              className={`mt-0.5 text-[10.5px] font-medium ${
-                isDark ? "text-white/65" : "text-[#525866]"
+              className={`hidden whitespace-nowrap text-xs font-normal sm:block ${
+                isDark ? "text-white/80" : "text-[#5C5852]"
               }`}
             >
               {SITE_CONFIG.city}

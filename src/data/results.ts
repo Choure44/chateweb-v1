@@ -2,88 +2,92 @@ import { MEDIA_ASSETS } from "./media";
 
 export const RESULTS_HERO = {
   breadcrumb: "Results & Stories",
-  eyebrow: "Results & Student Stories",
-  title: "Results & Stories",
-  subtitle: "Our Students. Our Pride.",
+  eyebrow: "Outcomes & Accountability",
+  title: "Progress measured honestly, shared",
+  titleAccent: "transparently.",
+  subtitle: "Real verification matters more than inflated claims.",
   description:
-    "Explore our commitment to transparent academic progress, board exam readiness, and perspectives from the Chate residential community.",
-  ctaLabel: "View Results Overview",
+    "Families deserve clarity rather than marketing slogans. Explore how we track student growth week by week—and how to review our verified board and entrance records directly with the school office.",
+  ctaLabel: "See Verification Registry",
   ctaHref: "#board-results",
   image: MEDIA_ASSETS.homeHeroStudents,
 } as const;
 
 export const RESULTS_PLACEHOLDER_NOTICE = {
-  badge: "Official Data Placeholder",
-  title: "Verified Official Results & Testimonials Pending Publication",
+  badge: "Integrity First",
+  title: "Official Verified Figures Published Only Upon Administration Release",
   description:
-    "To maintain complete accuracy and integrity, Chate Residential School & Jr. College does not display unverified figures or sample testimonials as official records. Verified annual board statistics, competitive exam outcomes, and parent/student stories will be published directly by the school administration. Families may request the latest official academic summary during a campus visit or counselling call.",
+    "Chate Residential School & Jr. College intentionally does not publish placeholder pass percentages, estimated topper counts, or sample quotes as official achievements. Verified annual board statistics and approved family stories will populate this page once released by the school administration. Visiting parents may inspect official printed academic records directly at the Satara Deolai Parisar office.",
 } as const;
 
 export const RESULTS_HIGHLIGHT_SLOTS = [
   {
     icon: "trophy" as const,
-    placeholderValue: "TBD",
-    label: "Board Exam Results",
-    statusNote: "Placeholder — Official Class 10 & 12 verified pass statistics to be updated",
+    placeholderValue: "Pending Release",
+    label: "Class 10 & 12 Boards",
+    statusNote: "Official CBSE & HSC cohort verification awaiting publication",
   },
   {
     icon: "star" as const,
-    placeholderValue: "TBD",
-    label: "Top Merit & Competitive Prep",
-    statusNote: "Placeholder — Official NEET, JEE, MHT-CET & Olympiad highlights to be updated",
+    placeholderValue: "Pending Release",
+    label: "Entrance Benchmarks",
+    statusNote: "Official NEET, JEE, MHT-CET & NDA summaries available at office",
   },
   {
     icon: "users" as const,
-    placeholderValue: "TBD",
-    label: "Alumni & Higher Studies",
-    statusNote: "Placeholder — Verified alumni placements and university pathways to be updated",
+    placeholderValue: "Pending Release",
+    label: "Alumni Pathways",
+    statusNote: "Verified university & higher-study placements awaiting release",
   },
 ] as const;
 
 export const RESULTS_BOARD_RECORDS_PLACEHOLDER = [
   {
-    category: "Class 10 Board Examinations (CBSE / State Board)",
-    academicCycle: "Latest Academic Year — Official Data Pending",
-    summaryStatus: "Verified distinction count and cohort averages to be published by the academic office.",
+    category: "Class 10 Board Examinations (CBSE / Maharashtra State Board)",
+    academicCycle: "Verification Pending Web Release",
+    summaryStatus:
+      "Official distinction breakdown and cohort records are shared directly during parent consultations until online publication.",
   },
   {
     category: "Class 12 Junior College Science (HSC / CBSE)",
-    academicCycle: "Latest Academic Year — Official Data Pending",
-    summaryStatus: "Verified stream-wise merit list and subject toppers to be published by the academic office.",
+    academicCycle: "Verification Pending Web Release",
+    summaryStatus:
+      "Official stream-wise merit records and subject scores will be added once formally signed off by the academic office.",
   },
   {
-    category: "Competitive & Foundation Benchmarks (JEE / NEET / MHT-CET)",
-    academicCycle: "Latest Academic Year — Official Data Pending",
-    summaryStatus: "Verified qualifying student records and counselling outcomes available on request.",
+    category: "Competitive Foundation & Entrances (NEET / JEE / MHT-CET / NDA)",
+    academicCycle: "Verification Pending Web Release",
+    summaryStatus:
+      "Verified qualifying records and counselling guidance are available on request at the campus admissions desk.",
   },
 ] as const;
 
 export const COMMUNITY_STORY_SLOTS = [
   {
     id: "student-story",
-    role: "Student Story",
-    statusLabel: "Placeholder Entry",
-    heading: "A Residential Student's Perspective",
+    role: "Student Perspective",
+    statusLabel: "Verified Slot Open",
+    heading: "Finding Focus Away From City Distractions",
     summary:
-      "Reserved for a verified first-hand reflection from a Chate Residential School & Jr. College student covering daily study discipline, hostel life, and faculty support.",
-    attribution: "Official verified student profile — to be published",
+      "Reserved for an approved first-person reflection from a residential student describing how daily routines, outdoor games, and approachable faculty shaped their academic confidence.",
+    attribution: "Official verified student profile — awaiting school release",
   },
   {
     id: "parent-story",
-    role: "Parent Story",
-    statusLabel: "Placeholder Entry",
-    heading: "A Family's Experience with Chate",
+    role: "Parent Perspective",
+    statusLabel: "Verified Slot Open",
+    heading: "Why Our Family Trusted a Residential Routine",
     summary:
-      "Reserved for a verified parent testimonial sharing their experience with residential safety, transparent communication, and their child's academic confidence.",
-    attribution: "Official verified parent profile — to be published",
+      "Reserved for an approved parent account sharing candid thoughts on hostel safety, dining quality, warden responsiveness, and honest academic briefings.",
+    attribution: "Official verified parent profile — awaiting school release",
   },
   {
     id: "teacher-story",
-    role: "Faculty Story",
-    statusLabel: "Placeholder Entry",
-    heading: "Mentoring Beyond the Classroom",
+    role: "Faculty Perspective",
+    statusLabel: "Verified Slot Open",
+    heading: "What Weekly Mentorship Unlocks in a Classroom",
     summary:
-      "Reserved for an official faculty perspective describing weekly mentoring, structured study schedules, and holistic student growth on campus.",
-    attribution: "Official verified faculty profile — to be published",
+      "Reserved for a faculty reflection on sitting beside learners during evening doubt sessions and watching quiet curiosity grow into exam readiness.",
+    attribution: "Official verified faculty profile — awaiting school release",
   },
 ] as const;

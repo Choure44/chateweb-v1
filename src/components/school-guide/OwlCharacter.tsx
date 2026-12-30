@@ -17,8 +17,8 @@ interface OwlCharacterProps {
 
 const SIZE_CLASSES = {
   mini: "h-12 w-12",
-  compact: "h-[74px] w-[74px]",
-  default: "h-[76px] w-[76px] sm:h-[104px] sm:w-[104px]",
+  compact: "h-[68px] w-[68px]",
+  default: "h-[68px] w-[68px] sm:h-[88px] sm:w-[88px]",
 } as const;
 
 /**
@@ -350,8 +350,7 @@ export function OwlCharacter({
               fill="#FFFFFF"
               fontSize="12"
               fontWeight="800"
-              fontStyle="italic"
-              fontFamily="Georgia, serif"
+              className="font-heading"
             >
               C
             </text>

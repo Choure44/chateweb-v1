@@ -1,108 +1,269 @@
-import { MEDIA_ASSETS } from "./media";
+import { MEDIA_ASSETS, type MediaAsset } from "./media";
 
-export const HOME_HERO_DATA = {
-  headlineLead: "Where discipline builds",
-  headlineAccent: "excellence.",
-  description:
-    "A residential school and junior college for boys and girls, in Chhatrapati Sambhajinagar. Explore the campus, learning environment, and admission process.",
-  primaryCta: {
-    label: "Book a campus visit",
-    href: "/contact#book-visit",
-  },
-  secondaryCta: {
-    label: "Take the campus tour",
-    href: "/virtual-tour",
-  },
-  image: MEDIA_ASSETS.homeHeroStudents,
-} as const;
+export interface HeroSlide {
+  id: string;
+  href: string;
+  ariaLabel: string;
+  image: MediaAsset;
+}
 
-export const HOME_QUICK_INFO = [
+export const HERO_SLIDES: HeroSlide[] = [
   {
-    icon: "graduation-cap" as const,
-    title: "Learning · Living · Growing",
-    subtitle: "One school.",
+    id: "landing-aiming-higher",
+    href: "/about",
+    ariaLabel:
+      "Chate Residential School & Jr. College — Aiming higher with 4 new floors. Learn more about us.",
+    image: MEDIA_ASSETS.homeLandingBanner1,
   },
   {
-    icon: "users" as const,
-    title: "Classes 5 to 12.",
-    subtitle: "Room to build a strong foundation and move forward.",
+    id: "landing-dream-big",
+    href: "/admissions",
+    ariaLabel:
+      "Dream Big at Chate Residential School & Jr. College, Chhatrapati Sambhajinagar. Explore admissions.",
+    image: MEDIA_ASSETS.homeLandingBanner2,
   },
   {
-    icon: "home" as const,
-    title: "Residential",
-    subtitle: "For boys and girls.",
-  },
-] as const;
-
-export const HOME_CAMPUS_LIFE_PREVIEW = {
-  eyebrow: "Campus life",
-  title: "A day with purpose.\nA place to belong.",
-  description:
-    "See how campus life brings learning, residential support, and time to play together.",
-  cta: {
-    label: "Explore campus life",
+    id: "landing-learn-lead",
     href: "/campus-life",
+    ariaLabel:
+      "Learn and Lead at Chate Residential School & Jr. College. Explore campus life.",
+    image: MEDIA_ASSETS.homeLandingBanner3,
   },
-  cards: [
-    {
-      indexLabel: "01 / Residential Life",
-      title: "Hostel",
-      description: "Structured, supervised living for boys and girls.",
-      href: "/campus-life#hostel",
-      image: MEDIA_ASSETS.chateHostelRoom,
+];
+
+export const CHATE_PHILOSOPHY = {
+  eyebrow: "The Chate Philosophy",
+  title: "Focused days shape independent young adults.",
+  intro:
+    "Rooted in the Chate Group of Education’s legacy in Chhatrapati Sambhajinagar since 1986, our Satara Deolai Parisar campus brings schooling, competitive preparation, and hostel care into one calm, intentional routine.",
+  audiences: {
+    parents: {
+      tabLabel: "For Parents",
+      headline: "Peace of mind rooted in structure and transparency.",
+      summary:
+        "Sending a child to a residential school is a decision built on trust. We protect that trust with separate wardened hostels for boys and girls, a mobile-free campus, freshly cooked vegetarian meals, and regular parent progress conversations.",
+      points: [
+        "Round-the-clock supervision across dedicated boys and girls hostel wings",
+        "Zero smartphone clutter—restoring deep attention and restful sleep",
+        "Honest academic tracking across CBSE and Maharashtra State Board paths",
+      ],
+      ctaLabel: "Read Our Commitment to Families",
+      ctaHref: "/about#commitments",
     },
-    {
-      indexLabel: "02 / Wellbeing",
-      title: "Sports & Yoga",
-      description: "Daily fitness, morning yoga, and outdoor play on campus.",
-      href: "/campus-life#sports",
-      image: MEDIA_ASSETS.campusSportsField,
+    students: {
+      tabLabel: "For Students",
+      headline: "Space to ask questions, play hard, and aim higher.",
+      summary:
+        "Here you are never just a roll number in a crowded coaching hall. Teachers sit beside you when a concept feels tough, teammates meet you on the football field every afternoon, and quiet evening study rooms make big goals feel reachable.",
+      points: [
+        "Approachable teachers who explain doubts right at your desk",
+        "Daily outdoor football, athletics, cricket, and morning fitness",
+        "Friends across Classes 5 to 12 who push you toward your best work",
+      ],
+      ctaLabel: "See a Student's Day on Campus",
+      ctaHref: "/campus-life#daily-rhythm",
     },
-    {
-      indexLabel: "03 / Guidance",
-      title: "Mentoring",
-      description: "One-on-one academic and discipline guidance, every week.",
-      href: "/campus-life#mentoring",
-      image: MEDIA_ASSETS.chatePersonalMentoring,
-    },
+  },
+  heritageFacts: [
+    { figure: "1986", label: "Chate Group roots in Chhatrapati Sambhajinagar" },
+    { figure: "5 – 12", label: "Seamless residential progression to Jr. College" },
+    { figure: "2 Boards", label: "CBSE & Maharashtra State Board academic tracks" },
   ],
 } as const;
 
-export const HOME_VIRTUAL_TOUR_BANNER = {
-  eyebrow: "Explore before you visit",
-  title: "Walk through the campus from wherever you are.",
+export interface AcademicTabItem {
+  id: string;
+  tabLabel: string;
+  grades: string;
+  headline: string;
+  summary: string;
+  highlights: string[];
+  outcomes: string;
+  image: MediaAsset;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+export const ACADEMIC_JOURNEY_TABS: AcademicTabItem[] = [
+  {
+    id: "middle-school",
+    tabLabel: "Middle School",
+    grades: "Classes 5 – 7",
+    headline: "Curiosity anchored by steady study habits.",
+    summary:
+      "The middle years are where confidence begins. Instead of rushing through rote notes, students build clear fundamentals in mathematics, science, and languages while learning how to organize their notebooks, time, and independent reading.",
+    highlights: [
+      "Concept-first classroom teaching in Maths, Science, and Languages",
+      "Supervised afternoon homework and reading hours",
+      "Early logical reasoning and Olympiad exposure without pressure",
+    ],
+    outcomes: "Builds calm academic independence before high school begins.",
+    image: MEDIA_ASSETS.academicsClassroom,
+    ctaLabel: "View Middle School Curriculum",
+    ctaHref: "/academics#classes-5-7",
+  },
+  {
+    id: "high-school",
+    tabLabel: "High School",
+    grades: "Classes 8 – 10",
+    headline: "Analytical depth paired with calm board mastery.",
+    summary:
+      "As students move toward board examinations, we pair thorough CBSE and Maharashtra State Board coverage with weekly chapter tests and analytical foundation training—so high-stakes exams feel familiar rather than intimidating.",
+    highlights: [
+      "Structured weekly chapter assessments with individual paper review",
+      "Early problem-solving foundation for NEET, JEE, MHT-CET & NDA",
+      "One-on-one mentoring whenever a learner needs extra reinforcement",
+    ],
+    outcomes: "Prepares confident thinkers ready for both boards and science streams.",
+    image: MEDIA_ASSETS.chateRegularTests,
+    ctaLabel: "View High School Pathway",
+    ctaHref: "/academics#classes-8-10",
+  },
+  {
+    id: "jr-college",
+    tabLabel: "Jr. College Science",
+    grades: "Classes 11 – 12",
+    headline: "Two distraction-free years built for national entrances.",
+    summary:
+      "Junior College integrates Class 11–12 Physics, Chemistry, Mathematics, and Biology boards with focused entrance preparation under one residential roof—eliminating hours of daily city commute so energy goes into genuine mastery.",
+    highlights: [
+      "Integrated board + NEET, JEE, MHT-CET & NDA coaching schedule",
+      "Dedicated evening self-study blocks with on-campus subject faculty",
+      "Direct leadership review of test trajectories and study plans",
+    ],
+    outcomes: "Maximizes focus during the two most decisive academic years.",
+    image: MEDIA_ASSETS.chatePersonalMentoring,
+    ctaLabel: "Explore Jr. College Science",
+    ctaHref: "/academics#classes-11-12",
+  },
+];
+
+export const RESIDENTIAL_STORY = {
+  eyebrow: "Residential Campus Experience",
+  title: "When the commute disappears, childhood gets its rhythm back.",
   description:
-    "Take a virtual look around Chate Residential School & Jr. College, then plan an in-person visit.",
-  ctaLabel: "Start the 3D campus tour",
-  ctaHref: "/virtual-tour",
-  badgeLabel: "Virtual 3D Tour",
-  image: MEDIA_ASSETS.chateCampusAerial,
+    "Living on campus turns fragmented city days into a calm, balanced routine. Separate supervised boys and girls wings, quiet evening study halls, and a clean stainless-steel dining mess ensure every essential is cared for thoughtfully.",
+  ctaLabel: "Discover Residential Life",
+  ctaHref: "/campus-life",
+  highlights: [
+    {
+      label: "Separate Boys & Girls Hostels",
+      detail: "Airy bunk dormitories with personal lockers and attentive 24/7 wardens.",
+    },
+    {
+      label: "Supervised Study Wings",
+      detail: "Quiet evening revision blocks where students focus without phone distractions.",
+    },
+    {
+      label: "Hygienic Vegetarian Mess",
+      detail: "Freshly cooked, balanced daily meals shared together as a community.",
+    },
+  ],
+  primaryImage: MEDIA_ASSETS.chateHostelRoom,
+  secondaryImages: [MEDIA_ASSETS.chateHostelStudy, MEDIA_ASSETS.chateDiningHall],
 } as const;
 
-export const HOME_RESULTS_PREVIEW = {
-  eyebrow: "Results & student stories",
-  title: "Every student's progress matters.",
+export const SPORTS_DEVELOPMENT = {
+  eyebrow: "Sports & Character",
+  title: "Sharp minds belong on open ground.",
   description:
-    "Learn about our academic standards, regular assessments, and perspectives from students, parents, and teachers.",
-  cta: {
-    label: "Ask about results",
-    href: "/results",
+    "Academic rigor only lasts when students move, laugh, and breathe outdoors. Every day on campus balances classroom concentration with morning physical training, team sports, and inter-house camaraderie.",
+  pillars: [
+    {
+      title: "Morning Fitness & Yoga",
+      detail: "A crisp 5:00 AM campus start with physical training and breath-led focus.",
+    },
+    {
+      title: "Afternoon Team Sports",
+      detail: "Football, cricket, kho-kho, and athletics across open campus playgrounds.",
+    },
+    {
+      title: "House Spirit & Leadership",
+      detail: "Four house teams fostering peer mentorship, stage confidence, and teamwork.",
+    },
+  ],
+  ctaLabel: "Browse Campus Photo Gallery",
+  ctaHref: "/campus-life#gallery",
+  primaryImage: MEDIA_ASSETS.campusSportsField,
+  secondaryImage: MEDIA_ASSETS.chateStudentCommunity,
+} as const;
+
+export interface StoryCarouselItem {
+  id: string;
+  tag: string;
+  statusBadge: string;
+  headline: string;
+  body: string;
+  footerLabel: string;
+  image: MediaAsset;
+}
+
+export const STORY_CAROUSEL_ITEMS: StoryCarouselItem[] = [
+  {
+    id: "story-mentorship",
+    tag: "Faculty Mentorship",
+    statusBadge: "Verified Practice",
+    headline: "No doubt waits until exam week.",
+    body: "Instead of letting small misconceptions snowball across a term, Chate teachers sit beside learners during classroom practice and review sessions—turning hesitation into quiet mastery.",
+    footerLabel: "Weekly one-on-one academic check-ins across Classes 5–12",
+    image: MEDIA_ASSETS.chatePersonalMentoring,
   },
-  image: MEDIA_ASSETS.chateStudentCommunity,
-  quoteCard: {
-    quote: "Hear from the people who know Chate best.",
-    caption: "Student, parent, and teacher stories",
-    href: "/results#stories",
+  {
+    id: "story-leadership",
+    tag: "Academic Accountability",
+    statusBadge: "Verified Practice",
+    headline: "Direct conversations with campus leadership.",
+    body: "Students regularly meet academic mentors and college leadership to review study calendars, test sheets, and personal targets—building habits of self-reflection early.",
+    footerLabel: "Structured progress reviews shared openly with parents",
+    image: MEDIA_ASSETS.chateMentoringSession,
   },
+  {
+    id: "story-board-honesty",
+    tag: "Official Results Standard",
+    statusBadge: "Verified Data Policy",
+    headline: "Real records, never inflated claims.",
+    body: "We do not display unverified percentages or sample toppers on this website. Official Class 10, Class 12, and entrance examination summaries are published only upon school verification and shared openly during family visits.",
+    footerLabel: "Official annual result records available from the campus office",
+    image: MEDIA_ASSETS.chateRegularTests,
+  },
+  {
+    id: "story-voices-slot",
+    tag: "Student & Parent Voices",
+    statusBadge: "Official Profiles Coming Soon",
+    headline: "Authentic stories from families who walked this campus.",
+    body: "Dedicated verified profiles featuring alumni, current residential students, and parents are being compiled directly with the Chate administration and will appear here without embellishment.",
+    footerLabel: "Visit Results & Stories for our verification framework",
+    image: MEDIA_ASSETS.chateStudentCommunity,
+  },
+];
+
+export const HOME_VIRTUAL_TOUR_BANNER = {
+  eyebrow: "Virtual Campus Exploration",
+  title: "Step onto the campus before you make the trip.",
+  description:
+    "Explore eight real spaces—from classrooms and personal mentoring desks to bunk dormitories, dining halls, and sports grounds—at your own pace.",
+  ctaLabel: "Walk Through 8 Campus Spaces",
+  ctaHref: "/virtual-tour",
+  badgeLabel: "Virtual Tour",
+  image: MEDIA_ASSETS.campusBuilding,
 } as const;
 
 export const HOME_ADMISSIONS_PREVIEW = {
-  eyebrow: "Admissions",
-  title: "Four steps to your campus visit.",
+  eyebrow: "Admissions Journey",
+  title: "Four calm steps from first question to campus day one.",
   description:
-    "Start with a conversation. The Chate team can help you understand the grade, board, and hostel options for your child.",
+    "No opaque hurdles—just a candid conversation about your child’s grade, board options, and readiness for residential life.",
   cta: {
-    label: "Enquire about admission",
+    label: "Review Admissions Guide",
     href: "/admissions",
   },
+} as const;
+
+export const HOME_VISIT_CTA = {
+  eyebrow: "Satara Deolai Parisar, Chhatrapati Sambhajinagar",
+  title: "Walk the corridors before you decide.",
+  description:
+    "Meet our teachers, see the residential wings during an ordinary school day, and ask every question that matters to your family.",
+  ctaLabel: "Schedule a Campus Visit",
+  ctaHref: "/contact#book-visit",
 } as const;

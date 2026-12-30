@@ -37,7 +37,7 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 lg:hidden"
+          className="fixed inset-0 z-[70] lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation menu"
@@ -62,13 +62,13 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
             transition={{ type: "spring", stiffness: 360, damping: 34 }}
             className="fixed inset-y-0 right-0 flex w-full max-w-sm flex-col bg-white shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-[#E6E8EC] px-4 py-3.5">
+            <div className="flex items-center justify-between border-b border-[#E6E0D6] px-4 py-3.5">
               <ChateLogo compact />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close navigation menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E6E8EC] text-[#15171D] transition-colors hover:bg-[#F7F7F8]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E6E0D6] text-[#1C1B19] transition-colors hover:bg-[#FAF8F5]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -83,7 +83,7 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
                   <Link
                     href="/"
                     onClick={onClose}
-                    className={`block rounded-xl px-3.5 py-2.5 text-[15px] font-semibold transition-colors ${
+                    className={`block rounded-xl px-3.5 py-2.5 text-sm font-semibold uppercase tracking-[0.06em] transition-colors ${
                       pathname === "/"
                         ? "bg-[#FCEBED] text-[#B90016]"
                         : "text-[#15171D] hover:bg-[#F7F7F8]"
@@ -106,7 +106,7 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
                         <Link
                           href={item.href}
                           onClick={onClose}
-                          className={`flex-1 rounded-xl px-3.5 py-2.5 text-[15px] font-semibold transition-colors ${
+                          className={`flex-1 rounded-xl px-3.5 py-2.5 text-sm font-semibold uppercase tracking-[0.06em] transition-colors ${
                             isActive
                               ? "bg-[#FCEBED] text-[#B90016]"
                               : "text-[#15171D] hover:bg-[#F7F7F8]"
@@ -174,7 +174,7 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
                   <Link
                     href="/virtual-tour"
                     onClick={onClose}
-                    className={`block rounded-xl px-3.5 py-2.5 text-[15px] font-semibold transition-colors ${
+                    className={`block rounded-xl px-3.5 py-2.5 text-sm font-semibold uppercase tracking-[0.06em] transition-colors ${
                       pathname === "/virtual-tour"
                         ? "bg-[#FCEBED] text-[#B90016]"
                         : "text-[#15171D] hover:bg-[#F7F7F8]"
@@ -186,7 +186,7 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
               </ul>
             </nav>
 
-            <div className="space-y-3 border-t border-[#E6E8EC] bg-[#F7F7F8] p-4">
+            <div className="space-y-3 border-t border-[#E6E0D6] bg-[#FAF8F5] p-4">
               <CTAButton
                 href="/contact#book-visit"
                 onClick={onClose}

@@ -12,82 +12,83 @@ export interface AdmissionStepItem {
 export const ADMISSIONS_HERO = {
   breadcrumb: "Admissions",
   eyebrow: "Admissions · Classes 5 to 12",
-  title: "Admissions",
-  subtitle: "Your Child's Bright Future.\nStarts Here.",
+  title: "Start with a candid",
+  titleAccent: "conversation.",
+  subtitle: "Choosing a residential school is a family milestone.",
   description:
-    "A clear, welcoming admission process for families seeking a disciplined residential school and junior college in Chhatrapati Sambhajinagar.",
-  ctaLabel: "Enquire Now",
+    "Before any paperwork, talk with our coordinators, walk the Satara Deolai Parisar campus with your child, and see how our classrooms, hostels, and dining hall feel in person.",
+  ctaLabel: "Submit an Enquiry",
   ctaHref: "#enquiry",
-  image: MEDIA_ASSETS.chateMentoringSession,
+  image: MEDIA_ASSETS.chatePrincipalDesk,
 } as const;
 
 export const ADMISSION_STEPS: AdmissionStepItem[] = [
   {
     number: "01",
     shortNumber: "1",
-    title: "Enquire",
-    shortTitle: "Enquire",
-    description: "Connect with our admission desk.",
+    title: "Start a Conversation",
+    shortTitle: "Connect",
+    description: "Call or send an enquiry with your child's current class.",
     expandedDetail:
-      "Submit an online enquiry or call our admissions helpline with your child's current class and residential preferences.",
+      "Reach our Satara Deolai Parisar admissions desk by phone or online form so we can understand your child’s grade, preferred board, and residential questions.",
   },
   {
     number: "02",
     shortNumber: "2",
-    title: "Talk",
-    shortTitle: "Talk",
-    description: "Discuss grade, board, and hostel needs.",
+    title: "Academic & Hostel Briefing",
+    shortTitle: "Consult",
+    description: "Review CBSE / State Board options and hostel routines.",
     expandedDetail:
-      "Speak one-on-one with our counsellor to understand CBSE / State Board options, academic support, and boys & girls hostel routines.",
+      "Sit down with a counsellor to match Classes 5–12 academic pathways, entrance foundation support, and boys & girls residential supervision to your child's needs.",
   },
   {
     number: "03",
     shortNumber: "3",
-    title: "Visit",
+    title: "Family Campus Walkthrough",
     shortTitle: "Visit",
-    description: "See the classroom and hostel in person.",
+    description: "Inspect classrooms, bunk dorms, and dining hall firsthand.",
     expandedDetail:
-      "Tour the Satara Deolai Parisar campus with your family, inspect classrooms and residential wings, and meet our faculty.",
+      "Visit Chate Residential School & Jr. College together during an active school day—meet teachers, view the study wings, and let your child experience the atmosphere.",
   },
   {
     number: "04",
     shortNumber: "4",
-    title: "Complete admission",
-    shortTitle: "Complete",
-    description: "The team guides you through the next steps.",
+    title: "Enrolment & Onboarding",
+    shortTitle: "Enrol",
+    description: "Complete interaction, documents, and smooth hostel settling.",
     expandedDetail:
-      "Complete interaction/assessment formalities, submit required documents, and confirm enrolment with full guidance from our office.",
+      "Our admissions team guides your family through student interaction, document verification, and a warm first-week transition into hostel and classroom routines.",
   },
 ];
 
 export const ADMISSIONS_ELIGIBILITY = [
   {
-    label: "Classes Offered",
+    label: "Grades Open for Enquiry",
     value:
-      "Classes 5 to 10 (School) & Classes 11 to 12 (Junior College – Science)",
+      "Middle School (Classes 5–7), High School (Classes 8–10), and Junior College Science (Classes 11–12)",
   },
   {
-    label: "Residential Options",
+    label: "Residential & Day Guidance",
     value:
-      "Supervised residential hostels for boys and girls, alongside day-scholar enquiry guidance",
+      "Dedicated wardened hostels for boys and girls in a mobile-free environment, with day-scholar availability clarified by grade",
   },
   {
-    label: "Academic Boards",
+    label: "Board Alignment",
     value:
-      "Structured guidance across CBSE and Maharashtra State Board tracks (confirm availability by grade during counselling)",
+      "Structured guidance across CBSE and Maharashtra State Board curricula (confirm specific grade-wise seats during counselling)",
   },
   {
-    label: "Typical Documents",
+    label: "Documents to Keep Ready",
     value:
-      "Previous academic report card, transfer/leaving certificate, birth certificate, and passport photographs",
+      "Latest academic progress report, transfer / school leaving certificate, birth certificate, and recent passport photographs",
   },
 ] as const;
 
 export const PROSPECTUS_INFO = {
-  title: "Download Prospectus",
+  title: "School Prospectus",
   description:
-    "Get detailed information about our academic pathways, residential life, daily schedule, and admission guidelines.",
-  buttonLabel: "Download PDF Prospectus",
+    "Review full academic tracks, daily hostel schedules, dining standards, and parent guidelines in one concise document.",
+  buttonLabel: "Request Official Prospectus",
   statusNotice:
-    "Official PDF prospectus placeholder: The latest academic year PDF brochure is awaiting final upload from the school office. Please submit an enquiry below or call our admissions desk to receive the current prospectus directly.",
+    "The downloadable PDF edition for the upcoming academic cycle is awaiting final upload from the school office. Submit an enquiry below or call our admissions helpline and our coordinator will share the current prospectus directly.",
 } as const;

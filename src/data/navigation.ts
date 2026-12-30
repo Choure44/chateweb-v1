@@ -10,32 +10,45 @@ export interface NavItem {
   children?: NavDropdownItem[];
 }
 
-export const TOP_BAR_LINKS = [
-  { label: "Academics", href: "/academics" },
-  { label: "Campus life", href: "/campus-life" },
-  { label: "Results", href: "/results" },
-  { label: "Admission", href: "/admissions" },
-  { label: "Contact", href: "/contact" },
-] as const;
-
 export const MAIN_NAVIGATION: NavItem[] = [
+  {
+    label: "About",
+    href: "/about",
+    children: [
+      {
+        label: "Our Heritage Since 1986",
+        description: "From Aurangabad classrooms to a full residential campus",
+        href: "/about#heritage",
+      },
+      {
+        label: "Leadership & Mentorship",
+        description: "How educators guide students beyond textbooks",
+        href: "/about#leadership",
+      },
+      {
+        label: "For Parents & For Students",
+        description: "What families trust and what learners experience daily",
+        href: "/about#commitments",
+      },
+    ],
+  },
   {
     label: "Academics",
     href: "/academics",
     children: [
       {
-        label: "Learning Pathways (Classes 5–12)",
-        description: "Foundation, Competitive Foundation, and Jr. College Science",
+        label: "Learning Stages (Classes 5–12)",
+        description: "Middle School, High School, and Jr. College Science",
         href: "/academics#pathways",
       },
       {
-        label: "Our Learning Approach",
-        description: "Faculty guidance, assessments, and study discipline",
+        label: "Mentorship & Testing Rhythm",
+        description: "Weekly evaluations, doubt rooms, and study blocks",
         href: "/academics#approach",
       },
       {
-        label: "Academic Support & Highlights",
-        description: "Mentoring, progress reviews, and campus resources",
+        label: "Boards & Entrance Tracks",
+        description: "CBSE, State Board, NEET, JEE, MHT-CET & NDA prep",
         href: "/academics#highlights",
       },
     ],
@@ -45,28 +58,23 @@ export const MAIN_NAVIGATION: NavItem[] = [
     href: "/campus-life",
     children: [
       {
-        label: "Residential Hostel",
-        description: "Structured, supervised residential care for boys and girls",
+        label: "Hostels & Dining",
+        description: "Separate boys & girls wings with fresh daily meals",
         href: "/campus-life#hostel",
       },
       {
-        label: "Sports & Fitness",
-        description: "Daily outdoor play, team sports, and physical wellbeing",
-        href: "/campus-life#sports",
-      },
-      {
-        label: "Mentoring & Daily Routine",
-        description: "Weekly personal mentoring and balanced campus schedules",
-        href: "/campus-life#mentoring",
+        label: "Sports & Daily Rhythm",
+        description: "Morning PT, football fields, and mobile-free evenings",
+        href: "/campus-life#daily-rhythm",
       },
       {
         label: "Campus Photo Gallery",
-        description: "Real views of hostels, dining hall, classrooms & yoga",
+        description: "Unedited views of classrooms, dorms, and fields",
         href: "/campus-life#gallery",
       },
       {
         label: "Virtual Campus Tour",
-        description: "Preview campus spaces before planning your visit",
+        description: "Walk through 8 spaces before visiting in person",
         href: "/virtual-tour",
       },
     ],
@@ -76,34 +84,34 @@ export const MAIN_NAVIGATION: NavItem[] = [
     href: "/results",
     children: [
       {
-        label: "Academic Results Overview",
-        description: "Board & competitive exam track record framework",
+        label: "Transparent Results Registry",
+        description: "Board & entrance verification standards",
         href: "/results#board-results",
       },
       {
-        label: "Student & Parent Stories",
-        description: "Perspectives from the Chate residential community",
+        label: "Community Perspectives",
+        description: "Mentorship stories and student growth milestones",
         href: "/results#stories",
       },
     ],
   },
   {
-    label: "Admission",
+    label: "Admissions",
     href: "/admissions",
     children: [
       {
-        label: "Four-Step Admission Process",
-        description: "Enquire, talk with counsellors, visit campus, and enrol",
+        label: "Four-Stage Enrolment",
+        description: "From first call to walking the Satara Deolai campus",
         href: "/admissions#process",
       },
       {
-        label: "Download Prospectus",
-        description: "Program structure, residential guidelines, and fee enquiry",
+        label: "Prospectus & Checklist",
+        description: "Grade eligibility, documents, and readiness guide",
         href: "/admissions#prospectus",
       },
       {
-        label: "Admission Enquiry",
-        description: "Connect with our admissions desk for Classes 5 to 12",
+        label: "Start an Enquiry",
+        description: "Speak with an admissions coordinator directly",
         href: "/admissions#enquiry",
       },
     ],
@@ -115,10 +123,11 @@ export const MAIN_NAVIGATION: NavItem[] = [
 ];
 
 export const FOOTER_LINKS = [
+  { label: "About", href: "/about" },
   { label: "Academics", href: "/academics" },
   { label: "Campus life", href: "/campus-life" },
   { label: "Results", href: "/results" },
-  { label: "Admission", href: "/admissions" },
+  { label: "Admissions", href: "/admissions" },
   { label: "Virtual Tour", href: "/virtual-tour" },
   { label: "Contact", href: "/contact" },
 ] as const;

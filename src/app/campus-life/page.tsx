@@ -24,7 +24,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export const metadata: Metadata = {
   title: "Campus Life",
   description:
-    "Residential hostel living, morning yoga, outdoor sports, personal mentoring, campus dining hall, and photo gallery at Chate Residential School & Jr. College.",
+    "Mobile-free residential hostels, 5 AM to 11 PM structured daily routine, outdoor sports, faculty mentorship, vegetarian dining hall, and authentic campus photo gallery at Chate Residential School & Jr. College.",
 };
 
 const FACILITY_ICONS = {
@@ -39,35 +39,36 @@ const FACILITY_ICONS = {
 export default function CampusLifePage() {
   return (
     <>
-      {/* Campus Hero */}
+      {/* Editorial Campus Hero */}
       <PageHero
         breadcrumb={CAMPUS_LIFE_HERO.breadcrumb}
         eyebrow={CAMPUS_LIFE_HERO.eyebrow}
         title={CAMPUS_LIFE_HERO.title}
+        titleAccent={CAMPUS_LIFE_HERO.titleAccent}
         subtitle={CAMPUS_LIFE_HERO.subtitle}
         description={CAMPUS_LIFE_HERO.description}
-        ctaLabel="Explore Facilities"
+        ctaLabel="Explore Campus Facilities"
         ctaHref="#facilities"
-        secondaryCtaLabel="Campus Photo Gallery"
+        secondaryCtaLabel="Browse Campus Photos"
         secondaryCtaHref="#gallery"
         image={CAMPUS_LIFE_HERO.image}
         imagePosition="object-[center_32%]"
         theme="dark"
       />
 
-      {/* Life at Chate — 6 Real Photo Facility Cards */}
+      {/* Six Residential & Student Facilities */}
       <section
         id="facilities"
         aria-labelledby="life-at-chate-heading"
-        className="bg-white py-14 sm:py-16 lg:py-20"
+        className="bg-white py-16 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
               showRule
               eyebrow="Residential & Student Facilities"
-              title="Life at Chate"
-              description="A vibrant, well-supervised campus life that nurtures talent, builds daily discipline, and helps residential learners feel supported."
+              title="Six spaces that shape every residential day."
+              description="From sunlit hostels and hygienic vegetarian dining to evening study wings and open sports fields, every part of campus is built for calm focus."
             />
           </Reveal>
 
@@ -85,7 +86,6 @@ export default function CampusLifePage() {
                     variant="facility"
                     indexLabel={facility.indexLabel}
                     title={facility.title}
-                    shortSubtitle={facility.shortSubtitle}
                     description={facility.description}
                     highlights={facility.highlights}
                     image={facility.image}
@@ -99,19 +99,62 @@ export default function CampusLifePage() {
         </div>
       </section>
 
-      {/* Interactive Filterable Real Campus Photo Gallery */}
+      {/* Structured 5 AM – 11 PM Daily Residential Rhythm */}
       <section
-        id="gallery"
-        aria-labelledby="campus-gallery-heading"
-        className="border-t border-[#E6E8EC] bg-[#F7F7F8] py-14 sm:py-16 lg:py-20"
+        id="daily-rhythm"
+        aria-labelledby="daily-rhythm-heading"
+        className="border-y border-[#E6E0D6] bg-[#F3EFE9] py-16 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
               showRule
-              eyebrow="Campus Moments"
-              title="Inside the Chate Residential Campus"
-              description="Explore authentic views of our aerial campus, hostel rooms, evening study wings, dining hall, morning yoga, and personal mentoring sessions. Click any photograph to inspect full screen."
+              eyebrow="Daily Residential Rhythm"
+              title="From morning exercise to quiet evening study."
+              description="A predictable, mobile-free schedule replaces decision fatigue with steady focus, wholesome meals, and restorative sleep."
+            />
+          </Reveal>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {CAMPUS_DAILY_RHYTHM.map((slot, index) => (
+              <Reveal key={slot.period} delay={index * 0.07} className="h-full">
+                <MotionCard className="h-full">
+                  <div className="flex h-full flex-col justify-between rounded-xl border border-[#E6E0D6] bg-white p-6 shadow-xs transition-colors hover:border-[#B90016]/35">
+                    <div>
+                      <span className="inline-flex items-center rounded-full bg-[#FBF0F1] px-3 py-1 text-xs font-semibold text-[#B90016]">
+                        {slot.time}
+                      </span>
+                      <p className="mt-3 text-xs font-semibold text-[#5C5852]">
+                        0{index + 1} · {slot.period}
+                      </p>
+                      <h3 className="mt-1.5 font-heading text-base font-bold text-[#1C1B19]">
+                        {slot.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#5C5852]">
+                        {slot.detail}
+                      </p>
+                    </div>
+                  </div>
+                </MotionCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Authentic Filterable Campus Photo Gallery */}
+      <section
+        id="gallery"
+        aria-labelledby="campus-gallery-heading"
+        className="bg-[#FAF8F5] py-16 sm:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              showRule
+              eyebrow="Campus Photo Essay"
+              title="Unfiltered glimpses of life at Satara Deolai Parisar."
+              description="Filter real photographs across residential wings, study halls, dining, classrooms, sports grounds, and mentorship sessions. Select any image to view full screen."
             />
           </Reveal>
 
@@ -121,57 +164,20 @@ export default function CampusLifePage() {
         </div>
       </section>
 
-      {/* Structured Daily Residential Rhythm */}
-      <section
-        aria-labelledby="daily-rhythm-heading"
-        className="border-t border-[#E6E8EC] bg-white py-14 sm:py-16"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              showRule
-              eyebrow="Daily Discipline"
-              title="A balanced daily routine."
-              description="Predictable structure gives residential learners clarity, energy, and time for both academics and recreation."
-            />
-          </Reveal>
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {CAMPUS_DAILY_RHYTHM.map((slot, index) => (
-              <Reveal key={slot.period} delay={index * 0.07} className="h-full">
-                <MotionCard className="h-full">
-                  <div className="h-full rounded-2xl border border-[#E6E8EC] bg-[#F7F7F8] p-5 shadow-xs transition-colors hover:border-[#F2CFD4] hover:bg-white">
-                    <span className="inline-flex items-center rounded-full bg-[#FCEBED] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#B90016]">
-                      0{index + 1} · {slot.period}
-                    </span>
-                    <h3 className="mt-3 font-heading text-base font-bold text-[#15171D]">
-                      {slot.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#525866] sm:text-[13.5px]">
-                      {slot.detail}
-                    </p>
-                  </div>
-                </MotionCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Virtual Tour CTA Banner */}
       <VirtualTourBanner
-        eyebrow="Preview the Campus"
-        title="See our classrooms, hostels, dining hall, and grounds."
-        description="Explore the Chate Residential School & Jr. College campus stop-by-stop before scheduling your family visit."
-        ctaLabel="Explore Virtual Campus Tour"
+        eyebrow="Step Inside Online"
+        title="Preview the study wings, dining hall, and sports field."
+        description="Walk through our residential campus stop by stop before scheduling your family visit."
+        ctaLabel="Launch Virtual Campus Tour"
       />
 
       {/* Compact Visit Banner */}
       <ContactBanner
         variant="compact"
-        title="A place to learn, play and belong."
-        description="Walk through the hostel facilities and campus grounds in person with our team."
-        ctaLabel="Book a Campus Visit"
+        title="Experience an ordinary day on campus."
+        description="Visit Satara Deolai Parisar to meet our wardens, inspect the hostels, and see student routines firsthand."
+        ctaLabel="Book a Visit"
         ctaHref="/contact#book-visit"
       />
     </>

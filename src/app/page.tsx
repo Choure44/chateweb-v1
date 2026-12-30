@@ -1,196 +1,215 @@
 import Image from "next/image";
-import Link from "next/link";
 import {
-  ArrowRight,
-  GraduationCap,
-  Home as HomeIcon,
-  Quote,
-  Users,
-} from "lucide-react";
-import {
-  HOME_CAMPUS_LIFE_PREVIEW,
-  HOME_QUICK_INFO,
-  HOME_RESULTS_PREVIEW,
+  HOME_VISIT_CTA,
+  RESIDENTIAL_STORY,
+  SPORTS_DEVELOPMENT,
 } from "@/data/home";
-import { Hero } from "@/components/sections/Hero";
-import { AdmissionSteps } from "@/components/sections/AdmissionSteps";
+import { HeroSlider } from "@/components/sections/HeroSlider";
+import { EditorialPhilosophy } from "@/components/sections/EditorialPhilosophy";
+import { AcademicJourneyTabs } from "@/components/sections/AcademicJourneyTabs";
+import { StudentStoryCarousel } from "@/components/sections/StudentStoryCarousel";
 import { VirtualTourBanner } from "@/components/sections/VirtualTourBanner";
+import { AdmissionSteps } from "@/components/sections/AdmissionSteps";
 import { ContactBanner } from "@/components/sections/ContactBanner";
-import { CampusCard } from "@/components/ui/CampusCard";
 import { CTAButton } from "@/components/ui/CTAButton";
-import { MotionCard } from "@/components/ui/MotionCard";
 import { Reveal } from "@/components/ui/Reveal";
-
-const QUICK_INFO_ICONS = {
-  "graduation-cap": GraduationCap,
-  users: Users,
-  home: HomeIcon,
-} as const;
 
 export default function HomePage() {
   return (
     <>
-      {/* 1. Full-width Hero */}
-      <Hero />
+      {/* 1. Cinematic Hero Slider */}
+      <HeroSlider />
 
-      {/* 2. Quick Information Strip (Learning · Classes 5 to 12 · Residential) */}
-      <section
-        aria-label="Key school information"
-        className="relative z-20 -mt-2 bg-white pb-6 lg:-mt-10"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="grid divide-y divide-[#E6E8EC] rounded-2xl border border-[#E6E8EC] bg-white shadow-sm md:grid-cols-3 md:divide-x md:divide-y-0">
-              {HOME_QUICK_INFO.map((item) => {
-                const Icon = QUICK_INFO_ICONS[item.icon];
-                return (
-                  <div
-                    key={item.title}
-                    className="group flex items-center gap-4 px-6 py-5 transition-colors hover:bg-[#FDF4F5]/40 sm:py-6"
-                  >
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FCEBED] text-[#B90016] transition-transform duration-200 group-hover:scale-105">
-                      <Icon className="h-6 w-6" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h2 className="font-heading text-[15.5px] font-extrabold text-[#15171D]">
-                        {item.title}
-                      </h2>
-                      <p className="mt-0.5 text-xs leading-snug text-[#525866] sm:text-[13px]">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      {/* 2. Chate Philosophy & Dual-Audience Switcher (Parents / Students) */}
+      <EditorialPhilosophy />
 
-      {/* 3. Campus Life Section (Hostel, Sports & Yoga, Mentoring) */}
+      {/* 3. Academic Learning Journey (Interactive Stage Tabs) */}
+      <AcademicJourneyTabs />
+
+      {/* 4. Residential Campus Experience (Warm Sand Editorial Photo Mosaic) */}
       <section
-        aria-labelledby="home-campus-life-heading"
-        className="bg-white py-14 sm:py-16 lg:py-20"
+        aria-labelledby="residential-story-heading"
+        className="border-y border-[#E6E0D6] bg-[#F3EFE9] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Left Narrative Column */}
-            <Reveal className="lg:col-span-4 lg:pt-2">
-              <span className="text-sm font-semibold text-[#B90016]">
-                {HOME_CAMPUS_LIFE_PREVIEW.eyebrow}
-              </span>
-              <h2
-                id="home-campus-life-heading"
-                className="mt-2 font-heading text-2xl font-extrabold leading-[1.18] whitespace-pre-line text-[#15171D] sm:text-3xl lg:text-[2.1rem]"
-              >
-                {HOME_CAMPUS_LIFE_PREVIEW.title}
-              </h2>
-              <p className="mt-3.5 text-sm leading-relaxed text-[#525866] sm:text-[15px]">
-                {HOME_CAMPUS_LIFE_PREVIEW.description}
-              </p>
-              <div className="mt-6">
-                <CTAButton href={HOME_CAMPUS_LIFE_PREVIEW.cta.href}>
-                  {HOME_CAMPUS_LIFE_PREVIEW.cta.label}
-                </CTAButton>
-              </div>
-            </Reveal>
-
-            {/* Right 3-Card Staggered Grid */}
-            <div className="grid gap-5 sm:grid-cols-3 lg:col-span-8">
-              {HOME_CAMPUS_LIFE_PREVIEW.cards.map((card, index) => (
-                <Reveal key={card.title} delay={index * 0.08} className="h-full">
-                  <CampusCard
-                    variant="home"
-                    indexLabel={card.indexLabel}
-                    title={card.title}
-                    description={card.description}
-                    href={card.href}
-                    image={card.image}
-                  />
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Dark Virtual Campus Tour Banner */}
-      <VirtualTourBanner />
-
-      {/* 5. Results & Student Stories Preview Section */}
-      <section
-        aria-labelledby="home-results-heading"
-        className="bg-white py-14 sm:py-16 lg:py-20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-7 lg:grid-cols-12">
-            {/* Left Real Chate Students Photograph */}
-            <Reveal className="lg:col-span-4">
-              <div className="group relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-[#E6E8EC] bg-[#F7F7F8] shadow-xs">
-                <Image
-                  src={HOME_RESULTS_PREVIEW.image.src}
-                  alt={HOME_RESULTS_PREVIEW.image.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 400px"
-                  className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Editorial Narrative & Highlights */}
+            <Reveal className="lg:col-span-5">
+              <div className="mb-3 flex items-center gap-2.5">
+                <span
+                  className="h-0.5 w-7 rounded-full bg-[#B90016]"
+                  aria-hidden="true"
                 />
+                <span className="text-sm font-semibold text-[#B90016]">
+                  {RESIDENTIAL_STORY.eyebrow}
+                </span>
               </div>
-            </Reveal>
 
-            {/* Center Copy & CTA */}
-            <Reveal delay={0.08} className="lg:col-span-4">
-              <span className="text-sm font-semibold text-[#B90016]">
-                {HOME_RESULTS_PREVIEW.eyebrow}
-              </span>
               <h2
-                id="home-results-heading"
-                className="mt-2 font-heading text-2xl font-extrabold leading-tight text-[#15171D] sm:text-[1.75rem]"
+                id="residential-story-heading"
+                className="font-editorial text-3xl font-medium leading-[1.15] text-[#1C1B19] sm:text-4xl"
               >
-                {HOME_RESULTS_PREVIEW.title}
+                {RESIDENTIAL_STORY.title}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#525866]">
-                {HOME_RESULTS_PREVIEW.description}
+
+              <p className="mt-4 text-base leading-relaxed text-[#5C5852]">
+                {RESIDENTIAL_STORY.description}
               </p>
-              <div className="mt-5">
-                <CTAButton href={HOME_RESULTS_PREVIEW.cta.href}>
-                  {HOME_RESULTS_PREVIEW.cta.label}
+
+              <dl className="mt-7 space-y-4 border-t border-[#E6E0D6] pt-6">
+                {RESIDENTIAL_STORY.highlights.map((item) => (
+                  <div key={item.label}>
+                    <dt className="font-heading text-sm font-bold text-[#1C1B19]">
+                      {item.label}
+                    </dt>
+                    <dd className="mt-0.5 text-sm leading-relaxed text-[#5C5852]">
+                      {item.detail}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-7">
+                <CTAButton
+                  href={RESIDENTIAL_STORY.ctaHref}
+                  className="w-full sm:w-auto"
+                >
+                  {RESIDENTIAL_STORY.ctaLabel}
                 </CTAButton>
               </div>
             </Reveal>
 
-            {/* Right Soft Pink Quote Callout Card */}
-            <Reveal delay={0.16} className="lg:col-span-4">
-              <MotionCard>
-                <Link
-                  href={HOME_RESULTS_PREVIEW.quoteCard.href}
-                  className="group block rounded-2xl border border-[#F2CFD4] bg-[#FDF4F5] p-6 transition-colors hover:border-[#B90016]/40 hover:bg-[#FCEBED]/80 sm:p-7"
-                >
-                  <Quote
-                    className="h-7 w-7 text-[#B90016]"
-                    aria-hidden="true"
+            {/* Asymmetric Authentic Residential Photo Mosaic */}
+            <Reveal delay={0.08} className="lg:col-span-7">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[#E6E0D6] bg-white sm:col-span-2">
+                  <Image
+                    src={RESIDENTIAL_STORY.primaryImage.src}
+                    alt={RESIDENTIAL_STORY.primaryImage.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 700px"
+                    className="object-cover"
                   />
-                  <p className="mt-3 font-heading text-lg font-extrabold leading-snug text-[#15171D] sm:text-xl">
-                    &ldquo;{HOME_RESULTS_PREVIEW.quoteCard.quote}&rdquo;
-                  </p>
-                  <div className="mt-4 flex items-center justify-between border-t border-[#F2CFD4] pt-3.5 text-xs font-semibold text-[#525866]">
-                    <span>{HOME_RESULTS_PREVIEW.quoteCard.caption}</span>
-                    <ArrowRight
-                      className="h-4 w-4 text-[#B90016] transition-transform duration-200 group-hover:translate-x-1"
-                      aria-hidden="true"
+                </div>
+                {RESIDENTIAL_STORY.secondaryImages.map((img) => (
+                  <div
+                    key={img.src}
+                    className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E6E0D6] bg-white"
+                  >
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 340px"
+                      className="object-cover"
                     />
                   </div>
-                </Link>
-              </MotionCard>
+                ))}
+              </div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 6. Four-Step Admission Process */}
+      {/* 5. Sports & Student Development (Dark Warm-Charcoal Editorial Showcase) */}
+      <section
+        aria-labelledby="sports-development-heading"
+        className="bg-[#161514] py-16 text-white sm:py-20 lg:py-24"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Sports Photography Pair */}
+            <Reveal className="order-2 lg:order-1 lg:col-span-7">
+              <div className="grid gap-4 sm:grid-cols-12">
+                <div className="relative aspect-[16/11] overflow-hidden rounded-xl border border-white/10 sm:col-span-7">
+                  <Image
+                    src={SPORTS_DEVELOPMENT.primaryImage.src}
+                    alt={SPORTS_DEVELOPMENT.primaryImage.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 440px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 sm:col-span-5 sm:aspect-auto">
+                  <Image
+                    src={SPORTS_DEVELOPMENT.secondaryImage.src}
+                    alt={SPORTS_DEVELOPMENT.secondaryImage.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 300px"
+                    className="object-cover object-top"
+                  />
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Editorial Narrative */}
+            <Reveal delay={0.08} className="order-1 lg:order-2 lg:col-span-5">
+              <div className="mb-3 flex items-center gap-2.5">
+                <span
+                  className="h-0.5 w-7 rounded-full bg-[#B90016]"
+                  aria-hidden="true"
+                />
+                <span className="text-sm font-semibold text-[#FCEBED]">
+                  {SPORTS_DEVELOPMENT.eyebrow}
+                </span>
+              </div>
+
+              <h2
+                id="sports-development-heading"
+                className="font-editorial text-3xl font-medium leading-[1.15] text-white sm:text-4xl"
+              >
+                {SPORTS_DEVELOPMENT.title}
+              </h2>
+
+              <p className="mt-4 text-base leading-relaxed text-white/80">
+                {SPORTS_DEVELOPMENT.description}
+              </p>
+
+              <div className="mt-7 space-y-4 border-t border-white/15 pt-6">
+                {SPORTS_DEVELOPMENT.pillars.map((pillar) => (
+                  <div key={pillar.title}>
+                    <h3 className="font-heading text-sm font-bold text-white">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-0.5 text-sm leading-relaxed text-white/80">
+                      {pillar.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-7">
+                <CTAButton
+                  href={SPORTS_DEVELOPMENT.ctaHref}
+                  variant="white"
+                  className="w-full sm:w-auto"
+                >
+                  {SPORTS_DEVELOPMENT.ctaLabel}
+                </CTAButton>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Student Achievements & Stories Carousel */}
+      <StudentStoryCarousel />
+
+      {/* 7. Virtual Campus Exploration */}
+      <VirtualTourBanner />
+
+      {/* 8. Admissions Journey */}
       <AdmissionSteps variant="home" />
 
-      {/* 7. Red Campus Visit & Contact Banner */}
-      <ContactBanner variant="full" />
+      {/* 9. Campus Visit CTA */}
+      <ContactBanner
+        variant="full"
+        eyebrow={HOME_VISIT_CTA.eyebrow}
+        title={HOME_VISIT_CTA.title}
+        description={HOME_VISIT_CTA.description}
+        ctaLabel={HOME_VISIT_CTA.ctaLabel}
+        ctaHref={HOME_VISIT_CTA.ctaHref}
+      />
     </>
   );
 }

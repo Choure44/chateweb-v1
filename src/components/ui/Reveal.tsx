@@ -11,9 +11,9 @@ interface RevealProps {
 }
 
 const DIRECTION_OFFSETS = {
-  up: { x: 0, y: 18 },
-  left: { x: 18, y: 0 },
-  right: { x: -18, y: 0 },
+  up: { x: 0, y: 26 },
+  left: { x: 24, y: 0 },
+  right: { x: -24, y: 0 },
   none: { x: 0, y: 0 },
 } as const;
 
@@ -90,7 +90,7 @@ export function Reveal({
           ? { opacity: 0, x: offset.x, y: offset.y }
           : { opacity: 1, x: 0, y: 0 }
       }
-      transition={{ duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.62, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}

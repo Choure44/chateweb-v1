@@ -47,11 +47,11 @@ export function PageHero({
       aria-label={title}
       className={`relative overflow-hidden border-b ${
         isLight
-          ? "border-[#E6E8EC] bg-[#F5F7FA] text-[#15171D]"
-          : "border-[#181A20] bg-[#181A20] text-white"
+          ? "border-[#E6E0D6] bg-[#FAF8F5] text-[#1C1B19]"
+          : "border-[#161514] bg-[#161514] text-white"
       }`}
     >
-      {/* Background photography with subtle settle */}
+      {/* Background photography with strong full-width mobile readability scrim + directional desktop fade */}
       <motion.div
         initial={{ scale: 1.03 }}
         animate={{ scale: 1 }}
@@ -67,25 +67,37 @@ export function PageHero({
           className={`object-cover ${imagePosition}`}
         />
         {isLight ? (
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-[#F7F8FA] via-[#F7F8FA]/92 via-44% to-[#F7F8FA]/20 lg:to-transparent"
-            aria-hidden="true"
-          />
+          <>
+            <div
+              className="absolute inset-0 bg-[#FAF8F5]/90 lg:hidden"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute inset-0 hidden bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/92 via-46% to-[#FAF8F5]/20 lg:block"
+              aria-hidden="true"
+            />
+          </>
         ) : (
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-[#15171D]/92 via-[#15171D]/74 via-48% to-[#15171D]/28"
-            aria-hidden="true"
-          />
+          <>
+            <div
+              className="absolute inset-0 bg-[#161514]/84 lg:hidden"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute inset-0 hidden bg-gradient-to-r from-[#161514]/94 via-[#161514]/78 via-48% to-[#161514]/32 lg:block"
+              aria-hidden="true"
+            />
+          </>
         )}
       </motion.div>
 
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="max-w-xl">
           <nav
             aria-label="Breadcrumb"
             className={`mb-4 inline-flex items-center gap-1.5 text-xs font-medium ${
-              isLight ? "text-[#525866]" : "text-white/75"
+              isLight ? "text-[#5C5852]" : "text-white/80"
             }`}
           >
             <Link
@@ -100,7 +112,7 @@ export function PageHero({
             <span
               className={
                 isLight
-                  ? "font-semibold text-[#15171D]"
+                  ? "font-semibold text-[#1C1B19]"
                   : "font-semibold text-white"
               }
             >
@@ -122,7 +134,7 @@ export function PageHero({
                 aria-hidden="true"
               />
               <span
-                className={`text-xs font-bold uppercase tracking-wider ${
+                className={`text-sm font-semibold ${
                   isLight ? "text-[#B90016]" : "text-[#FCEBED]"
                 }`}
               >
@@ -135,8 +147,8 @@ export function PageHero({
             initial={{ opacity: 0.9, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.05, ease: EASE }}
-            className={`font-heading text-3xl font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-4xl lg:text-[2.85rem] ${
-              isLight ? "text-[#15171D]" : "text-white"
+            className={`font-heading text-3xl font-semibold leading-[1.16] tracking-[-0.02em] sm:text-5xl ${
+              isLight ? "text-[#1C1B19]" : "text-white"
             }`}
           >
             {title}
@@ -155,8 +167,8 @@ export function PageHero({
               initial={{ opacity: 0.9, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, delay: 0.1, ease: EASE }}
-              className={`mt-3 font-heading text-xl font-bold leading-snug whitespace-pre-line sm:text-2xl ${
-                isLight ? "text-[#15171D]" : "text-white/95"
+              className={`mt-3 font-heading text-lg font-medium leading-snug whitespace-pre-line sm:text-xl ${
+                isLight ? "text-[#1C1B19]" : "text-white/95"
               }`}
             >
               {subtitle}
@@ -168,8 +180,8 @@ export function PageHero({
               initial={{ opacity: 0.9, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, delay: 0.14, ease: EASE }}
-              className={`mt-3.5 max-w-lg text-sm leading-relaxed sm:text-[15.5px] ${
-                isLight ? "text-[#3F4552]" : "text-white/85"
+              className={`mt-4 max-w-lg text-[15px] leading-[1.82] sm:text-base ${
+                isLight ? "text-[#5C5852]" : "text-white/85"
               }`}
             >
               {description}
@@ -181,10 +193,14 @@ export function PageHero({
               initial={{ opacity: 0.9, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, delay: 0.18, ease: EASE }}
-              className="mt-6 flex flex-wrap items-center gap-3"
+              className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
             >
               {ctaLabel && ctaHref && (
-                <CTAButton href={ctaHref} size="md">
+                <CTAButton
+                  href={ctaHref}
+                  size="md"
+                  className="w-full sm:w-auto"
+                >
                   {ctaLabel}
                 </CTAButton>
               )}
@@ -193,6 +209,7 @@ export function PageHero({
                   href={secondaryCtaHref}
                   variant={isLight ? "secondary" : "white"}
                   size="md"
+                  className="w-full sm:w-auto"
                 >
                   {secondaryCtaLabel}
                 </CTAButton>

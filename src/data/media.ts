@@ -24,6 +24,27 @@ export const MEDIA_ASSETS = {
     height: 941,
     sourceNote: "Provided standalone campus & students reference photograph",
   },
+  homeLandingBanner1: {
+    src: "/images/home-landing-banner-1.webp",
+    alt: "Chate Residential School & Jr. College — We are No. 1, now we are aiming higher with 4 new state-of-the-art floors",
+    width: 1920,
+    height: 694,
+    sourceNote: "Provided landing home banner 1 (MAIN home scroloing   1.webp)",
+  },
+  homeLandingBanner2: {
+    src: "/images/home-landing-banner-2.webp",
+    alt: "Dream Big at Chate Residential School & Jr. College, Chhatrapati Sambhajinagar — learn, lead and build your future with us",
+    width: 1920,
+    height: 694,
+    sourceNote: "Provided landing home banner 2 (MAIN scrouling home 2.webp)",
+  },
+  homeLandingBanner3: {
+    src: "/images/home-landing-banner-3.webp",
+    alt: "Learn. Lead. — from the classroom to the playground, every day at Chate builds confident minds and kind hearts",
+    width: 1920,
+    height: 694,
+    sourceNote: "Provided landing home banner 3 (main home scrloing 3.webp)",
+  },
   academicsClassroom: {
     src: "/images/academics-classroom-study.jpg",
     alt: "Chate students writing attentively in a bright classroom with bookshelves in the background",

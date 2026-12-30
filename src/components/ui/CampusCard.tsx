@@ -26,7 +26,6 @@ export function CampusCard({
   indexLabel,
   title,
   description,
-  shortSubtitle,
   highlights,
   href,
   linkLabel = "Know more",
@@ -38,8 +37,8 @@ export function CampusCard({
   if (variant === "home") {
     const inner = (
       <MotionCard className="h-full">
-        <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E6E8EC] bg-white shadow-xs transition-all duration-200 hover:border-[#F2CFD4] hover:shadow-md">
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F7F7F8]">
+        <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E6E0D6] bg-white shadow-xs transition-all duration-200 hover:border-[#B90016]/35 hover:shadow-md">
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F3EFE9]">
             {image ? (
               <Image
                 src={image.src}
@@ -59,20 +58,20 @@ export function CampusCard({
             )}
           </div>
 
-          <div className="flex flex-1 flex-col p-4 sm:p-5">
+          <div className="flex flex-1 flex-col p-5">
             {indexLabel && (
-              <span className="text-[11.5px] font-semibold text-[#B90016]">
+              <span className="text-xs font-semibold text-[#B90016]">
                 {indexLabel}
               </span>
             )}
-            <h3 className="mt-1 font-heading text-lg font-bold text-[#15171D]">
+            <h3 className="mt-1 font-heading text-lg font-bold text-[#1C1B19]">
               {title}
             </h3>
-            <p className="mt-1.5 flex-1 text-[13.5px] leading-relaxed text-[#525866]">
+            <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[#5C5852]">
               {description}
             </p>
             {href && (
-              <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#B90016] transition-colors group-hover:text-[#8E0012]">
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#B90016] transition-colors group-hover:text-[#8E0012]">
                 {linkLabel}
                 <ArrowRight
                   className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
@@ -89,7 +88,7 @@ export function CampusCard({
       return (
         <Link
           href={href}
-          className="block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B90016]"
+          className="block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B90016]"
         >
           {inner}
         </Link>
@@ -99,14 +98,14 @@ export function CampusCard({
     return inner;
   }
 
-  // Dedicated Campus Life facility card with smooth image zoom & spring hover lift
+  // Scannable Campus Life facility card: unified vertical left alignment, lean copy (no repetitive wall of text)
   return (
     <MotionCard className="h-full">
       <article
         id={id}
-        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E6E8EC] bg-white shadow-xs transition-all duration-200 hover:border-[#F2CFD4] hover:shadow-md"
+        className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E6E0D6] bg-white shadow-xs transition-all duration-200 hover:border-[#B90016]/35 hover:shadow-md"
       >
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F7F7F8]">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F3EFE9]">
           {image ? (
             <Image
               src={image.src}
@@ -126,40 +125,35 @@ export function CampusCard({
           )}
         </div>
 
-        <div className="flex flex-1 flex-col p-5 sm:p-6">
-          <div className="flex items-start gap-3.5">
+        {/* All card text aligned cleanly along one shared left vertical axis */}
+        <div className="flex flex-1 flex-col p-6">
+          <div className="flex items-center justify-between gap-3">
+            {indexLabel && (
+              <span className="text-xs font-semibold text-[#5C5852]">
+                {indexLabel}
+              </span>
+            )}
             {icon && (
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#B90016] text-white transition-transform duration-200 group-hover:scale-105">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FCEBED] text-[#B90016]">
                 {icon}
               </span>
             )}
-            <div>
-              {indexLabel && (
-                <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#B90016]">
-                  {indexLabel}
-                </span>
-              )}
-              <h3 className="font-heading text-lg font-bold text-[#15171D]">
-                {title}
-              </h3>
-              {shortSubtitle && (
-                <p className="mt-0.5 text-sm font-medium text-[#3F4552]">
-                  {shortSubtitle}
-                </p>
-              )}
-            </div>
           </div>
 
-          <p className="mt-3.5 text-sm leading-relaxed text-[#525866]">
+          <h3 className="mt-2 font-heading text-lg font-bold text-[#1C1B19]">
+            {title}
+          </h3>
+
+          <p className="mt-1.5 text-sm leading-relaxed text-[#5C5852]">
             {description}
           </p>
 
           {highlights && highlights.length > 0 && (
-            <ul className="mt-4 space-y-1.5 border-t border-[#E6E8EC] pt-3.5 text-[13px] text-[#3F4552]">
+            <ul className="mt-4 space-y-1.5 border-t border-[#E6E0D6] pt-3.5 text-sm text-[#1C1B19]">
               {highlights.map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <span
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B90016]"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B90016]"
                     aria-hidden="true"
                   />
                   <span>{item}</span>

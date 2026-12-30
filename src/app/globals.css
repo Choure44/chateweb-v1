@@ -3,19 +3,23 @@
 @theme inline {
   --color-brand-red: #b90016;
   --color-brand-maroon: #8e0012;
-  --color-brand-pink: #fcebed;
-  --color-brand-blush: #fdf4f5;
-  --color-brand-pink-border: #f2cfd4;
-  --color-ink: #15171d;
-  --color-ink-muted: #525866;
-  --color-ink-subtle: #6e7482;
-  --color-surface: #ffffff;
-  --color-surface-soft: #f7f7f8;
-  --color-surface-dark: #181a20;
-  --color-border-subtle: #e6e8ec;
+  --color-brand-pink: #fbf0f1;
+  --color-brand-blush: #fdf6f6;
+  --color-brand-pink-border: #edd0d4;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-paper: #faf8f5;
+  --color-sand: #f3efe9;
+  --color-surface: #ffffff;
+  --color-surface-soft: #faf8f5;
+  --color-surface-dark: #161514;
+
+  --color-ink: #1c1b19;
+  --color-ink-muted: #5c5852;
+  --color-border-subtle: #e6e0d6;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-editorial: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -26,6 +30,12 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    line-height: 1.75;
+    letter-spacing: 0.005em;
   }
 
   h1,
@@ -33,13 +43,26 @@
   h3,
   h4 {
     font-family: var(--font-heading);
+    font-weight: 600;
     letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  p {
+    line-height: 1.78;
   }
 
   :focus-visible {
     outline: 2px solid #b90016;
     outline-offset: 2px;
   }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 /* Smooth offset for sticky header when jumping to anchored sections */
@@ -56,7 +79,7 @@ article[id] {
 }
 
 .placeholder-grid-light {
-  background-image: radial-gradient(#d5d8df 1px, transparent 1px);
+  background-image: radial-gradient(#d5cec4 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
@@ -70,4 +93,13 @@ article[id] {
     linear-gradient(to right, rgba(185, 0, 22, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(185, 0, 22, 0.06) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

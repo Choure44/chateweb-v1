@@ -47,35 +47,34 @@ export function VirtualTourViewer() {
   }, [goPrev, goNext]);
 
   return (
-    <div className="bg-[#181A20] text-white">
-      {/* Top immersive toolbar with Back-to-Home navigation */}
-      <div className="border-b border-white/10 bg-[#14161B]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-3 sm:gap-5">
+    <div className="bg-[#161514] text-white">
+      {/* Top immersive toolbar with clean mobile stacking */}
+      <div className="border-b border-white/10 bg-[#121110]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-3 sm:justify-start sm:gap-5">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:border-white/35 hover:bg-white/10"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:border-white/35 hover:bg-white/10"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Back to Home
             </Link>
-            <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#FCEBED]">
+            <div className="min-w-0 text-right sm:text-left">
+              <span className="hidden text-xs font-semibold text-[#FCEBED] sm:block">
                 Interactive Campus Preview
               </span>
-              <h1 className="font-heading text-lg font-extrabold text-white sm:text-xl">
+              <h1 className="truncate font-editorial text-lg font-medium text-white sm:text-2xl">
                 Virtual Campus Tour
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="hidden text-xs text-white/65 sm:inline">
-              Stop {activeStop.stopNumber} of 0{totalStops} · Use arrow keys to
-              explore
+          <div className="flex items-center justify-between gap-3 sm:justify-end">
+            <span className="text-xs text-white/80">
+              Stop {activeStop.stopNumber} of 0{totalStops}
             </span>
             <CTAButton href="/contact#book-visit" size="sm">
-              Book In-Person Visit
+              Book a Visit
             </CTAButton>
           </div>
         </div>
@@ -86,9 +85,9 @@ export function VirtualTourViewer() {
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Viewer Stage */}
           <div className="lg:col-span-8">
-            <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#111318]">
+            <div className="overflow-hidden rounded-xl border border-white/12 bg-[#121110]">
               {/* Viewport Canvas with Smooth Crossfade */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#14171F]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#121110]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeStop.id}
@@ -132,9 +131,9 @@ export function VirtualTourViewer() {
                   aria-hidden="true"
                 />
 
-                {/* Top Viewer Status Pill */}
-                <div className="absolute left-4 right-4 top-4 flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#15171D]/85 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-xs">
+                {/* Top Viewer Status Pill (hidden on small screens to avoid crowding image) */}
+                <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2 sm:left-4 sm:right-4 sm:top-4">
+                  <span className="hidden items-center gap-2 rounded-full border border-white/15 bg-[#15171D]/85 px-3 py-1 text-xs font-semibold text-white backdrop-blur-xs sm:inline-flex">
                     <Compass
                       className="h-3.5 w-3.5 text-[#FCEBED]"
                       aria-hidden="true"
@@ -149,7 +148,7 @@ export function VirtualTourViewer() {
                       aria-label={
                         isZoomed ? "Reset view zoom" : "Zoom in on view"
                       }
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#15171D]/80 text-white transition-colors hover:bg-[#B90016]"
+                      className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#15171D]/80 text-white transition-colors hover:bg-[#B90016]"
                     >
                       {isZoomed ? (
                         <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -161,32 +160,32 @@ export function VirtualTourViewer() {
                 </div>
 
                 {/* Prev / Next Controls */}
-                <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4">
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#FCEBED]">
+                <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-3 sm:inset-x-4 sm:bottom-4 sm:gap-4">
+                  <div className="min-w-0">
+                    <span className="text-xs font-semibold text-[#FCEBED]">
                       {activeStop.stopNumber} · {activeStop.category}
                     </span>
-                    <h2 className="font-heading text-xl font-extrabold text-white sm:text-2xl">
+                    <h2 className="truncate font-heading text-base font-extrabold text-white sm:text-2xl">
                       {activeStop.name}
                     </h2>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex shrink-0 items-center gap-2">
                     <button
                       type="button"
                       onClick={goPrev}
                       aria-label="Previous campus location"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#15171D]/85 text-white transition-colors hover:border-[#B90016] hover:bg-[#B90016]"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#15171D]/85 text-white transition-colors hover:border-[#B90016] hover:bg-[#B90016] sm:h-10 sm:w-10"
                     >
-                      <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                      <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       onClick={goNext}
                       aria-label="Next campus location"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#15171D]/85 text-white transition-colors hover:border-[#B90016] hover:bg-[#B90016]"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#15171D]/85 text-white transition-colors hover:border-[#B90016] hover:bg-[#B90016] sm:h-10 sm:w-10"
                     >
-                      <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                      <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -225,7 +224,7 @@ export function VirtualTourViewer() {
           {/* Right Campus Location Selector */}
           <aside
             aria-label="Campus location selector"
-            className="flex flex-col rounded-2xl border border-white/12 bg-[#14161B] p-4 sm:p-5 lg:col-span-4"
+            className="flex flex-col rounded-xl border border-white/12 bg-[#121110] p-4 sm:p-5 lg:col-span-4"
           >
             <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-3">
               <div className="flex items-center gap-2">
@@ -285,7 +284,7 @@ export function VirtualTourViewer() {
                       <span className="block truncate text-sm font-semibold">
                         {stop.name}
                       </span>
-                      <span className="block truncate text-[11px] text-white/55">
+                      <span className="block truncate text-xs text-white/65">
                         {stop.category}
                       </span>
                     </div>

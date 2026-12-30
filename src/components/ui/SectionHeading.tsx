@@ -34,14 +34,14 @@ export function SectionHeading({
           {showRule && (
             <span
               className={`h-0.5 w-7 rounded-full ${
-                inverted ? "bg-white/75" : "bg-[#B90016]"
+                inverted ? "bg-white/80" : "bg-[#B90016]"
               }`}
               aria-hidden="true"
             />
           )}
           {eyebrow && (
             <span
-              className={`text-sm font-semibold tracking-wide ${
+              className={`text-sm font-semibold ${
                 inverted ? "text-[#FCEBED]" : "text-[#B90016]"
               }`}
             >
@@ -52,15 +52,15 @@ export function SectionHeading({
       )}
 
       <h2
-        className={`font-heading text-2xl font-extrabold leading-[1.18] whitespace-pre-line sm:text-3xl lg:text-[2.15rem] ${
-          inverted ? "text-white" : "text-[#15171D]"
+        className={`font-heading text-2xl font-semibold leading-[1.2] tracking-[-0.02em] whitespace-pre-line sm:text-3xl lg:text-[2.2rem] ${
+          inverted ? "text-white" : "text-[#B90016]"
         }`}
       >
         {title}
         {accentWord && (
           <>
             {" "}
-            <span className={inverted ? "text-[#FCEBED]" : "text-[#B90016]"}>
+            <span className={inverted ? "text-[#FCEBED]" : "text-[#1C1B19]"}>
               {accentWord}
             </span>
           </>
@@ -69,8 +69,8 @@ export function SectionHeading({
 
       {description && (
         <p
-          className={`mt-3 text-sm leading-relaxed sm:text-[15.5px] ${
-            inverted ? "text-white/80" : "text-[#525866]"
+          className={`mt-4 text-[15px] font-normal leading-[1.82] sm:text-base ${
+            inverted ? "text-white/85" : "text-[#5C5852]"
           }`}
         >
           {description}

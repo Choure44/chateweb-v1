@@ -20,15 +20,15 @@ export const VIRTUAL_TOUR_STOPS: TourStop[] = [
     name: "Chate Residential Campus",
     category: "Campus Overview",
     summary:
-      "Aerial overview of the integrated Chate Residential Campus featuring academic wings, hostel blocks, and the landscaped central green courtyard.",
+      "Main exterior of the integrated Chate Residential Campus featuring academic wings, hostel blocks, and green landscaped grounds.",
     highlights: [
       "Integrated School + Jr. College campus",
       "Gated, safe residential surroundings",
-      "Open green courtyard and assembly space",
+      "Open green walkways and assembly space",
     ],
-    image: MEDIA_ASSETS.chateCampusAerial,
-    fitMode: "contain",
-    panoramaStatus: "Official Campus View · 360° Interactive Panorama Ready",
+    image: MEDIA_ASSETS.campusBuilding,
+    fitMode: "cover",
+    panoramaStatus: "Campus Exterior · 360° Ready",
   },
   {
     id: "regular-assessments",
@@ -129,17 +129,17 @@ export const VIRTUAL_TOUR_STOPS: TourStop[] = [
   {
     id: "morning-yoga",
     stopNumber: "08",
-    name: "Morning Yoga & Fitness Grounds",
+    name: "Sports & Fitness Grounds",
     category: "Wellness & Sports",
     summary:
-      "Daily morning yoga and outdoor fitness on the green lawn cultivate concentration, physical health, and calm mental clarity.",
+      "Expansive green campus playing ground supporting daily morning fitness, football, athletics, and structured evening outdoor games.",
     highlights: [
-      "Guided daily morning yoga sessions",
-      "Improves concentration & reduces exam stress",
-      "Open green lawn overlooking the campus",
+      "Daily scheduled physical training & play",
+      "Football, athletics & team tournaments",
+      "Healthy outdoor residential lifestyle",
     ],
-    image: MEDIA_ASSETS.chateMorningYoga,
-    fitMode: "contain",
-    panoramaStatus: "Official Wellness View · 360° Interactive Panorama Ready",
+    image: MEDIA_ASSETS.campusSportsField,
+    fitMode: "cover",
+    panoramaStatus: "Sports Grounds · 360° Ready",
   },
 ];

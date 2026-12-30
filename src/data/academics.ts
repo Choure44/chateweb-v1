@@ -2,12 +2,12 @@ import { MEDIA_ASSETS } from "./media";
 
 export const ACADEMICS_HERO = {
   breadcrumb: "Academics",
-  eyebrow: "Academics",
-  titleLead: "Building a strong foundation for a",
-  titleAccent: "brighter future.",
+  eyebrow: "Academics · Classes 5 to 12",
+  titleLead: "Depth before speed. Clarity before",
+  titleAccent: "exams.",
   description:
-    "At Chate Residential School & Jr. College, we provide a structured and inspiring academic environment from Class 5 to 12, balancing conceptual clarity, discipline, and competitive preparation.",
-  ctaLabel: "Explore Learning Pathways",
+    "Whether a learner is stepping into Class 5 or preparing for Class 12 Science entrances, our academic structure pairs conceptual classroom rigor with calm weekly testing and unhurried personal doubt resolution.",
+  ctaLabel: "Explore Learning Stages",
   ctaHref: "#pathways",
   image: MEDIA_ASSETS.chateRegularTests,
 } as const;
@@ -25,98 +25,98 @@ export interface AcademicPathway {
 export const ACADEMIC_PATHWAYS: AcademicPathway[] = [
   {
     id: "classes-5-7",
-    stage: "Foundation",
+    stage: "Middle School",
     classes: "Classes 5 – 7",
-    tagline: "Build strong basics.",
+    tagline: "Curious minds, unhurried fundamentals.",
     icon: "book-open",
     description:
-      "A nurturing middle-school program designed to establish disciplined study habits, language proficiency, and deep curiosity in mathematics and sciences.",
+      "Middle school removes academic anxiety by building crisp fluency in mathematics, science, and languages while teaching learners how to organize notes, read independently, and think clearly.",
     focusPoints: [
-      "Strong core fundamentals in Mathematics, Science, Languages & Social Studies",
-      "Guided reading, structured homework hours, and neat study practices",
-      "Early exposure to logical reasoning and school-level Olympiads",
+      "Concept-first mastery across Mathematics, Science, Languages & Social Sciences",
+      "Supervised afternoon homework blocks that build self-reliance",
+      "Gentle logical reasoning and Olympiad exposure without pressure",
     ],
   },
   {
     id: "classes-8-10",
-    stage: "Competitive Foundation",
+    stage: "High School",
     classes: "Classes 8 – 10",
-    tagline: "Explore & Excel.",
+    tagline: "Analytical strength for board mastery.",
     icon: "trophy",
     description:
-      "Systematic board preparation paired with analytical problem-solving so students transition smoothly into high school assessments and future entrance pathways.",
+      "Students progress methodically through CBSE or Maharashtra State Board syllabi alongside weekly chapter tests and analytical problem solving that lay natural groundwork for higher science tracks.",
     focusPoints: [
-      "Thorough syllabus mastery for CBSE and Maharashtra State Board tracks",
-      "Weekly chapter-wise tests, paper-writing practice, and concept reinforcement",
-      "Structured early foundation for national competitive and scholarship exams",
+      "Thorough CBSE and Maharashtra State Board conceptual coverage",
+      "Weekly written evaluations with guided error analysis",
+      "Early analytical grounding for NEET, JEE, MHT-CET, NDA & scholarships",
     ],
   },
   {
     id: "classes-11-12",
-    stage: "Junior College · Science",
+    stage: "Jr. College Science",
     classes: "Classes 11 – 12",
-    tagline: "Prepare for a brighter tomorrow.",
+    tagline: "Two focused years, zero commute lost.",
     icon: "atom",
     description:
-      "Focused residential Junior College environment integrating Class 11–12 Science board academics with disciplined competitive exam preparation.",
+      "Junior College merges Class 11–12 Physics, Chemistry, Mathematics, and Biology boards with dedicated competitive exam mentoring inside a calm, mobile-free residential environment.",
     focusPoints: [
-      "Integrated Physics, Chemistry, Mathematics & Biology academic schedule",
-      "Dedicated mentoring and test series aligned with JEE, NEET & MHT-CET preparation",
-      "Distraction-free residential study hours with faculty doubt resolution",
+      "Synchronized board syllabus and national entrance test calendar",
+      "On-campus subject faculty available during supervised evening self-study",
+      "Direct leadership review of weekly test trajectories and revision goals",
     ],
   },
 ];
 
 export const LEARNING_APPROACH = {
-  eyebrow: "Our Learning Approach",
-  title: "Balanced academics, character, and personal guidance.",
+  eyebrow: "Mentorship & Testing Rhythm",
+  title: "How ordinary weekdays turn into extraordinary readiness.",
   description:
-    "Every student learns differently. Our residential campus combines classroom instruction with supervised self-study, frequent feedback, and close one-on-one teacher mentorship.",
+    "Great preparation rarely comes from last-minute marathons. It comes from predictable daily study blocks, immediate feedback on doubts, and teachers who know how each student thinks.",
   checklist: [
-    "Experienced and dedicated faculty",
-    "Modern, concept-first teaching methods",
-    "Regular assessments & structured progress tracking",
-    "Personalized doubt-clearing and weekly guidance",
-    "Focus on both board mastery and competitive readiness",
+    "Faculty who teach concepts from first principles before formulas",
+    "Scheduled weekly chapter tests that normalize exam temperament",
+    "Desk-side doubt resolution rather than waiting for term-end reviews",
+    "Supervised mobile-free self-study hours built into every evening",
+    "Honest, periodic academic briefings shared directly with parents",
   ],
   image: MEDIA_ASSETS.chatePersonalMentoring,
   secondaryImage: MEDIA_ASSETS.chatePrincipalDesk,
   supportPillars: [
     {
-      title: "Supervised Self-Study",
+      title: "Protected Self-Study",
       description:
-        "Dedicated daily study blocks help residential learners revise concepts and complete assignments without last-minute pressure.",
+        "Daily quiet study hours ensure concepts taught in the morning are revised and practiced the very same day.",
     },
     {
-      title: "Weekly Assessments",
+      title: "Diagnostic Weekly Tests",
       description:
-        "Regular tests identify conceptual gaps early so teachers can provide targeted remedial guidance.",
+        "Short, regular assessments catch conceptual gaps immediately so teachers can step in before topics pile up.",
     },
     {
-      title: "Parent Progress Updates",
+      title: "Candid Parent Briefings",
       description:
-        "Clear, periodic communication keeps families informed about academic growth, attendance, and wellbeing.",
+        "Families stay informed on attendance, test progression, and personal adjustment—not just final marksheets.",
     },
     {
-      title: "Holistic Balance",
+      title: "Sustainable Pace",
       description:
-        "Morning yoga, physical fitness, and personal discipline sit alongside classroom rigor for sustainable performance.",
+        "Morning PT, outdoor sports, and full night rest protect mental freshness across intense academic years.",
     },
   ],
 } as const;
 
 export const ACADEMIC_HIGHLIGHTS = {
-  eyebrow: "Academic Highlights",
-  title: "Designed for consistent, disciplined growth.",
+  eyebrow: "Boards & Entrance Readiness",
+  title: "One roof for schooling and competitive direction.",
   description:
-    "Our residential academic framework supports learners from Class 5 through Junior College under one focused roof.",
-  ctaLabel: "Enquire About Curriculum",
+    "Speak with an academic coordinator to match your child’s current grade with the right board track and study calendar.",
+  ctaLabel: "Discuss Grade & Board Options",
   ctaHref: "/admissions#enquiry",
   items: [
-    { icon: "award" as const, label: "Structured Assessments" },
-    { icon: "users" as const, label: "Dedicated Faculty" },
-    { icon: "book-open" as const, label: "Modern Classrooms" },
-    { icon: "trending-up" as const, label: "Focused Learning" },
+    { icon: "award" as const, label: "CBSE & State Board" },
+    { icon: "users" as const, label: "Weekly Mentorship" },
+    { icon: "book-open" as const, label: "Diagnostic Tests" },
+    { icon: "trending-up" as const, label: "NEET · JEE · CET · NDA" },
   ],
   image: MEDIA_ASSETS.chatePrincipalDesk,
 } as const;

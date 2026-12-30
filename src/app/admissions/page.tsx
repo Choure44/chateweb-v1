@@ -14,57 +14,64 @@ import { Reveal } from "@/components/ui/Reveal";
 export const metadata: Metadata = {
   title: "Admissions",
   description:
-    "Four-step admission process, prospectus information, and admission enquiry for Classes 5 to 12 at Chate Residential School & Jr. College, Chhatrapati Sambhajinagar.",
+    "Begin a family conversation for Classes 5 to 12 admissions, residential hostel enquiries, and campus visits at Chate Residential School & Jr. College, Chhatrapati Sambhajinagar.",
 };
 
 export default function AdmissionsPage() {
   return (
     <>
-      {/* Admission Hero matching admissions.png */}
+      {/* Editorial Admission Hero */}
       <PageHero
         breadcrumb={ADMISSIONS_HERO.breadcrumb}
         eyebrow={ADMISSIONS_HERO.eyebrow}
         title={ADMISSIONS_HERO.title}
+        titleAccent={ADMISSIONS_HERO.titleAccent}
         subtitle={ADMISSIONS_HERO.subtitle}
         description={ADMISSIONS_HERO.description}
         ctaLabel={ADMISSIONS_HERO.ctaLabel}
         ctaHref={ADMISSIONS_HERO.ctaHref}
-        secondaryCtaLabel="Take Virtual Tour"
+        secondaryCtaLabel="Preview Campus Online"
         secondaryCtaHref="/virtual-tour"
         image={ADMISSIONS_HERO.image}
-        imagePosition="object-[65%_center]"
+        imagePosition="object-[65%_15%]"
         theme="dark"
       />
 
-      {/* Four-Step Admission Process */}
+      {/* Four-Step Admission Journey */}
       <AdmissionSteps variant="admissions" />
 
-      {/* Split Cards Row: Admission Enquiry + Download Prospectus (matching admissions.png) */}
+      {/* Direct Helpline & Prospectus Split */}
       <section
-        aria-label="Admission enquiry and prospectus"
-        className="border-t border-[#E6E8EC] bg-white py-10 sm:py-14"
+        aria-label="Direct counselling and school prospectus"
+        className="border-t border-[#E6E0D6] bg-white py-14 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="grid gap-6 lg:grid-cols-2">
-              {/* Left Admission Enquiry Direct Card */}
-              <div className="flex h-full flex-col justify-between rounded-2xl border border-[#F2CFD4] bg-[#FDF4F5] p-6 sm:p-7">
+              {/* Direct Admissions Desk */}
+              <div className="flex h-full flex-col justify-between rounded-xl border border-[#E6E0D6] bg-[#FAF8F5] p-6 sm:p-7">
                 <div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3.5">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#B90016] text-white">
                       <PhoneCall className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div>
-                      <h2 className="font-heading text-xl font-extrabold text-[#15171D]">
-                        Admission Enquiry
+                      <span className="block text-xs font-semibold text-[#B90016]">
+                        Direct Helpline
+                      </span>
+                      <h2 className="font-editorial text-2xl font-medium text-[#1C1B19]">
+                        Speak with a Coordinator
                       </h2>
-                      <p className="text-xs text-[#525866]">
-                        Have a question? Get in touch with our admissions team.
-                      </p>
                     </div>
                   </div>
 
-                  <div className="mt-5 space-y-3 text-sm text-[#15171D]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#5C5852]">
+                    Prefer talking through grade openings, board alignment, and
+                    hostel routines before submitting a form? Call our Satara
+                    Deolai Parisar desk directly.
+                  </p>
+
+                  <div className="mt-5 space-y-3 border-t border-[#E6E0D6] pt-5 text-sm text-[#1C1B19]">
                     <div className="flex flex-wrap items-center gap-2.5">
                       <Phone
                         className="h-4 w-4 shrink-0 text-[#B90016]"
@@ -76,7 +83,7 @@ export default function AdmissionsPage() {
                       >
                         {SITE_CONFIG.phones[0].display}
                       </a>
-                      <span className="text-[#9AA0AE]" aria-hidden="true">
+                      <span className="text-[#5C5852]" aria-hidden="true">
                         |
                       </span>
                       <a
@@ -100,31 +107,35 @@ export default function AdmissionsPage() {
                       </a>
                     </div>
 
-                    <p className="text-xs leading-relaxed text-[#525866]">
+                    <p className="text-xs leading-relaxed text-[#5C5852]">
                       {SITE_CONFIG.visitingHours}
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-6">
-                  <CTAButton href="/contact#book-visit" variant="outline-red">
-                    Book a Campus Visit
+                  <CTAButton
+                    href="/contact#book-visit"
+                    variant="outline-red"
+                    className="w-full sm:w-auto"
+                  >
+                    Book a Visit
                   </CTAButton>
                 </div>
               </div>
 
-              {/* Right Download Prospectus Card */}
+              {/* Official Prospectus Request Card */}
               <ProspectusCard />
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* Eligibility & Online Admission Enquiry Form */}
+      {/* Eligibility Checklist & Online Enquiry Form */}
       <section
         id="enquiry"
         aria-labelledby="admission-enquiry-form-heading"
-        className="border-t border-[#E6E8EC] bg-[#F7F7F8] py-14 sm:py-16 lg:py-20"
+        className="border-t border-[#E6E0D6] bg-[#F3EFE9] py-16 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -133,24 +144,24 @@ export default function AdmissionsPage() {
                 <SectionHeading
                   showRule
                   eyebrow="Before You Apply"
-                  title="Key Admission Guidelines"
-                  description="Our team guides every family personally on grade placement, academic boards, and residential hostel readiness."
+                  title="Practical details for parents & students."
+                  description="We keep admission requirements straightforward so your family can focus on whether Chate feels like the right home for the next academic chapter."
                 />
 
                 <dl className="mt-7 space-y-4">
                   {ADMISSIONS_ELIGIBILITY.map((item) => (
                     <div
                       key={item.label}
-                      className="rounded-xl border border-[#E6E8EC] bg-white p-4 shadow-xs"
+                      className="rounded-xl border border-[#E6E0D6] bg-white p-4 shadow-xs"
                     >
-                      <dt className="flex items-center gap-2 font-heading text-sm font-bold text-[#15171D]">
+                      <dt className="flex items-center gap-2 font-heading text-sm font-bold text-[#1C1B19]">
                         <CheckCircle2
                           className="h-4 w-4 shrink-0 text-[#B90016]"
                           aria-hidden="true"
                         />
                         {item.label}
                       </dt>
-                      <dd className="mt-1.5 pl-6 text-xs leading-relaxed text-[#525866] sm:text-[13px]">
+                      <dd className="mt-1.5 pl-6 text-sm leading-relaxed text-[#5C5852]">
                         {item.value}
                       </dd>
                     </div>
@@ -161,8 +172,8 @@ export default function AdmissionsPage() {
               <div className="lg:col-span-7">
                 <ContactForm
                   mode="admissions"
-                  title="Admission Enquiry Form"
-                  subtitle="Share your details below and our admissions office will help schedule a call or campus visit."
+                  title="Share Your Admission Enquiry"
+                  subtitle="Tell us your child's grade and residential preference—our admissions office will follow up to schedule a personal briefing or campus visit."
                 />
               </div>
             </div>
@@ -170,12 +181,12 @@ export default function AdmissionsPage() {
         </div>
       </section>
 
-      {/* Campus Visit CTA */}
+      {/* Compact Campus Visit CTA */}
       <ContactBanner
         variant="compact"
-        title="See the classrooms and hostels in person."
-        description="Schedule a guided visit to Satara Deolai Parisar, Chhatrapati Sambhajinagar with your family."
-        ctaLabel="Plan Your Campus Visit"
+        title="Walk the classrooms and hostels before you decide."
+        description="Bring your child along to Satara Deolai Parisar so both parent and student feel confident in the next step."
+        ctaLabel="Book a Visit"
         ctaHref="/contact#book-visit"
       />
     </>

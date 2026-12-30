@@ -97,15 +97,15 @@ export function ContactForm({
   };
 
   const inputBaseClass =
-    "mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#15171D] placeholder:text-[#8A909E] transition-colors focus:border-[#B90016] focus:outline-none";
+    "mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#1C1B19] placeholder:text-[#5C5852]/70 transition-colors focus:border-[#B90016] focus:outline-none";
 
   return (
-    <div className="rounded-2xl border border-[#E6E8EC] bg-white p-6 shadow-xs sm:p-8">
-      <h3 className="font-heading text-xl font-extrabold text-[#15171D] sm:text-2xl">
+    <div className="rounded-xl border border-[#E6E0D6] bg-white p-6 shadow-xs sm:p-8">
+      <h3 className="font-editorial text-2xl font-medium text-[#1C1B19] sm:text-3xl">
         {title}
       </h3>
       {subtitle && (
-        <p className="mt-1.5 text-sm text-[#525866]">{subtitle}</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-[#5C5852]">{subtitle}</p>
       )}
 
       {submittedData && (
@@ -410,13 +410,13 @@ export function ContactForm({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-          <CTAButton type="submit" size="lg">
+          <CTAButton type="submit" size="lg" className="w-full sm:w-auto">
             {mode === "admissions" ? "Submit Admission Enquiry" : "Send Message"}
           </CTAButton>
 
           <a
             href={SITE_CONFIG.phones[0].href}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#525866] hover:text-[#B90016]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5C5852] hover:text-[#B90016]"
           >
             <Phone className="h-3.5 w-3.5 text-[#B90016]" aria-hidden="true" />
             Or call {SITE_CONFIG.phones[0].display}

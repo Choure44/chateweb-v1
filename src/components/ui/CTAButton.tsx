@@ -28,13 +28,14 @@ const VARIANT_CLASSES: Record<CTAButtonVariant, string> = {
   "outline-red":
     "bg-white text-[#B90016] border border-[#B90016] hover:bg-[#FCEBED]",
   white:
-    "bg-white text-[#15171D] border border-white hover:bg-[#FCEBED] hover:text-[#8E0012] shadow-xs",
+    "bg-white text-[#15171D] border border-white hover:bg-[#FCEBED] hover:text-[#B90016] shadow-xs",
 };
 
+// Consolidated shared button metrics so primary/secondary CTAs share one cohesive system
 const SIZE_CLASSES: Record<CTAButtonSize, string> = {
-  sm: "px-4 py-2 text-xs sm:text-sm gap-1.5",
+  sm: "px-4 py-2 text-xs gap-1.5",
   md: "px-5 py-2.5 text-sm gap-2",
-  lg: "px-6 py-3 text-sm sm:text-[15px] gap-2.5",
+  lg: "px-5 py-2.5 text-sm gap-2",
 };
 
 export function CTAButton({
@@ -52,7 +53,7 @@ export function CTAButton({
   ariaLabel,
 }: CTAButtonProps) {
   const classes = [
-    "group inline-flex items-center justify-center rounded-full font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B90016] disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap",
+    "group inline-flex items-center justify-center rounded-full font-semibold transition-[transform,box-shadow,background-color,border-color,color] duration-300 ease-out hover:scale-[1.03] hover:shadow-md active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B90016] disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     className,

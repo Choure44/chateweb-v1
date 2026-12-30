@@ -8,7 +8,7 @@ import { CTAButton } from "@/components/ui/CTAButton";
 export const metadata: Metadata = {
   title: "Virtual Campus Tour",
   description:
-    "Explore Chate Residential School & Jr. College in Chhatrapati Sambhajinagar through our interactive virtual campus stop selector before booking an in-person visit.",
+    "Explore Chate Residential School & Jr. College in Chhatrapati Sambhajinagar stop by stop through our interactive campus tour viewer before visiting in person.",
 };
 
 export default function VirtualTourPage() {
@@ -17,84 +17,93 @@ export default function VirtualTourPage() {
       {/* Dedicated Immersive Tour Viewer + Campus Location Selector */}
       <VirtualTourViewer />
 
-      {/* What to Expect During an In-Person Visit */}
+      {/* From Screen to Campus Bridge */}
       <section
         aria-labelledby="in-person-visit-heading"
-        className="bg-white py-14 sm:py-16"
+        className="bg-[#FAF8F5] py-16 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <span className="text-sm font-semibold text-[#B90016]">
-                From Screen to Campus
-              </span>
+              <div className="flex items-center gap-2.5">
+                <span
+                  className="h-0.5 w-7 rounded-full bg-[#B90016]"
+                  aria-hidden="true"
+                />
+                <span className="text-sm font-semibold text-[#B90016]">
+                  From Screen to Campus
+                </span>
+              </div>
               <h2
                 id="in-person-visit-heading"
-                className="mt-2 font-heading text-2xl font-extrabold text-[#15171D] sm:text-3xl"
+                className="mt-3 font-editorial text-3xl font-medium leading-[1.12] text-[#1C1B19] sm:text-4xl"
               >
-                Continue your tour in person.
+                Screens show the spaces. A visit shows the warmth.
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#525866]">
-                A virtual preview is the best way to get oriented — visiting in
-                person lets your family experience the classrooms, hostel care,
-                and faculty warmth firsthand.
+              <p className="mt-3 text-sm leading-relaxed text-[#5C5852] sm:text-base">
+                Once you have previewed the stops above, come spend an hour at
+                Satara Deolai Parisar to talk with teachers, observe a class,
+                and let your child picture life on campus.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 rounded-full border border-[#CFD3DC] px-5 py-2.5 text-sm font-semibold text-[#15171D] transition-colors hover:border-[#B90016] hover:text-[#B90016]"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E6E0D6] bg-white px-5 py-2.5 text-sm font-semibold text-[#1C1B19] transition-colors hover:border-[#B90016] hover:text-[#B90016]"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 Back to Home
               </Link>
-              <CTAButton href="/contact#book-visit">
-                Book a Campus Visit
+              <CTAButton
+                href="/contact#book-visit"
+                className="w-full sm:w-auto"
+              >
+                Book a Visit
               </CTAButton>
             </div>
           </div>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            <div className="rounded-2xl border border-[#E6E8EC] bg-[#F7F7F8] p-5">
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            <div className="rounded-xl border border-[#E6E0D6] bg-white p-6">
               <Compass
                 className="h-5 w-5 text-[#B90016]"
                 aria-hidden="true"
               />
-              <h3 className="mt-3 font-heading text-base font-bold text-[#15171D]">
-                Guided Walkthrough
+              <h3 className="mt-3 font-heading text-base font-bold text-[#1C1B19]">
+                Walk Every Wing
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#525866] sm:text-[13.5px]">
-                Tour academic classrooms, outdoor sports grounds, and
-                supervised residential wings with a school coordinator.
+              <p className="mt-2 text-sm leading-relaxed text-[#5C5852]">
+                Step inside academic classrooms, quiet evening study halls,
+                separate boys &amp; girls hostels, and the communal dining hall.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E6E8EC] bg-[#F7F7F8] p-5">
+            <div className="rounded-xl border border-[#E6E0D6] bg-white p-6">
               <ShieldCheck
                 className="h-5 w-5 text-[#B90016]"
                 aria-hidden="true"
               />
-              <h3 className="mt-3 font-heading text-base font-bold text-[#15171D]">
+              <h3 className="mt-3 font-heading text-base font-bold text-[#1C1B19]">
                 Meet Faculty &amp; Wardens
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#525866] sm:text-[13.5px]">
-                Ask questions about daily routines, academic mentoring, meals,
-                and safety directly to the people caring for students.
+              <p className="mt-2 text-sm leading-relaxed text-[#5C5852]">
+                Speak candidly with the subject mentors and residential wardens
+                who look after academic discipline and daily well-being.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E6E8EC] bg-[#F7F7F8] p-5">
+            <div className="rounded-xl border border-[#E6E0D6] bg-white p-6">
               <CalendarCheck2
                 className="h-5 w-5 text-[#B90016]"
                 aria-hidden="true"
               />
-              <h3 className="mt-3 font-heading text-base font-bold text-[#15171D]">
-                Personal Admission Counselling
+              <h3 className="mt-3 font-heading text-base font-bold text-[#1C1B19]">
+                Tailored Grade Guidance
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#525866] sm:text-[13.5px]">
-                Discuss Classes 5–12 pathways, board options, and the four-step
-                enrolment journey tailored to your child.
+              <p className="mt-2 text-sm leading-relaxed text-[#5C5852]">
+                Compare CBSE and Maharashtra State Board options and clarify the
+                four-step enrolment timeline for Classes 5 to 12.
               </p>
             </div>
           </div>
@@ -103,9 +112,9 @@ export default function VirtualTourPage() {
 
       <ContactBanner
         variant="compact"
-        title="Ready to visit Chate Residential School & Jr. College?"
-        description="Book a family tour at Satara Deolai Parisar, Chhatrapati Sambhajinagar."
-        ctaLabel="Book Your Visit"
+        title="Ready to step onto the Satara Deolai Parisar campus?"
+        description="Choose a weekday or Saturday morning to tour Chate Residential School & Jr. College with your family."
+        ctaLabel="Book a Visit"
         ctaHref="/contact#book-visit"
       />
     </>
