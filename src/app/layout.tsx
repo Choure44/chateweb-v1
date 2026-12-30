@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
 import type { ReactNode } from "react";
 import { SITE_CONFIG } from "@/data/site";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -9,18 +8,11 @@ import { Footer } from "@/components/layout/Footer";
 import { SchoolGuide } from "@/components/school-guide/SchoolGuide";
 import "./globals.css";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-poppins",
-  display: "swap",
-});
-
 const SITE_DESCRIPTION =
   "Chate Residential School & Jr. College in Chhatrapati Sambhajinagar — a mobile-free residential school and junior college for Classes 5 to 12 combining CBSE & State Board academics, personal mentoring, and active campus life.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://chateweb-v1.vercel.app"),
+  metadataBase: new URL("https://choure44.github.io/chateweb-v1"),
   title: {
     default: `${SITE_CONFIG.schoolName}, ${SITE_CONFIG.city}`,
     template: `%s | ${SITE_CONFIG.schoolName}`,
@@ -42,7 +34,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/images/home-hero-students-campus.png",
+        url: "https://choure44.github.io/chateweb-v1/images/home-hero-students-campus.png",
         width: 1672,
         height: 941,
         alt: `${SITE_CONFIG.schoolName} campus and students`,
@@ -53,13 +45,13 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_CONFIG.schoolName}, ${SITE_CONFIG.city}`,
     description: SITE_DESCRIPTION,
-    images: ["/images/home-hero-students-campus.png"],
+    images: ["https://choure44.github.io/chateweb-v1/images/home-hero-students-campus.png"],
   },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={poppins.variable}>
+    <html lang="en">
       <body className="flex min-h-screen flex-col bg-white text-[#1C1B19] antialiased">
         <MotionProvider>
           <a
