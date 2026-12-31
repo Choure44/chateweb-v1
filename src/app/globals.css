@@ -17,9 +17,9 @@
   --color-ink-muted: #5c5852;
   --color-border-subtle: #e6e0d6;
 
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-editorial: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-editorial: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
