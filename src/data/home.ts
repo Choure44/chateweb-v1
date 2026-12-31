@@ -64,10 +64,34 @@ export const CHATE_PHILOSOPHY = {
       ctaHref: "/campus-life#daily-rhythm",
     },
   },
+  slides: [
+    {
+      id: "philosophy-parent-mentoring",
+      image: MEDIA_ASSETS.philosophyParentMentoring,
+      objectPosition: "object-[center_62%]",
+    },
+    {
+      id: "philosophy-students-campus",
+      image: MEDIA_ASSETS.philosophyStudentsCampus,
+      objectPosition: "object-center",
+    },
+  ],
   heritageFacts: [
-    { figure: "1986", label: "Chate Group roots in Chhatrapati Sambhajinagar" },
-    { figure: "5 – 12", label: "Seamless residential progression to Jr. College" },
-    { figure: "2 Boards", label: "CBSE & Maharashtra State Board academic tracks" },
+    {
+      figure: "1986",
+      label: "Chate Group roots in Chhatrapati Sambhajinagar",
+      counter: { type: "number" as const, target: 1986 },
+    },
+    {
+      figure: "5 – 12",
+      label: "Seamless residential progression to Jr. College",
+      counter: { type: "range" as const, startTarget: 5, endTarget: 12 },
+    },
+    {
+      figure: "2 Boards",
+      label: "CBSE & Maharashtra State Board academic tracks",
+      counter: { type: "suffix" as const, target: 2, suffix: " Boards" },
+    },
   ],
 } as const;
 

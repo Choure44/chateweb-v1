@@ -45,6 +45,20 @@ export const MEDIA_ASSETS = {
     height: 694,
     sourceNote: "Provided landing home banner 3 (main home scrloing 3.webp)",
   },
+  philosophyParentMentoring: {
+    src: "/images/philosophy-parent-mentoring.jpg",
+    alt: "Teacher conversing warmly with a parent and student inside Chate Residential School",
+    width: 397,
+    height: 377,
+    sourceNote: "Provided philosophy slider photo 1 (parent-teacher-student meeting)",
+  },
+  philosophyStudentsCampus: {
+    src: "/images/philosophy-students-campus.jpg",
+    alt: "Four smiling students studying books and collaborating together on the green campus lawn",
+    width: 1536,
+    height: 1024,
+    sourceNote: "Provided philosophy slider photo 2 (students reading on campus lawn)",
+  },
   academicsClassroom: {
     src: "/images/academics-classroom-study.jpg",
     alt: "Chate students writing attentively in a bright classroom with bookshelves in the background",

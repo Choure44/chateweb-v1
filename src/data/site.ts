@@ -19,8 +19,9 @@ export const SITE_CONFIG = {
     href: "mailto:chateschoolgmb@gmail.com",
   },
   visitingHours: "Monday to Saturday, 9:00 AM – 5:00 PM (Campus visits by prior appointment recommended)",
-  googleMapsSearchUrl:
-    "https://www.google.com/maps/search/?api=1&query=Chate+Residential+School+and+Jr+College+Satara+Deolai+Parisar+Chhatrapati+Sambhajinagar",
+  googleMapsSearchUrl: "https://maps.app.goo.gl/D7gJFmzX5mYAYunHA",
+  googleMapsEmbedUrl:
+    "https://www.google.com/maps?q=Chate+Residential+School+Satara+Deolai+Beed+Bypass+Chhatrapati+Sambhajinagar+431010&hl=en&z=16&output=embed",
   socialLinks: [
     { label: "YouTube", href: "#footer-social", note: "Official link to be connected" },
     { label: "Facebook", href: "#footer-social", note: "Official link to be connected" },

@@ -147,36 +147,66 @@ export default function ContactPage() {
                   </li>
                 </ul>
 
-                {/* Directions & Campus Location Card */}
-                <div className="mt-8 overflow-hidden rounded-xl border border-[#E6E0D6] bg-white">
-                  <div className="map-grid-pattern relative flex flex-col items-center justify-center px-5 py-8 text-center">
-                    <span className="inline-flex items-center rounded-full border border-[#E6E0D6] bg-white px-3 py-0.5 text-xs font-semibold text-[#B90016]">
-                      Satara Deolai Parisar
+                {/* Live Google Maps Campus Preview & Direct Link Card */}
+                <div className="mt-8 overflow-hidden rounded-xl border border-[#E6E0D6] bg-white shadow-xs">
+                  <div className="flex items-center justify-between gap-3 border-b border-[#E6E0D6] bg-[#FAF8F5] px-4 py-3">
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#1C1B19]">
+                      <MapPin
+                        className="h-4 w-4 shrink-0 text-[#B90016]"
+                        aria-hidden="true"
+                      />
+                      Live Campus Map
                     </span>
+                    <a
+                      href={SITE_CONFIG.googleMapsSearchUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#B90016] transition-colors hover:text-[#8E0012] hover:underline"
+                    >
+                      Open in Google Maps
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
 
-                    <div className="mt-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#B90016] text-white shadow-sm">
-                      <MapPin className="h-6 w-6" aria-hidden="true" />
+                  <div className="relative w-full bg-[#F3EFE9]">
+                    <iframe
+                      title="Chate Residential School & Jr. College campus location on Google Maps"
+                      src={SITE_CONFIG.googleMapsEmbedUrl}
+                      loading="lazy"
+                      allowFullScreen
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="block h-[260px] w-full border-0 sm:h-[300px]"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-3 border-t border-[#E6E0D6] bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="min-w-0">
+                      <p className="font-heading text-sm font-bold text-[#1C1B19]">
+                        {SITE_CONFIG.schoolName}
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#5C5852]">
+                        Beed Bypass Road, Satara Deolai Parisar, Chhatrapati
+                        Sambhajinagar 431010
+                      </p>
+                      <a
+                        href={SITE_CONFIG.googleMapsSearchUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 inline-block break-all text-xs text-[#5C5852] transition-colors hover:text-[#B90016] hover:underline"
+                      >
+                        {SITE_CONFIG.googleMapsSearchUrl}
+                      </a>
                     </div>
-
-                    <p className="mt-3 font-heading text-base font-bold text-[#1C1B19]">
-                      {SITE_CONFIG.schoolName}
-                    </p>
-                    <p className="mt-1 max-w-xs text-xs text-[#5C5852]">
-                      Beed Bypass Road, {SITE_CONFIG.shortLocation}
-                    </p>
 
                     <a
                       href={SITE_CONFIG.googleMapsSearchUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#E6E0D6] bg-white px-4 py-2 text-xs font-semibold text-[#1C1B19] transition-colors hover:border-[#B90016] hover:text-[#B90016]"
+                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#B90016] bg-white px-4 py-2 text-xs font-semibold text-[#B90016] transition-colors hover:bg-[#B90016] hover:text-white"
                     >
-                      Open Directions in Google Maps
+                      Get Directions
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
-                  </div>
-                  <div className="border-t border-[#E6E0D6] bg-[#FAF8F5] px-4 py-2.5 text-center text-xs text-[#5C5852]">
-                    Interactive campus map preview coming soon
                   </div>
                 </div>
               </div>

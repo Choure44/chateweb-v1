@@ -71,26 +71,23 @@ export function Reveal({
     };
   }, [prefersReducedMotion]);
 
-  if (prefersReducedMotion || phase === "idle") {
-    return (
-      <div ref={ref} className={className}>
-        {children}
-      </div>
-    );
-  }
-
   const offset = DIRECTION_OFFSETS[direction];
+  const isHidden = !prefersReducedMotion && phase === "hidden";
 
   return (
     <motion.div
       ref={ref}
       initial={false}
       animate={
-        phase === "hidden"
+        isHidden
           ? { opacity: 0, x: offset.x, y: offset.y }
           : { opacity: 1, x: 0, y: 0 }
       }
-      transition={{ duration: 0.62, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={
+        prefersReducedMotion || phase !== "shown"
+          ? { duration: 0 }
+          : { duration: 0.62, delay, ease: [0.22, 1, 0.36, 1] }
+      }
       className={className}
     >
       {children}

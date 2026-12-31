@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { ACADEMIC_JOURNEY_TABS } from "@/data/home";
 import { CTAButton } from "@/components/ui/CTAButton";
@@ -14,15 +14,121 @@ interface AcademicJourneyTabsProps {
   description?: string;
 }
 
+interface IndicatorState {
+  left: number;
+  right: number;
+  direction: "left" | "right";
+  instant: boolean;
+}
+
+const LEAD_EDGE = {
+  duration: 0.34,
+  ease: [0.25, 0.1, 0.25, 1] as const,
+};
+
+const TRAIL_EDGE = {
+  duration: 0.46,
+  delay: 0.055,
+  ease: [0.22, 1, 0.36, 1] as const,
+};
+
+const GLASS_PILL_CLASSES =
+  "rounded-xl border border-white/90 bg-gradient-to-b from-white/85 to-[#FBF0F1]/75 shadow-[0_6px_18px_-6px_rgba(185,0,22,0.22),inset_0_1px_0_rgba(255,255,255,0.95)] ring-1 ring-[#B90016]/15 backdrop-blur-xl";
+
 export function AcademicJourneyTabs({
   eyebrow = "Academic Learning Journey",
   title = "Three distinct stages. One uninterrupted path to readiness.",
   description = "Explore how teaching depth, assessment cadence, and competitive exam guidance evolve from Class 5 through Junior College Science.",
 }: AcademicJourneyTabsProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [activeId, setActiveId] = useState(ACADEMIC_JOURNEY_TABS[0].id);
-  const currentTab =
-    ACADEMIC_JOURNEY_TABS.find((t) => t.id === activeId) ??
-    ACADEMIC_JOURNEY_TABS[0];
+  const [indicator, setIndicator] = useState<IndicatorState | null>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  const currentIndex = Math.max(
+    0,
+    ACADEMIC_JOURNEY_TABS.findIndex((t) => t.id === activeId)
+  );
+  const currentTab = ACADEMIC_JOURNEY_TABS[currentIndex];
+
+  const measureTab = useCallback(
+    (id: string): { left: number; right: number } | null => {
+      const rail = railRef.current;
+      const btn = tabRefs.current[id];
+      if (!rail || !btn) return null;
+      return {
+        left: btn.offsetLeft,
+        right: Math.max(0, rail.clientWidth - (btn.offsetLeft + btn.offsetWidth)),
+      };
+    },
+    []
+  );
+
+  useEffect(() => {
+    const syncInstant = () => {
+      const rect = measureTab(activeId);
+      if (!rect) return;
+      setIndicator((prev) => ({
+        left: rect.left,
+        right: rect.right,
+        direction: prev?.direction ?? "right",
+        instant: true,
+      }));
+    };
+
+    syncInstant();
+
+    const rail = railRef.current;
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" && rail
+        ? new ResizeObserver(syncInstant)
+        : null;
+    if (resizeObserver && rail) {
+      resizeObserver.observe(rail);
+    }
+
+    let cancelled = false;
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) syncInstant();
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      resizeObserver?.disconnect();
+    };
+  }, [activeId, measureTab]);
+
+  const handleSelectTab = (nextId: string, nextIndex: number) => {
+    if (nextId === activeId) return;
+    const direction: "left" | "right" =
+      nextIndex >= currentIndex ? "right" : "left";
+    const rect = measureTab(nextId);
+    setActiveId(nextId);
+    if (rect) {
+      setIndicator({
+        left: rect.left,
+        right: rect.right,
+        direction,
+        instant: false,
+      });
+    }
+    const btn = tabRefs.current[nextId];
+    btn?.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      inline: "nearest",
+      block: "nearest",
+    });
+  };
+
+  const indicatorTransition =
+    !indicator || indicator.instant || prefersReducedMotion
+      ? { duration: 0 }
+      : indicator.direction === "right"
+        ? { right: LEAD_EDGE, left: TRAIL_EDGE }
+        : { left: LEAD_EDGE, right: TRAIL_EDGE };
 
   return (
     <section
@@ -52,46 +158,53 @@ export function AcademicJourneyTabs({
             </p>
           </div>
 
-          {/* Clean underline tabs with smooth sliding crimson indicator (video Academic Structure style) */}
-          <div
-            role="tablist"
-            aria-label="Academic learning stages"
-            className="no-scrollbar -mx-4 mt-8 flex flex-nowrap gap-6 overflow-x-auto border-b border-[#E6E0D6] px-4 sm:mx-0 sm:gap-10 sm:overflow-visible sm:px-0"
-          >
-            {ACADEMIC_JOURNEY_TABS.map((stage) => {
-              const isSelected = stage.id === activeId;
-              return (
-                <button
-                  key={stage.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveId(stage.id)}
-                  className={`relative inline-flex shrink-0 items-baseline gap-2 whitespace-nowrap pb-3.5 text-sm font-medium transition-colors duration-200 sm:text-base ${
-                    isSelected
-                      ? "font-semibold text-[#B90016]"
-                      : "text-[#5C5852] hover:text-[#1C1B19]"
-                  }`}
-                >
-                  <span>{stage.tabLabel}</span>
-                  <span
-                    className={`text-xs ${
-                      isSelected ? "text-[#B90016]/85" : "text-[#5C5852]/75"
+          {/* Modern frosted glassmorphism sliding tab switcher (fluid leading/trailing edge glide) */}
+          <div className="no-scrollbar mt-8 max-w-full overflow-x-auto pb-1 sm:overflow-visible sm:pb-0">
+            <div
+              ref={railRef}
+              role="tablist"
+              aria-label="Academic learning stages"
+              className="relative inline-flex min-w-max items-center gap-1 rounded-2xl border border-[#E6E0D6]/90 bg-[#F3EFE9]/75 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_8px_24px_-12px_rgba(28,27,25,0.14)] backdrop-blur-md"
+            >
+              {indicator && (
+                <motion.span
+                  aria-hidden="true"
+                  initial={false}
+                  animate={{ left: indicator.left, right: indicator.right }}
+                  transition={indicatorTransition}
+                  className={`pointer-events-none absolute inset-y-1.5 z-0 ${GLASS_PILL_CLASSES}`}
+                />
+              )}
+
+              {ACADEMIC_JOURNEY_TABS.map((stage, idx) => {
+                const isSelected = stage.id === activeId;
+                return (
+                  <button
+                    key={stage.id}
+                    ref={(el) => {
+                      tabRefs.current[stage.id] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => handleSelectTab(stage.id, idx)}
+                    className={`relative z-10 inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-medium transition-colors duration-250 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B90016] sm:px-6 sm:py-2.5 sm:text-[15px] ${
+                      isSelected
+                        ? "font-semibold text-[#B90016]"
+                        : "text-[#5C5852] hover:text-[#1C1B19]"
                     }`}
                   >
-                    {stage.grades}
-                  </span>
-                  {isSelected && (
-                    <motion.span
-                      layoutId="academic-stage-underline"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-x-0 -bottom-px h-[2.5px] rounded-full bg-[#B90016]"
-                      aria-hidden="true"
-                    />
-                  )}
-                </button>
-              );
-            })}
+                    {!indicator && isSelected && (
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-0 z-0 ${GLASS_PILL_CLASSES}`}
+                      />
+                    )}
+                    <span className="relative z-10">{stage.tabLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </Reveal>
 
