@@ -2,13 +2,12 @@ import Image from "next/image";
 import {
   HOME_VISIT_CTA,
   RESIDENTIAL_STORY,
-  SPORTS_DEVELOPMENT,
 } from "@/data/home";
 import { HeroSlider } from "@/components/sections/HeroSlider";
 import { EditorialPhilosophy } from "@/components/sections/EditorialPhilosophy";
 import { AcademicJourneyTabs } from "@/components/sections/AcademicJourneyTabs";
-import { StudentStoryCarousel } from "@/components/sections/StudentStoryCarousel";
-import { VirtualTourBanner } from "@/components/sections/VirtualTourBanner";
+import { LearnersAchievementCarousel } from "@/components/sections/LearnersAchievementCarousel";
+import { CommunityAndBlogsSection } from "@/components/sections/CommunityAndBlogsSection";
 import { AdmissionSteps } from "@/components/sections/AdmissionSteps";
 import { ContactBanner } from "@/components/sections/ContactBanner";
 import { CTAButton } from "@/components/ui/CTAButton";
@@ -111,97 +110,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Sports & Student Development (Dark Warm-Charcoal Editorial Showcase) */}
-      <section
-        aria-labelledby="sports-development-heading"
-        className="bg-[#161514] py-16 text-white sm:py-20 lg:py-24"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Sports Photography Pair */}
-            <Reveal className="order-2 lg:order-1 lg:col-span-7">
-              <div className="grid gap-4 sm:grid-cols-12">
-                <div className="relative aspect-[16/11] overflow-hidden rounded-xl border border-white/10 sm:col-span-7">
-                  <Image
-                    src={SPORTS_DEVELOPMENT.primaryImage.src}
-                    alt={SPORTS_DEVELOPMENT.primaryImage.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 440px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 sm:col-span-5 sm:aspect-auto">
-                  <Image
-                    src={SPORTS_DEVELOPMENT.secondaryImage.src}
-                    alt={SPORTS_DEVELOPMENT.secondaryImage.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 300px"
-                    className="object-cover object-top"
-                  />
-                </div>
-              </div>
-            </Reveal>
+      {/* 5. Learners' Achievement Auto-Sliding Carousel */}
+      <LearnersAchievementCarousel />
 
-            {/* Editorial Narrative */}
-            <Reveal delay={0.08} className="order-1 lg:order-2 lg:col-span-5">
-              <div className="mb-3 flex items-center gap-2.5">
-                <span
-                  className="h-0.5 w-7 rounded-full bg-[#B90016]"
-                  aria-hidden="true"
-                />
-                <span className="text-sm font-semibold text-[#FCEBED]">
-                  {SPORTS_DEVELOPMENT.eyebrow}
-                </span>
-              </div>
+      {/* 6. Instagram Community & Blogs Corner */}
+      <CommunityAndBlogsSection />
 
-              <h2
-                id="sports-development-heading"
-                className="font-editorial text-3xl font-medium leading-[1.15] text-white sm:text-4xl"
-              >
-                {SPORTS_DEVELOPMENT.title}
-              </h2>
-
-              <p className="mt-4 text-base leading-relaxed text-white/80">
-                {SPORTS_DEVELOPMENT.description}
-              </p>
-
-              <div className="mt-7 space-y-4 border-t border-white/15 pt-6">
-                {SPORTS_DEVELOPMENT.pillars.map((pillar) => (
-                  <div key={pillar.title}>
-                    <h3 className="font-heading text-sm font-bold text-white">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-0.5 text-sm leading-relaxed text-white/80">
-                      {pillar.detail}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-7">
-                <CTAButton
-                  href={SPORTS_DEVELOPMENT.ctaHref}
-                  variant="white"
-                  className="w-full sm:w-auto"
-                >
-                  {SPORTS_DEVELOPMENT.ctaLabel}
-                </CTAButton>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Student Achievements & Stories Carousel */}
-      <StudentStoryCarousel />
-
-      {/* 7. Virtual Campus Exploration */}
-      <VirtualTourBanner />
-
-      {/* 8. Admissions Journey */}
+      {/* 7. Admissions Journey */}
       <AdmissionSteps variant="home" />
 
-      {/* 9. Campus Visit CTA */}
+      {/* 8. Campus Visit CTA */}
       <ContactBanner
         variant="full"
         eyebrow={HOME_VISIT_CTA.eyebrow}

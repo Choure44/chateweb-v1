@@ -187,29 +187,10 @@ export const RESIDENTIAL_STORY = {
   secondaryImages: [MEDIA_ASSETS.chateHostelStudy, MEDIA_ASSETS.chateDiningHall],
 } as const;
 
-export const SPORTS_DEVELOPMENT = {
-  eyebrow: "Sports & Character",
-  title: "Sharp minds belong on open ground.",
-  description:
-    "Academic rigor only lasts when students move, laugh, and breathe outdoors. Every day on campus balances classroom concentration with morning physical training, team sports, and inter-house camaraderie.",
-  pillars: [
-    {
-      title: "Morning Fitness & Yoga",
-      detail: "A crisp 5:00 AM campus start with physical training and breath-led focus.",
-    },
-    {
-      title: "Afternoon Team Sports",
-      detail: "Football, cricket, kho-kho, and athletics across open campus playgrounds.",
-    },
-    {
-      title: "House Spirit & Leadership",
-      detail: "Four house teams fostering peer mentorship, stage confidence, and teamwork.",
-    },
-  ],
-  ctaLabel: "Browse Campus Photo Gallery",
-  ctaHref: "/campus-life#gallery",
-  primaryImage: MEDIA_ASSETS.campusSportsField,
-  secondaryImage: MEDIA_ASSETS.chateStudentCommunity,
+export const LEARNERS_ACHIEVEMENT_SECTION = {
+  title: "Learners' Achievement",
+  statusText: "Under Development",
+  note: "Verified student achievements will be featured here soon.",
 } as const;
 
 export interface StoryCarouselItem {
@@ -260,6 +241,130 @@ export const STORY_CAROUSEL_ITEMS: StoryCarouselItem[] = [
     image: MEDIA_ASSETS.chateStudentCommunity,
   },
 ];
+
+export interface InstaPostItem {
+  id: string;
+  category: string;
+  title: string;
+  description: string;
+  image: MediaAsset;
+  objectPosition: string;
+  href: string;
+}
+
+export const INSTA_COMMUNITY_SECTION = {
+  title: "Check out our Insta Community",
+  followLabel: "Follow us",
+  followHref: "#footer-social",
+  posts: [
+    {
+      id: "insta-mentoring",
+      category: "STUDENTS · MENTORING",
+      title: "One-to-one support that makes the difference",
+      description:
+        "Small groups and steady guidance keep every learner moving forward.",
+      image: MEDIA_ASSETS.chatePersonalMentoring,
+      objectPosition: "object-[center_20%]",
+      href: "/academics#approach",
+    },
+    {
+      id: "insta-classroom",
+      category: "CLASSROOM",
+      title: "Focused minds in every classroom",
+      description:
+        "A look inside a typical lesson day at Chate, Chhatrapati Sambhajinagar.",
+      image: MEDIA_ASSETS.academicsClassroom,
+      objectPosition: "object-center",
+      href: "/academics",
+    },
+    {
+      id: "insta-practice",
+      category: "ACADEMICS",
+      title: "Steady practice that builds clarity",
+      description:
+        "Structured weekly assessments that turn concepts into lasting confidence.",
+      image: MEDIA_ASSETS.chateRegularTests,
+      objectPosition: "object-[center_20%]",
+      href: "/campus-life#gallery",
+    },
+  ] as InstaPostItem[],
+} as const;
+
+export interface BlogPostItem {
+  id: string;
+  category: string;
+  title: string;
+  description: string;
+  image: MediaAsset;
+  objectPosition: string;
+  href: string;
+}
+
+export const BLOGS_CORNER_SECTION = {
+  title: "Blogs Corner",
+  posts: [
+    {
+      id: "blog-study-routine",
+      category: "STUDY TIPS",
+      title: "How a well-structured study routine supports academic focus",
+      description:
+        "Simple daily habits that help residential students plan, revise, and rest well.",
+      image: MEDIA_ASSETS.chateHostelStudy,
+      objectPosition: "object-center",
+      href: "/campus-life#daily-rhythm",
+    },
+    {
+      id: "blog-board-choice",
+      category: "ADMISSIONS",
+      title: "Choosing between CBSE and State Board for Classes 5 to 12",
+      description:
+        "What families should weigh when deciding on the right curriculum for their child.",
+      image: MEDIA_ASSETS.homeHeroStudents,
+      objectPosition: "object-[58%_18%]",
+      href: "/academics",
+    },
+    {
+      id: "blog-mentorship",
+      category: "MENTORSHIP",
+      title: "Why guided mentoring builds lasting confidence",
+      description:
+        "How regular faculty and peer check-ins help students speak up and stay motivated.",
+      image: MEDIA_ASSETS.chateMentoringSession,
+      objectPosition: "object-[center_18%]",
+      href: "/academics#approach",
+    },
+  ] as BlogPostItem[],
+} as const;
+
+export interface HomeFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const HOME_FAQS_SECTION = {
+  title: "FAQs",
+  items: [
+    {
+      id: "faq-programmes",
+      question: "What programmes does Chate offer?",
+      answer:
+        "Chate Residential School & Jr. College offers Classes 5 to 12 across CBSE and Maharashtra State Board tracks, with integrated foundation support for NEET, JEE, MHT-CET, and NDA.",
+    },
+    {
+      id: "faq-apply",
+      question: "How do I apply?",
+      answer:
+        "Start by calling our admissions desk or submitting an enquiry on the Admissions page. Our coordinators guide your family through grade placement, board options, and a campus visit.",
+    },
+    {
+      id: "faq-campus",
+      question: "Where is the campus?",
+      answer:
+        "Our residential campus is located at Gat No. 98, Beed Bypass Road, Satara Deolai Parisar, Chhatrapati Sambhajinagar, Maharashtra 431010.",
+    },
+  ] as HomeFaqItem[],
+} as const;
 
 export const HOME_VIRTUAL_TOUR_BANNER = {
   eyebrow: "Virtual Campus Exploration",
