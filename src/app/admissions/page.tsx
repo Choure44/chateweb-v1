@@ -59,7 +59,7 @@ export default function AdmissionsPage() {
                       <span className="block text-xs font-semibold text-[#B90016]">
                         Direct Helpline
                       </span>
-                      <h2 className="font-editorial text-2xl font-medium text-[#1C1B19]">
+                      <h2 className="font-heading text-2xl font-semibold text-[#1C1B19]">
                         Speak with a Coordinator
                       </h2>
                     </div>
@@ -135,7 +135,7 @@ export default function AdmissionsPage() {
       <section
         id="enquiry"
         aria-labelledby="admission-enquiry-form-heading"
-        className="border-t border-[#E6E0D6] bg-[#F3EFE9] py-16 sm:py-20"
+        className="border-t border-[#E6E0D6] bg-[#F3EFE9] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -154,7 +154,7 @@ export default function AdmissionsPage() {
                       key={item.label}
                       className="rounded-xl border border-[#E6E0D6] bg-white p-4 shadow-xs"
                     >
-                      <dt className="flex items-center gap-2 font-heading text-sm font-bold text-[#1C1B19]">
+                      <dt className="flex items-center gap-2 font-heading text-sm font-semibold text-[#1C1B19]">
                         <CheckCircle2
                           className="h-4 w-4 shrink-0 text-[#B90016]"
                           aria-hidden="true"

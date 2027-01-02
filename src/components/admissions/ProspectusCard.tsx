@@ -18,7 +18,7 @@ export function ProspectusCard() {
           <span className="inline-flex items-center rounded-full border border-[#E6E0D6] bg-white px-3 py-0.5 text-xs font-semibold text-[#5C5852]">
             Information Booklet
           </span>
-          <h3 className="mt-3 font-editorial text-2xl font-medium text-[#1C1B19]">
+          <h3 className="mt-3 font-heading text-2xl font-semibold text-[#1C1B19]">
             {PROSPECTUS_INFO.title}
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-[#5C5852]">

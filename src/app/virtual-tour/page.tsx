@@ -20,7 +20,7 @@ export default function VirtualTourPage() {
       {/* From Screen to Campus Bridge */}
       <section
         aria-labelledby="in-person-visit-heading"
-        className="bg-[#FAF8F5] py-16 sm:py-20"
+        className="bg-[#FAF8F5] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
@@ -36,11 +36,11 @@ export default function VirtualTourPage() {
               </div>
               <h2
                 id="in-person-visit-heading"
-                className="mt-3 font-editorial text-3xl font-medium leading-[1.12] text-[#1C1B19] sm:text-4xl"
+                className="mt-3 font-heading text-2xl font-semibold uppercase leading-[1.22] tracking-[0.01em] text-[#B90016] sm:text-[1.75rem] lg:text-[2rem]"
               >
                 Screens show the spaces. A visit shows the warmth.
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#5C5852] sm:text-base">
+              <p className="mt-3 text-[15px] leading-[1.8] text-[#5C5852] sm:text-base">
                 Once you have previewed the stops above, come spend an hour at
                 Satara Deolai Parisar to talk with teachers, observe a class,
                 and let your child picture life on campus.
@@ -70,7 +70,7 @@ export default function VirtualTourPage() {
                 className="h-5 w-5 text-[#B90016]"
                 aria-hidden="true"
               />
-              <h3 className="mt-3 font-heading text-base font-bold text-[#1C1B19]">
+              <h3 className="mt-3 font-heading text-base font-semibold text-[#1C1B19]">
                 Walk Every Wing
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#5C5852]">
@@ -84,7 +84,7 @@ export default function VirtualTourPage() {
                 className="h-5 w-5 text-[#B90016]"
                 aria-hidden="true"
               />
-              <h3 className="mt-3 font-heading text-base font-bold text-[#1C1B19]">
+              <h3 className="mt-3 font-heading text-base font-semibold text-[#1C1B19]">
                 Meet Faculty &amp; Wardens
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#5C5852]">
@@ -98,7 +98,7 @@ export default function VirtualTourPage() {
                 className="h-5 w-5 text-[#B90016]"
                 aria-hidden="true"
               />
-              <h3 className="mt-3 font-heading text-base font-bold text-[#1C1B19]">
+              <h3 className="mt-3 font-heading text-base font-semibold text-[#1C1B19]">
                 Tailored Grade Guidance
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#5C5852]">

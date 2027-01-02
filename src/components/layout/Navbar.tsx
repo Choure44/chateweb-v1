@@ -30,7 +30,7 @@ function SolidCaret({ open }: { open: boolean }) {
 
 /* Display class intentionally omitted here so responsive hidden/inline-flex utilities never collide in Tailwind v4. */
 const PILL_STYLE =
-  "items-center justify-center whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-white shadow-[0_6px_14px_-6px_rgba(28,27,25,0.42)] transition-[transform,box-shadow,background-color] duration-300 ease-out hover:scale-[1.05] hover:shadow-[0_10px_22px_-8px_rgba(28,27,25,0.52)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B90016] xl:px-5 xl:py-2.5";
+  "font-heading items-center justify-center whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-white shadow-[0_6px_14px_-6px_rgba(28,27,25,0.42)] transition-[transform,box-shadow,background-color] duration-300 ease-out hover:scale-[1.05] hover:shadow-[0_10px_22px_-8px_rgba(28,27,25,0.52)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B90016] xl:px-5 xl:py-2.5";
 
 interface MenuState {
   label: string;
@@ -112,7 +112,7 @@ export function Navbar() {
           <nav
             ref={navRef}
             aria-label="Primary navigation"
-            className="hidden items-center lg:flex"
+            className="hidden items-center font-heading lg:flex"
           >
             {MAIN_NAVIGATION.map((item) => {
               const isActive =

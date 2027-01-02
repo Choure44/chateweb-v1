@@ -63,7 +63,7 @@ export function VirtualTourViewer() {
               <span className="hidden text-xs font-semibold text-[#FCEBED] sm:block">
                 Interactive Campus Preview
               </span>
-              <h1 className="truncate font-editorial text-lg font-medium text-white sm:text-2xl">
+              <h1 className="truncate font-heading text-lg font-semibold uppercase tracking-[0.02em] text-white sm:text-2xl">
                 Virtual Campus Tour
               </h1>
             </div>
@@ -165,7 +165,7 @@ export function VirtualTourViewer() {
                     <span className="text-xs font-semibold text-[#FCEBED]">
                       {activeStop.stopNumber} · {activeStop.category}
                     </span>
-                    <h2 className="truncate font-heading text-base font-extrabold text-white sm:text-2xl">
+                    <h2 className="truncate font-heading text-base font-semibold text-white sm:text-2xl">
                       {activeStop.name}
                     </h2>
                   </div>
@@ -229,7 +229,7 @@ export function VirtualTourViewer() {
             <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-3">
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-[#B90016]" aria-hidden="true" />
-                <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
+                <h2 className="font-heading text-sm font-semibold uppercase tracking-wider text-white">
                   Campus Locations
                 </h2>
               </div>
@@ -253,7 +253,7 @@ export function VirtualTourViewer() {
                       setActiveIndex(idx);
                       setIsZoomed(false);
                     }}
-                    className={`relative flex w-full items-center gap-3 overflow-hidden rounded-xl border p-2.5 text-left transition-colors ${
+                    className={`relative flex w-full items-center gap-3 overflow-hidden rounded-xl border p-2.5 text-left font-heading transition-colors ${
                       isSelected
                         ? "border-[#B90016] text-white"
                         : "border-white/8 bg-white/[0.02] text-white/80 hover:border-white/20 hover:bg-white/[0.06]"
@@ -272,7 +272,7 @@ export function VirtualTourViewer() {
                       />
                     )}
                     <span
-                      className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-heading text-xs font-extrabold ${
+                      className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-heading text-xs font-semibold ${
                         isSelected
                           ? "bg-[#B90016] text-white"
                           : "bg-white/10 text-white/75"

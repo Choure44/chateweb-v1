@@ -48,7 +48,7 @@ export function StudentStoryCarousel({
               </div>
               <h2
                 id="student-stories-heading"
-                className="font-heading text-2xl font-semibold leading-[1.2] tracking-[-0.02em] text-[#B90016] sm:text-3xl lg:text-[2.2rem]"
+                className="font-heading text-2xl font-semibold uppercase leading-[1.22] tracking-[0.01em] text-[#B90016] sm:text-[1.75rem] lg:text-[2rem]"
               >
                 Real mentorship, honest verification, lasting habits.
               </h2>

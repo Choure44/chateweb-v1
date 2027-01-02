@@ -43,7 +43,7 @@ export default function AboutPage() {
       <section
         id="heritage"
         aria-labelledby="heritage-heading"
-        className="border-b border-[#E6E0D6] bg-[#FAF8F5] py-16 sm:py-20"
+        className="border-b border-[#E6E0D6] bg-[#FAF8F5] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -71,10 +71,10 @@ export default function AboutPage() {
                 <MotionCard className="h-full">
                   <li className="flex h-full flex-col justify-between rounded-xl border border-[#E6E0D6] bg-white p-6 shadow-xs transition-colors hover:border-[#B90016]/35">
                     <div>
-                      <span className="font-editorial text-3xl font-medium italic text-[#B90016]">
+                      <span className="font-heading text-3xl font-semibold text-[#B90016] tabular-nums">
                         {milestone.year}
                       </span>
-                      <h3 className="mt-3 font-heading text-lg font-bold text-[#1C1B19]">
+                      <h3 className="mt-3 font-heading text-lg font-semibold text-[#1C1B19]">
                         {milestone.title}
                       </h3>
                       <p className="mt-2.5 text-sm leading-relaxed text-[#5C5852]">
@@ -97,10 +97,10 @@ export default function AboutPage() {
       <section
         id="leadership"
         aria-labelledby="leadership-heading"
-        className="bg-white py-16 sm:py-20"
+        className="bg-white py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-6">
               <div className="flex items-center gap-2.5">
                 <span
@@ -114,12 +114,12 @@ export default function AboutPage() {
 
               <h2
                 id="leadership-heading"
-                className="mt-3 font-editorial text-3xl font-medium leading-[1.12] tracking-[-0.015em] text-[#1C1B19] sm:text-4xl"
+                className="mt-3 font-heading text-2xl font-semibold uppercase leading-[1.22] tracking-[0.01em] text-[#B90016] sm:text-[1.75rem] lg:text-[2rem]"
               >
                 {LEADERSHIP_ETHOS.title}
               </h2>
 
-              <div className="mt-5 space-y-4 text-base leading-relaxed text-[#5C5852]">
+              <div className="mt-5 space-y-4 text-[15px] leading-[1.82] text-[#5C5852] sm:text-base">
                 {LEADERSHIP_ETHOS.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -166,7 +166,7 @@ export default function AboutPage() {
       <section
         id="commitments"
         aria-labelledby="commitments-heading"
-        className="border-t border-[#E6E0D6] bg-[#F3EFE9] py-16 sm:py-20"
+        className="border-t border-[#E6E0D6] bg-[#F3EFE9] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -190,7 +190,7 @@ export default function AboutPage() {
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-editorial text-2xl font-medium text-[#1C1B19] sm:text-3xl">
+                <h3 className="mt-4 font-heading text-2xl font-semibold text-[#1C1B19]">
                   {DUAL_COMMITMENTS.parentPromise.headline}
                 </h3>
 
@@ -220,7 +220,7 @@ export default function AboutPage() {
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-editorial text-2xl font-medium text-white sm:text-3xl">
+                <h3 className="mt-4 font-heading text-2xl font-semibold text-white">
                   {DUAL_COMMITMENTS.studentExperience.headline}
                 </h3>
 

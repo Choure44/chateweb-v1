@@ -67,7 +67,7 @@ export function FeatureCard({
           </p>
         )}
 
-        <h3 className="mt-3 font-heading text-lg font-bold text-[#1C1B19] sm:text-xl">
+        <h3 className="mt-3 font-heading text-lg font-semibold text-[#1C1B19] sm:text-xl">
           {title}
         </h3>
 

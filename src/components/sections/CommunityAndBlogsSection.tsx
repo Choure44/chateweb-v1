@@ -19,7 +19,7 @@ function EditorialBandHeading({ id, title }: { id: string; title: string }) {
       <div className="text-center">
         <h2
           id={id}
-          className="font-heading text-2xl font-semibold tracking-[-0.015em] text-[#7A1D2B] sm:text-3xl"
+          className="font-heading text-2xl font-semibold uppercase tracking-[0.015em] text-[#7A1D2B] sm:text-[1.75rem]"
         >
           {title}
         </h2>
@@ -82,7 +82,7 @@ export function CommunityAndBlogsSection() {
       {/* Band 1: Check out our Insta Community */}
       <section
         aria-labelledby="insta-community-heading"
-        className="border-t border-[#E8E2D9] bg-[#F6F2EC] py-16 sm:py-20"
+        className="border-t border-[#E8E2D9] bg-[#F6F2EC] py-14 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <EditorialBandHeading
@@ -90,7 +90,7 @@ export function CommunityAndBlogsSection() {
             title={INSTA_COMMUNITY_SECTION.title}
           />
 
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {INSTA_COMMUNITY_SECTION.posts.map((post, idx) => (
               <Reveal key={post.id} delay={idx * 0.05} className="h-full">
                 <EditorialPhotoCard
@@ -101,7 +101,7 @@ export function CommunityAndBlogsSection() {
             ))}
           </div>
 
-          <div className="mt-9 flex justify-center">
+          <div className="mt-8 flex justify-center">
             <Link
               href={INSTA_COMMUNITY_SECTION.followHref}
               className="inline-flex items-center justify-center rounded-md bg-[#7A1D2B] px-7 py-2.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#5E1520] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A1D2B]"
@@ -115,7 +115,7 @@ export function CommunityAndBlogsSection() {
       {/* Band 2: Blogs Corner */}
       <section
         aria-labelledby="blogs-corner-heading"
-        className="border-t border-[#E8E2D9] bg-[#FAF8F4] py-16 sm:py-20"
+        className="border-t border-[#E8E2D9] bg-[#FAF8F4] py-14 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <EditorialBandHeading
@@ -123,7 +123,7 @@ export function CommunityAndBlogsSection() {
             title={BLOGS_CORNER_SECTION.title}
           />
 
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {BLOGS_CORNER_SECTION.posts.map((post, idx) => (
               <Reveal key={post.id} delay={idx * 0.05} className="h-full">
                 <EditorialPhotoCard
@@ -139,7 +139,7 @@ export function CommunityAndBlogsSection() {
       {/* Band 3: FAQs */}
       <section
         aria-labelledby="home-faqs-heading"
-        className="border-t border-[#E8E2D9] bg-[#F6F2EC] py-16 sm:py-20"
+        className="border-t border-[#E8E2D9] bg-[#F6F2EC] py-14 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <EditorialBandHeading
@@ -147,7 +147,7 @@ export function CommunityAndBlogsSection() {
             title={HOME_FAQS_SECTION.title}
           />
 
-          <div className="mx-auto mt-10 max-w-2xl space-y-3">
+          <div className="mx-auto mt-8 max-w-2xl space-y-3">
             {HOME_FAQS_SECTION.items.map((faq) => {
               const isOpen = openFaqId === faq.id;
               const panelId = `${faq.id}-panel`;

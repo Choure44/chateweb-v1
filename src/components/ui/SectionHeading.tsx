@@ -52,7 +52,7 @@ export function SectionHeading({
       )}
 
       <h2
-        className={`font-heading text-2xl font-semibold leading-[1.2] tracking-[-0.02em] whitespace-pre-line sm:text-3xl lg:text-[2.2rem] ${
+        className={`font-heading text-2xl font-semibold uppercase leading-[1.22] tracking-[0.01em] whitespace-pre-line sm:text-[1.75rem] lg:text-[2rem] ${
           inverted ? "text-white" : "text-[#B90016]"
         }`}
       >
@@ -67,9 +67,18 @@ export function SectionHeading({
         )}
       </h2>
 
+      {isCentered && showRule && (
+        <span
+          aria-hidden="true"
+          className={`mx-auto mt-3 block h-[2px] w-11 rounded-full ${
+            inverted ? "bg-white/80" : "bg-[#B90016]"
+          }`}
+        />
+      )}
+
       {description && (
         <p
-          className={`mt-4 text-[15px] font-normal leading-[1.82] sm:text-base ${
+          className={`mt-4 text-[15px] font-normal leading-[1.8] sm:text-base ${
             inverted ? "text-white/85" : "text-[#5C5852]"
           }`}
         >

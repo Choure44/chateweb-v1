@@ -92,7 +92,7 @@ export function PageHero({
       </motion.div>
 
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-22">
         <div className="max-w-xl">
           <nav
             aria-label="Breadcrumb"
@@ -147,7 +147,7 @@ export function PageHero({
             initial={{ opacity: 0.9, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.05, ease: EASE }}
-            className={`font-heading text-3xl font-semibold leading-[1.16] tracking-[-0.02em] sm:text-5xl ${
+            className={`font-heading text-2xl font-semibold uppercase leading-[1.18] tracking-[0.01em] sm:text-4xl lg:text-[2.65rem] ${
               isLight ? "text-[#1C1B19]" : "text-white"
             }`}
           >
@@ -180,7 +180,7 @@ export function PageHero({
               initial={{ opacity: 0.9, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, delay: 0.14, ease: EASE }}
-              className={`mt-4 max-w-lg text-[15px] leading-[1.82] sm:text-base ${
+              className={`mt-4 max-w-lg text-[15px] leading-[1.8] sm:text-base ${
                 isLight ? "text-[#5C5852]" : "text-white/85"
               }`}
             >

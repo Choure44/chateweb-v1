@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import { SITE_CONFIG } from "@/data/site";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { TopBar } from "@/components/layout/TopBar";
@@ -7,6 +8,20 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SchoolGuide } from "@/components/school-guide/SchoolGuide";
 import "./globals.css";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
 
 const SITE_DESCRIPTION =
   "Chate Residential School & Jr. College in Chhatrapati Sambhajinagar — a mobile-free residential school and junior college for Classes 5 to 12 combining CBSE & State Board academics, personal mentoring, and active campus life.";
@@ -51,8 +66,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body className="flex min-h-screen flex-col bg-white text-[#1C1B19] antialiased">
+    <html lang="en" className={`${poppins.variable} ${plusJakartaSans.variable}`}>
+      <body className="flex min-h-screen flex-col bg-white font-sans text-[#1C1B19] antialiased">
         <MotionProvider>
           <a
             href="#main-content"

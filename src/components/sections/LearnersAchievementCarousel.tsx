@@ -24,7 +24,7 @@ function AchievementPrism3D({
 
   return (
     <div
-      className="relative mx-auto flex h-44 w-48 items-center justify-center sm:h-48 sm:w-56"
+      className="relative mx-auto flex h-32 w-36 items-center justify-center sm:h-36 sm:w-40"
       aria-hidden="true"
     >
       {/* Subtle breathing contact shadow */}
@@ -167,50 +167,37 @@ export function LearnersAchievementCarousel() {
     <section
       id="learners-achievement"
       aria-labelledby="learners-achievement-heading"
-      className="bg-white py-16 sm:py-20 lg:py-24"
+      className="bg-white py-14 sm:py-18 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <h2
-            id="learners-achievement-heading"
-            className="text-center font-heading text-2xl font-semibold tracking-[-0.02em] text-[#B90016] sm:text-3xl lg:text-[2.35rem]"
-          >
-            {LEARNERS_ACHIEVEMENT_SECTION.title}
-          </h2>
+          <div className="text-center">
+            <h2
+              id="learners-achievement-heading"
+              className="font-heading text-2xl font-semibold uppercase tracking-[0.015em] text-[#B90016] sm:text-[1.75rem] lg:text-[2rem]"
+            >
+              {LEARNERS_ACHIEVEMENT_SECTION.title}
+            </h2>
+            <span
+              aria-hidden="true"
+              className="mx-auto mt-3 block h-[2px] w-11 rounded-full bg-[#B90016]"
+            />
+          </div>
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="relative mx-auto mt-10 max-w-2xl sm:mt-12">
-            {/* Layered 3D depth back plate */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-5 -bottom-2.5 h-10 rounded-3xl bg-[#E6E0D6]/70"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-10 -bottom-4.5 h-8 rounded-3xl bg-[#E6E0D6]/40"
+          <div className="mx-auto mt-8 max-w-lg rounded-2xl border border-[#E6E0D6] bg-[#FAF8F5] px-6 py-9 text-center shadow-xs sm:px-10 sm:py-10">
+            <AchievementPrism3D
+              prefersReducedMotion={Boolean(prefersReducedMotion)}
             />
 
-            {/* Elevated 3D placeholder card */}
-            <div className="relative overflow-hidden rounded-3xl border border-[#E6E0D6] bg-gradient-to-b from-[#FAF8F5] via-white to-[#F3EFE9] px-6 pt-12 pb-14 text-center shadow-[0_24px_52px_-24px_rgba(28,27,25,0.24),inset_0_1px_0_rgba(255,255,255,0.95)] sm:px-12 sm:pt-14 sm:pb-16">
-              <AchievementPrism3D
-                prefersReducedMotion={Boolean(prefersReducedMotion)}
-              />
+            <p className="mt-4 font-heading text-xl font-semibold tracking-[-0.015em] text-[#1C1B19] sm:text-2xl">
+              {LEARNERS_ACHIEVEMENT_SECTION.statusText}
+            </p>
 
-              <p className="mt-5 font-heading text-2xl font-semibold tracking-[-0.02em] text-[#1C1B19] sm:text-3xl">
-                {LEARNERS_ACHIEVEMENT_SECTION.statusText}
-              </p>
-
-              <p className="mx-auto mt-2.5 max-w-md text-sm leading-relaxed text-[#5C5852]">
-                {LEARNERS_ACHIEVEMENT_SECTION.note}
-              </p>
-
-              {/* Crisp crimson 3D accent edge */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-[#8E0012] via-[#B90016] to-[#8E0012]"
-              />
-            </div>
+            <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-[#5C5852]">
+              {LEARNERS_ACHIEVEMENT_SECTION.note}
+            </p>
           </div>
         </Reveal>
       </div>

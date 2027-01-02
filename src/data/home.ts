@@ -35,32 +35,32 @@ export const CHATE_PHILOSOPHY = {
   eyebrow: "The Chate Philosophy",
   title: "Focused days shape independent young adults.",
   intro:
-    "Rooted in the Chate Group of Education’s legacy in Chhatrapati Sambhajinagar since 1986, our Satara Deolai Parisar campus brings schooling, competitive preparation, and hostel care into one calm, intentional routine.",
+    "Since 1986, Chate has brought Classes 5–12 schooling, competitive exam readiness, and residential care together on one calm campus in Chhatrapati Sambhajinagar.",
   audiences: {
     parents: {
       tabLabel: "For Parents",
-      headline: "Peace of mind rooted in structure and transparency.",
+      headline: "Structure, care, and clear communication.",
       summary:
-        "Sending a child to a residential school is a decision built on trust. We protect that trust with separate wardened hostels for boys and girls, a mobile-free campus, freshly cooked vegetarian meals, and regular parent progress conversations.",
+        "Separate boys and girls hostels, a mobile-free routine, and regular progress updates keep families informed.",
       points: [
-        "Round-the-clock supervision across dedicated boys and girls hostel wings",
-        "Zero smartphone clutter—restoring deep attention and restful sleep",
-        "Honest academic tracking across CBSE and Maharashtra State Board paths",
+        "24/7 wardened hostels for boys and girls",
+        "Mobile-free campus for focus and restful sleep",
+        "Regular progress reviews across CBSE & State Board",
       ],
-      ctaLabel: "Read Our Commitment to Families",
+      ctaLabel: "Our Commitment to Families",
       ctaHref: "/about#commitments",
     },
     students: {
       tabLabel: "For Students",
-      headline: "Space to ask questions, play hard, and aim higher.",
+      headline: "Space to ask, play, and aim higher.",
       summary:
-        "Here you are never just a roll number in a crowded coaching hall. Teachers sit beside you when a concept feels tough, teammates meet you on the football field every afternoon, and quiet evening study rooms make big goals feel reachable.",
+        "Approachable teachers, daily outdoor sports, and quiet study wings make ambitious goals feel achievable.",
       points: [
-        "Approachable teachers who explain doubts right at your desk",
-        "Daily outdoor football, athletics, cricket, and morning fitness",
-        "Friends across Classes 5 to 12 who push you toward your best work",
+        "Desk-side doubt solving with subject teachers",
+        "Daily football, athletics, cricket, and morning fitness",
+        "Peer community across Classes 5 to 12",
       ],
-      ctaLabel: "See a Student's Day on Campus",
+      ctaLabel: "A Student's Day on Campus",
       ctaHref: "/campus-life#daily-rhythm",
     },
   },
@@ -79,29 +79,49 @@ export const CHATE_PHILOSOPHY = {
   heritageFacts: [
     {
       figure: "1986",
-      label: "Chate Group roots in Chhatrapati Sambhajinagar",
+      label: "Education roots in Chhatrapati Sambhajinagar",
       counter: { type: "number" as const, target: 1986 },
     },
     {
       figure: "5 – 12",
-      label: "Seamless residential progression to Jr. College",
+      label: "Residential school to Jr. College",
       counter: { type: "range" as const, startTarget: 5, endTarget: 12 },
     },
     {
       figure: "2 Boards",
-      label: "CBSE & Maharashtra State Board academic tracks",
+      label: "CBSE & Maharashtra State Board",
       counter: { type: "suffix" as const, target: 2, suffix: " Boards" },
     },
   ],
 } as const;
 
+export type AcademicTabIconKey = "graduation" | "school" | "flask";
+
+export type AcademicFeatureIconKey =
+  | "book-open"
+  | "clock"
+  | "trophy"
+  | "file-check"
+  | "target"
+  | "users"
+  | "atom"
+  | "trending-up";
+
 export interface AcademicTabItem {
   id: string;
   tabLabel: string;
+  tabIcon: AcademicTabIconKey;
   grades: string;
   headline: string;
+  headlineLead: string;
+  headlineAccent: string;
   summary: string;
   highlights: string[];
+  highlightIcons: [
+    AcademicFeatureIconKey,
+    AcademicFeatureIconKey,
+    AcademicFeatureIconKey,
+  ];
   outcomes: string;
   image: MediaAsset;
   ctaLabel: string;
@@ -112,75 +132,87 @@ export const ACADEMIC_JOURNEY_TABS: AcademicTabItem[] = [
   {
     id: "middle-school",
     tabLabel: "Middle School",
+    tabIcon: "graduation",
     grades: "Classes 5 – 7",
-    headline: "Curiosity anchored by steady study habits.",
+    headline: "Strong fundamentals and steady habits.",
+    headlineLead: "Strong fundamentals and",
+    headlineAccent: "steady habits.",
     summary:
-      "The middle years are where confidence begins. Instead of rushing through rote notes, students build clear fundamentals in mathematics, science, and languages while learning how to organize their notebooks, time, and independent reading.",
+      "Students build clarity in Maths, Science, and Languages alongside organized daily study and reading routines.",
     highlights: [
-      "Concept-first classroom teaching in Maths, Science, and Languages",
+      "Concept-first teaching in Maths, Science, and Languages",
       "Supervised afternoon homework and reading hours",
-      "Early logical reasoning and Olympiad exposure without pressure",
+      "Early reasoning and Olympiad exposure",
     ],
+    highlightIcons: ["book-open", "clock", "trophy"],
     outcomes: "Builds calm academic independence before high school begins.",
     image: MEDIA_ASSETS.academicsClassroom,
-    ctaLabel: "View Middle School Curriculum",
+    ctaLabel: "Middle School Details",
     ctaHref: "/academics#classes-5-7",
   },
   {
     id: "high-school",
     tabLabel: "High School",
+    tabIcon: "school",
     grades: "Classes 8 – 10",
-    headline: "Analytical depth paired with calm board mastery.",
+    headline: "Analytical depth and board readiness.",
+    headlineLead: "Analytical depth and",
+    headlineAccent: "board readiness.",
     summary:
-      "As students move toward board examinations, we pair thorough CBSE and Maharashtra State Board coverage with weekly chapter tests and analytical foundation training—so high-stakes exams feel familiar rather than intimidating.",
+      "Thorough CBSE and Maharashtra State Board coverage paired with weekly chapter tests and analytical foundation.",
     highlights: [
-      "Structured weekly chapter assessments with individual paper review",
-      "Early problem-solving foundation for NEET, JEE, MHT-CET & NDA",
-      "One-on-one mentoring whenever a learner needs extra reinforcement",
+      "Weekly chapter assessments with paper review",
+      "Early foundation for NEET, JEE, MHT-CET & NDA",
+      "One-on-one mentoring for extra reinforcement",
     ],
+    highlightIcons: ["file-check", "target", "users"],
     outcomes: "Prepares confident thinkers ready for both boards and science streams.",
     image: MEDIA_ASSETS.chateRegularTests,
-    ctaLabel: "View High School Pathway",
+    ctaLabel: "High School Details",
     ctaHref: "/academics#classes-8-10",
   },
   {
     id: "jr-college",
     tabLabel: "Jr. College Science",
+    tabIcon: "flask",
     grades: "Classes 11 – 12",
-    headline: "Two distraction-free years built for national entrances.",
+    headline: "Focused years for boards and entrances.",
+    headlineLead: "Focused years for",
+    headlineAccent: "boards and entrances.",
     summary:
-      "Junior College integrates Class 11–12 Physics, Chemistry, Mathematics, and Biology boards with focused entrance preparation under one residential roof—eliminating hours of daily city commute so energy goes into genuine mastery.",
+      "Integrated Class 11–12 Physics, Chemistry, Maths, and Biology boards with focused entrance preparation on campus.",
     highlights: [
-      "Integrated board + NEET, JEE, MHT-CET & NDA coaching schedule",
-      "Dedicated evening self-study blocks with on-campus subject faculty",
-      "Direct leadership review of test trajectories and study plans",
+      "Integrated board + NEET, JEE, MHT-CET & NDA schedule",
+      "Supervised evening self-study with subject faculty",
+      "Regular test analysis and study planning",
     ],
+    highlightIcons: ["atom", "book-open", "trending-up"],
     outcomes: "Maximizes focus during the two most decisive academic years.",
     image: MEDIA_ASSETS.chatePersonalMentoring,
-    ctaLabel: "Explore Jr. College Science",
+    ctaLabel: "Jr. College Science Details",
     ctaHref: "/academics#classes-11-12",
   },
 ];
 
 export const RESIDENTIAL_STORY = {
   eyebrow: "Residential Campus Experience",
-  title: "When the commute disappears, childhood gets its rhythm back.",
+  title: "A calm daily routine, built on campus.",
   description:
-    "Living on campus turns fragmented city days into a calm, balanced routine. Separate supervised boys and girls wings, quiet evening study halls, and a clean stainless-steel dining mess ensure every essential is cared for thoughtfully.",
-  ctaLabel: "Discover Residential Life",
+    "Living on campus replaces daily commutes with supervised hostels, quiet evening study halls, and freshly cooked vegetarian meals.",
+  ctaLabel: "Explore Campus Life",
   ctaHref: "/campus-life",
   highlights: [
     {
-      label: "Separate Boys & Girls Hostels",
-      detail: "Airy bunk dormitories with personal lockers and attentive 24/7 wardens.",
+      label: "Hostel Wings",
+      detail: "Separate boys and girls dormitories with 24/7 wardens.",
     },
     {
-      label: "Supervised Study Wings",
-      detail: "Quiet evening revision blocks where students focus without phone distractions.",
+      label: "Evening Study",
+      detail: "Quiet, supervised study halls free from smartphone distractions.",
     },
     {
-      label: "Hygienic Vegetarian Mess",
-      detail: "Freshly cooked, balanced daily meals shared together as a community.",
+      label: "Campus Dining",
+      detail: "Hygienic, freshly prepared vegetarian meals served daily.",
     },
   ],
   primaryImage: MEDIA_ASSETS.chateHostelRoom,
@@ -190,7 +222,7 @@ export const RESIDENTIAL_STORY = {
 export const LEARNERS_ACHIEVEMENT_SECTION = {
   title: "Learners' Achievement",
   statusText: "Under Development",
-  note: "Verified student achievements will be featured here soon.",
+  note: "Verified student achievements will be published here soon.",
 } as const;
 
 export interface StoryCarouselItem {
@@ -379,20 +411,20 @@ export const HOME_VIRTUAL_TOUR_BANNER = {
 
 export const HOME_ADMISSIONS_PREVIEW = {
   eyebrow: "Admissions Journey",
-  title: "Four calm steps from first question to campus day one.",
+  title: "Four simple steps to enrol.",
   description:
-    "No opaque hurdles—just a candid conversation about your child’s grade, board options, and readiness for residential life.",
+    "A clear, personal process from your first call to day one on campus.",
   cta: {
-    label: "Review Admissions Guide",
+    label: "Admissions Guide",
     href: "/admissions",
   },
 } as const;
 
 export const HOME_VISIT_CTA = {
   eyebrow: "Satara Deolai Parisar, Chhatrapati Sambhajinagar",
-  title: "Walk the corridors before you decide.",
+  title: "Visit the campus in person.",
   description:
-    "Meet our teachers, see the residential wings during an ordinary school day, and ask every question that matters to your family.",
-  ctaLabel: "Schedule a Campus Visit",
+    "Meet our faculty, tour the classrooms and hostels, and discuss your child’s academic plan.",
+  ctaLabel: "Book a Visit",
   ctaHref: "/contact#book-visit",
 } as const;

@@ -77,7 +77,7 @@ export default function ResultsPage() {
       <section
         id="board-results"
         aria-labelledby="student-success-heading"
-        className="bg-white py-16 sm:py-20"
+        className="bg-white py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -95,7 +95,7 @@ export default function ResultsPage() {
                 </div>
                 <h2
                   id="student-success-heading"
-                  className="mt-2.5 font-editorial text-3xl font-medium leading-[1.12] text-[#1C1B19]"
+                  className="mt-2.5 font-heading text-xl font-semibold uppercase leading-[1.22] tracking-[0.01em] text-[#B90016] sm:text-2xl"
                 >
                   Official examination tracks.
                 </h2>
@@ -118,10 +118,10 @@ export default function ResultsPage() {
                         <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#B90016] shadow-xs">
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </span>
-                        <span className="mt-3 font-editorial text-lg font-medium italic text-[#B90016]">
+                        <span className="mt-3 font-heading text-lg font-semibold text-[#B90016]">
                           {slot.placeholderValue}
                         </span>
-                        <span className="mt-1 font-heading text-sm font-bold text-[#1C1B19]">
+                        <span className="mt-1 font-heading text-sm font-semibold text-[#1C1B19]">
                           {slot.label}
                         </span>
                         <span className="mt-1.5 text-xs leading-snug text-[#5C5852]">
@@ -141,7 +141,7 @@ export default function ResultsPage() {
                       className="h-6 w-6 text-[#FCEBED]"
                       aria-hidden="true"
                     />
-                    <p className="mt-3 font-editorial text-xl font-medium leading-snug text-white">
+                    <p className="mt-3 font-heading text-lg font-semibold leading-snug text-white">
                       Verified student &amp; alumni voices will appear here upon
                       family consent.
                     </p>
@@ -221,7 +221,7 @@ export default function ResultsPage() {
       <section
         id="stories"
         aria-labelledby="community-stories-heading"
-        className="border-t border-[#E6E0D6] bg-[#F3EFE9] py-16 sm:py-20"
+        className="border-t border-[#E6E0D6] bg-[#F3EFE9] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -248,7 +248,7 @@ export default function ResultsPage() {
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-editorial text-2xl font-medium leading-snug text-[#1C1B19]">
+                    <h3 className="mt-4 font-heading text-xl font-semibold leading-snug text-[#1C1B19]">
                       {story.heading}
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-[#5C5852]">

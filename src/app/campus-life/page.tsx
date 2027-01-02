@@ -60,7 +60,7 @@ export default function CampusLifePage() {
       <section
         id="facilities"
         aria-labelledby="life-at-chate-heading"
-        className="bg-white py-16 sm:py-20"
+        className="bg-white py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -103,7 +103,7 @@ export default function CampusLifePage() {
       <section
         id="daily-rhythm"
         aria-labelledby="daily-rhythm-heading"
-        className="border-y border-[#E6E0D6] bg-[#F3EFE9] py-16 sm:py-20"
+        className="border-y border-[#E6E0D6] bg-[#F3EFE9] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -127,7 +127,7 @@ export default function CampusLifePage() {
                       <p className="mt-3 text-xs font-semibold text-[#5C5852]">
                         0{index + 1} · {slot.period}
                       </p>
-                      <h3 className="mt-1.5 font-heading text-base font-bold text-[#1C1B19]">
+                      <h3 className="mt-1.5 font-heading text-base font-semibold text-[#1C1B19]">
                         {slot.title}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-[#5C5852]">
@@ -146,7 +146,7 @@ export default function CampusLifePage() {
       <section
         id="gallery"
         aria-labelledby="campus-gallery-heading"
-        className="bg-[#FAF8F5] py-16 sm:py-20"
+        className="bg-[#FAF8F5] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>

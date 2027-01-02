@@ -53,7 +53,7 @@ export function CTAButton({
   ariaLabel,
 }: CTAButtonProps) {
   const classes = [
-    "group inline-flex items-center justify-center rounded-full font-semibold transition-[transform,box-shadow,background-color,border-color,color] duration-300 ease-out hover:scale-[1.03] hover:shadow-md active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B90016] disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap",
+    "group inline-flex items-center justify-center rounded-full font-heading font-semibold transition-[transform,box-shadow,background-color,border-color,color] duration-300 ease-out hover:scale-[1.03] hover:shadow-md active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B90016] disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     className,

@@ -64,7 +64,7 @@ export function CampusCard({
                 {indexLabel}
               </span>
             )}
-            <h3 className="mt-1 font-heading text-lg font-bold text-[#1C1B19]">
+            <h3 className="mt-1 font-heading text-lg font-semibold text-[#1C1B19]">
               {title}
             </h3>
             <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[#5C5852]">
@@ -140,7 +140,7 @@ export function CampusCard({
             )}
           </div>
 
-          <h3 className="mt-2 font-heading text-lg font-bold text-[#1C1B19]">
+          <h3 className="mt-2 font-heading text-lg font-semibold text-[#1C1B19]">
             {title}
           </h3>
 

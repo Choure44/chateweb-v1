@@ -85,7 +85,7 @@ export function CampusGallery({
                   setActiveCategory(category);
                   setLightboxIndex(null);
                 }}
-                className={`relative shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors sm:px-5 sm:py-2.5 ${
+                className={`relative shrink-0 whitespace-nowrap rounded-full border px-4 py-2 font-heading text-sm font-semibold transition-colors sm:px-5 sm:py-2.5 ${
                   isSelected
                     ? "border-[#B90016] bg-[#B90016] text-white"
                     : "border-[#E6E0D6] bg-white text-[#1C1B19] hover:border-[#B90016] hover:text-[#B90016]"
@@ -147,7 +147,7 @@ export function CampusGallery({
                   <span className="text-xs font-semibold text-[#5C5852]">
                     {item.category}
                   </span>
-                  <h3 className="mt-1 font-heading text-lg font-bold text-[#1C1B19]">
+                  <h3 className="mt-1 font-heading text-lg font-semibold text-[#1C1B19]">
                     {item.title}
                   </h3>
                   <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-[#5C5852]">
@@ -188,7 +188,7 @@ export function CampusGallery({
                     {activeItem.category} · {lightboxIndex + 1} /{" "}
                     {filteredItems.length}
                   </span>
-                  <h3 className="font-heading text-lg font-bold text-white">
+                  <h3 className="font-heading text-lg font-semibold text-white">
                     {activeItem.title}
                   </h3>
                 </div>

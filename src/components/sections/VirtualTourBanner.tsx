@@ -47,11 +47,11 @@ export function VirtualTourBanner({
           </span>
           <h2
             id="virtual-tour-banner-heading"
-            className="mt-3 font-editorial text-3xl font-medium leading-[1.12] tracking-[-0.015em] text-white sm:text-4xl lg:text-[2.6rem]"
+            className="mt-3 font-heading text-2xl font-semibold uppercase leading-[1.2] tracking-[0.01em] text-white sm:text-[1.85rem] lg:text-[2.25rem]"
           >
             {title}
           </h2>
-          <p className="mx-auto mt-3.5 max-w-2xl text-base leading-relaxed text-white/80">
+          <p className="mx-auto mt-3.5 max-w-2xl text-[15px] leading-[1.78] text-white/80 sm:text-base">
             {description}
           </p>
           <div className="mt-7 flex justify-center">

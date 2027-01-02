@@ -72,7 +72,7 @@ export default function AcademicsPage() {
       <section
         id="pathways"
         aria-labelledby="pathways-heading"
-        className="border-y border-[#E6E0D6] bg-[#FAF8F5] py-16 sm:py-20"
+        className="border-y border-[#E6E0D6] bg-[#FAF8F5] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -119,11 +119,11 @@ export default function AcademicsPage() {
       <section
         id="approach"
         aria-labelledby="approach-heading"
-        className="bg-white py-16 sm:py-20"
+        className="bg-white py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-6">
                 <SectionHeading
                   showRule
@@ -170,7 +170,7 @@ export default function AcademicsPage() {
                   key={pillar.title}
                   className="rounded-xl border border-[#E6E0D6] bg-[#FAF8F5] p-6"
                 >
-                  <h3 className="font-heading text-base font-bold text-[#1C1B19]">
+                  <h3 className="font-heading text-base font-semibold text-[#1C1B19]">
                     {pillar.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#5C5852]">
@@ -187,7 +187,7 @@ export default function AcademicsPage() {
       <section
         id="highlights"
         aria-labelledby="highlights-heading"
-        className="border-t border-[#E6E0D6] bg-[#F3EFE9] py-16 sm:py-20"
+        className="border-t border-[#E6E0D6] bg-[#F3EFE9] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -203,7 +203,7 @@ export default function AcademicsPage() {
                   </span>
                   <h2
                     id="highlights-heading"
-                    className="mt-2 font-editorial text-2xl font-medium leading-tight text-[#1C1B19] sm:text-3xl"
+                    className="mt-2 font-heading text-xl font-semibold uppercase leading-[1.22] tracking-[0.01em] text-[#B90016] sm:text-[1.55rem]"
                   >
                     {ACADEMIC_HIGHLIGHTS.title}
                   </h2>

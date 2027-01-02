@@ -92,11 +92,11 @@ export function ContactBanner({
               <SchoolBuildingLineArt compact />
             </div>
             <div>
-              <h2 className="font-editorial text-2xl font-medium leading-tight text-white sm:text-3xl">
+              <h2 className="font-heading text-xl font-semibold uppercase leading-[1.22] tracking-[0.01em] text-white sm:text-[1.75rem]">
                 {title}
               </h2>
               {description && (
-                <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-white/85">
+                <p className="mt-1.5 max-w-lg text-sm leading-[1.78] text-white/85">
                   {description}
                 </p>
               )}
@@ -123,43 +123,40 @@ export function ContactBanner({
     >
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid items-center gap-8 lg:grid-cols-12">
-          {/* Left architectural icon + message */}
-          <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center lg:col-span-5">
-            <SchoolBuildingLineArt />
-            <div>
-              <p className="text-sm font-semibold text-[#FCEBED]">{eyebrow}</p>
-              <h2
-                id="contact-banner-heading"
-                className="mt-1 font-editorial text-3xl font-medium leading-[1.12] text-white sm:text-4xl"
+          {/* Left message & primary CTA grouped together */}
+          <div className="lg:col-span-7">
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#FCEBED]">
+              {eyebrow}
+            </p>
+            <h2
+              id="contact-banner-heading"
+              className="mt-2 font-heading text-xl font-semibold uppercase leading-[1.22] tracking-[0.01em] text-white sm:text-[1.75rem]"
+            >
+              {title}
+            </h2>
+            <p className="mt-2.5 max-w-xl text-sm leading-[1.78] text-white/85 sm:text-[15px]">
+              {description}
+            </p>
+            <div className="mt-6">
+              <CTAButton
+                href={ctaHref}
+                variant="white"
+                size="md"
+                className="w-full sm:w-auto"
               >
-                {title}
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-white/85">
-                {description}
-              </p>
+                {ctaLabel}
+              </CTAButton>
             </div>
           </div>
 
-          {/* Center white CTA button */}
-          <div className="flex lg:col-span-3 lg:justify-center">
-            <CTAButton
-              href={ctaHref}
-              variant="white"
-              size="md"
-              className="w-full sm:w-auto"
-            >
-              {ctaLabel}
-            </CTAButton>
-          </div>
-
-          {/* Right direct school contact block */}
-          <div className="space-y-3 border-t border-white/20 pt-6 text-sm text-white lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
+          {/* Right direct school contact details */}
+          <div className="space-y-3 border-t border-white/20 pt-6 text-sm text-white lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
             <div className="flex items-start gap-2.5">
               <MapPin
                 className="mt-0.5 h-4 w-4 shrink-0 text-[#FCEBED]"
                 aria-hidden="true"
               />
-              <p className="text-xs leading-relaxed text-white">
+              <p className="text-sm leading-relaxed text-white">
                 {SITE_CONFIG.addressLines[0]}
                 <br />
                 {SITE_CONFIG.addressLines[1]}
@@ -171,14 +168,14 @@ export function ContactBanner({
                 className="h-4 w-4 shrink-0 text-[#FCEBED]"
                 aria-hidden="true"
               />
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-white">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-white">
                 <a
                   href={SITE_CONFIG.phones[0].href}
                   className="hover:underline underline-offset-4"
                 >
                   {SITE_CONFIG.phones[0].display}
                 </a>
-                <span className="text-white/80" aria-hidden="true">
+                <span className="text-white/70" aria-hidden="true">
                   |
                 </span>
                 <a
@@ -197,7 +194,7 @@ export function ContactBanner({
               />
               <a
                 href={SITE_CONFIG.email.href}
-                className="text-xs font-medium text-white hover:underline underline-offset-4"
+                className="text-sm font-medium text-white hover:underline underline-offset-4"
               >
                 {SITE_CONFIG.email.display}
               </a>

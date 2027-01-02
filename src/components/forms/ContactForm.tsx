@@ -101,7 +101,7 @@ export function ContactForm({
 
   return (
     <div className="rounded-xl border border-[#E6E0D6] bg-white p-6 shadow-xs sm:p-8">
-      <h3 className="font-editorial text-2xl font-medium text-[#1C1B19] sm:text-3xl">
+      <h3 className="font-heading text-2xl font-semibold text-[#1C1B19] sm:text-[1.75rem]">
         {title}
       </h3>
       {subtitle && (

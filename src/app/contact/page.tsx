@@ -41,7 +41,7 @@ export default function ContactPage() {
       <section
         id="book-visit"
         aria-labelledby="get-in-touch-heading"
-        className="bg-[#FAF8F5] py-16 sm:py-20"
+        className="bg-[#FAF8F5] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -60,11 +60,11 @@ export default function ContactPage() {
 
                 <h2
                   id="get-in-touch-heading"
-                  className="mt-3 font-editorial text-3xl font-medium leading-[1.12] text-[#1C1B19] sm:text-4xl"
+                  className="mt-3 font-heading text-2xl font-semibold uppercase leading-[1.22] tracking-[0.01em] text-[#B90016] sm:text-[1.75rem] lg:text-[2rem]"
                 >
                   Reach the campus office.
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#5C5852] sm:text-base">
+                <p className="mt-3 text-[15px] leading-[1.8] text-[#5C5852] sm:text-base">
                   Whether you are comparing Classes 5–12 boards or planning a
                   Saturday walkthrough with your child, our staff are ready to
                   help.
@@ -239,7 +239,7 @@ export default function ContactPage() {
                 <span className="text-xs font-semibold text-[#B90016]">
                   Since 1986
                 </span>
-                <h3 className="mt-1.5 font-heading text-base font-bold text-[#1C1B19]">
+                <h3 className="mt-1.5 font-heading text-base font-semibold text-[#1C1B19]">
                   Read Our Heritage &amp; Ethos
                 </h3>
                 <p className="mt-1 text-sm text-[#5C5852]">
@@ -262,7 +262,7 @@ export default function ContactPage() {
                   <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                   Preview Online
                 </span>
-                <h3 className="mt-1.5 font-heading text-base font-bold text-[#1C1B19]">
+                <h3 className="mt-1.5 font-heading text-base font-semibold text-[#1C1B19]">
                   Walk Through Campus Stops
                 </h3>
                 <p className="mt-1 text-sm text-[#5C5852]">
@@ -284,7 +284,7 @@ export default function ContactPage() {
                 <span className="text-xs font-semibold text-[#B90016]">
                   Classes 5 to 12
                 </span>
-                <h3 className="mt-1.5 font-heading text-base font-bold text-[#1C1B19]">
+                <h3 className="mt-1.5 font-heading text-base font-semibold text-[#1C1B19]">
                   Review the Admission Journey
                 </h3>
                 <p className="mt-1 text-sm text-[#5C5852]">

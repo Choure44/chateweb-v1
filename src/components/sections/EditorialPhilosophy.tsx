@@ -4,9 +4,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  GraduationCap,
+  Users,
+} from "lucide-react";
 import { CHATE_PHILOSOPHY } from "@/data/home";
 import { Reveal } from "@/components/ui/Reveal";
+
+const HERITAGE_ICONS = [BookOpen, GraduationCap, Users] as const;
 
 type AudienceKey = "parents" | "students";
 
@@ -56,6 +64,12 @@ export function EditorialPhilosophy() {
     setIsResetting(true);
     setTrackIndex(0);
   }, []);
+
+  const handleSelectAudience = (key: AudienceKey) => {
+    setAudience(key);
+    setIsResetting(false);
+    setTrackIndex(key === "parents" ? 0 : 1);
+  };
 
   useEffect(() => {
     const handleVisibilityChange = () => {
@@ -161,98 +175,111 @@ export function EditorialPhilosophy() {
   return (
     <section
       aria-labelledby="chate-philosophy-heading"
-      className="border-b border-[#E6E0D6] bg-[#FAF8F5] py-16 sm:py-20 lg:py-24"
+      className="border-b border-[#E6E0D6] bg-[#FAF8F5] py-14 sm:py-18 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Manifesto & Verified Heritage Strip */}
           <Reveal className="lg:col-span-5">
-            <div className="mb-3 flex items-center gap-2.5">
-              <span
-                className="h-0.5 w-7 rounded-full bg-[#B90016]"
-                aria-hidden="true"
-              />
-              <span className="text-sm font-semibold text-[#B90016]">
-                {CHATE_PHILOSOPHY.eyebrow}
-              </span>
-            </div>
+            <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#B90016]">
+              {CHATE_PHILOSOPHY.eyebrow}
+            </p>
 
             <h2
               id="chate-philosophy-heading"
-              className="font-heading text-2xl font-semibold leading-[1.2] tracking-[-0.02em] text-[#B90016] sm:text-3xl lg:text-[2.25rem]"
+              className="font-heading text-2xl font-semibold uppercase leading-[1.22] tracking-[0.01em] text-[#B90016] sm:text-[1.75rem] lg:text-[2rem]"
             >
               {CHATE_PHILOSOPHY.title}
             </h2>
 
-            <p className="mt-5 max-w-xl text-[15px] leading-[1.85] text-[#5C5852] sm:text-base">
+            <p className="mt-4 max-w-xl text-[15px] leading-[1.8] text-[#5C5852] sm:text-base">
               {CHATE_PHILOSOPHY.intro}
             </p>
 
             {/* Verified Institutional Heritage Facts */}
             <dl
               ref={setStatsNode}
-              className="mt-10 grid grid-cols-1 gap-5 border-t border-[#E6E0D6] pt-8 sm:grid-cols-3 lg:gap-4 xl:gap-6"
+              className="mt-8 grid grid-cols-1 divide-y divide-[#E6E0D6] border-t border-[#E6E0D6] pt-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
             >
-              {CHATE_PHILOSOPHY.heritageFacts.map((fact) => (
-                <div key={fact.figure}>
-                  <dt
-                    aria-label={fact.figure}
-                    className="whitespace-nowrap font-heading text-2xl font-semibold text-[#B90016] tabular-nums xl:text-[1.75rem]"
-                  >
-                    {countProgress >= 1
-                      ? fact.figure
-                      : formatHeritageCounter(fact.counter, countProgress)}
-                  </dt>
-                  <dd className="mt-1.5 text-xs leading-relaxed text-[#5C5852]">
-                    {fact.label}
-                  </dd>
-                </div>
-              ))}
+              {CHATE_PHILOSOPHY.heritageFacts.map((fact, index) => {
+                const Icon = HERITAGE_ICONS[index] ?? BookOpen;
+                const paddingClass =
+                  index === 0
+                    ? "pb-4 sm:pb-0 sm:pr-4 xl:pr-5"
+                    : index === 1
+                      ? "py-4 sm:py-0 sm:px-4 xl:px-5"
+                      : "pt-4 sm:pt-0 sm:pl-4 xl:pl-5";
+
+                return (
+                  <div key={fact.figure} className={paddingClass}>
+                    <span
+                      aria-hidden="true"
+                      className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F5E4E7] text-[#7A1D2B]"
+                    >
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
+                    </span>
+                    <dt
+                      aria-label={fact.figure}
+                      className="whitespace-nowrap font-heading text-2xl font-semibold text-[#B90016] tabular-nums lg:text-[1.4rem] xl:text-[1.65rem]"
+                    >
+                      {countProgress >= 1
+                        ? fact.figure
+                        : formatHeritageCounter(fact.counter, countProgress)}
+                    </dt>
+                    <dd className="mt-1.5 text-xs leading-relaxed text-[#5C5852]">
+                      {fact.label}
+                    </dd>
+                  </div>
+                );
+              })}
             </dl>
           </Reveal>
 
           {/* Right Dual-Audience Card + Compact 7-Second Automatic Image Slider */}
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="rounded-xl border border-[#E6E0D6] bg-white p-6 shadow-xs sm:p-7">
-              {/* Tab Header */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6E0D6] pb-3.5">
-                <span className="text-xs font-medium text-[#5C5852]">
-                  Choose your perspective
-                </span>
-
+            <div className="rounded-xl border border-[#E6E0D6] bg-white p-5 shadow-xs sm:p-6">
+              {/* Glassmorphism Equal-Width Segmented Pill Toggle */}
+              <div className="border-b border-[#E6E0D6]/80 pb-4">
                 <div
                   role="tablist"
-                  aria-label="Choose parent or student perspective"
-                  className="inline-flex gap-6"
+                  aria-label="Perspective switcher"
+                  className="relative grid w-full grid-cols-2 rounded-full border border-[#E6E0D6]/90 bg-[#FAF8F5]/85 p-1.5 shadow-[0_10px_28px_-14px_rgba(28,27,25,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-md"
                 >
+                  <motion.span
+                    aria-hidden="true"
+                    initial={false}
+                    animate={{ x: audience === "parents" ? "0%" : "100%" }}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { duration: 0.36, ease: [0.22, 1, 0.36, 1] }
+                    }
+                    className="pointer-events-none absolute inset-y-1.5 left-1.5 z-0 w-[calc(50%-0.375rem)] transform-gpu rounded-full bg-gradient-to-r from-[#8E0823] via-[#A60E2B] to-[#B51432] shadow-[0_8px_20px_-6px_rgba(142,8,35,0.52),inset_0_1px_0_rgba(255,255,255,0.22)] will-change-transform"
+                  />
                   {(["parents", "students"] as const).map((key) => {
                     const isSelected = audience === key;
+                    const TabIcon = key === "parents" ? Users : GraduationCap;
                     return (
                       <button
                         key={key}
                         type="button"
                         role="tab"
                         aria-selected={isSelected}
-                        onClick={() => setAudience(key)}
-                        className={`relative pb-2 text-sm font-medium transition-colors duration-200 ${
+                        onClick={() => handleSelectAudience(key)}
+                        className={`relative z-10 inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 font-heading text-sm transition-colors duration-250 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E0E2A] sm:px-5 sm:text-[15px] ${
                           isSelected
-                            ? "font-semibold text-[#B90016]"
-                            : "text-[#5C5852] hover:text-[#1C1B19]"
+                            ? "font-semibold text-white"
+                            : "font-medium text-[#221F26] hover:text-[#9E0E2A]"
                         }`}
                       >
-                        {CHATE_PHILOSOPHY.audiences[key].tabLabel}
-                        {isSelected && (
-                          <motion.span
-                            layoutId="philosophy-audience-underline"
-                            transition={{
-                              type: "spring",
-                              stiffness: 380,
-                              damping: 32,
-                            }}
-                            className="absolute inset-x-0 -bottom-[15px] h-[2.5px] rounded-full bg-[#B90016]"
-                            aria-hidden="true"
-                          />
-                        )}
+                        <TabIcon
+                          className={`h-4 w-4 shrink-0 ${
+                            isSelected ? "text-white" : "text-[#3F3B44]"
+                          }`}
+                          strokeWidth={1.9}
+                          aria-hidden="true"
+                        />
+                        <span>{CHATE_PHILOSOPHY.audiences[key].tabLabel}</span>
                       </button>
                     );
                   })}
@@ -285,45 +312,43 @@ export function EditorialPhilosophy() {
                   <div
                     aria-roledescription="carousel"
                     aria-label="Campus mentorship and student life photographs"
-                    className="overflow-hidden rounded-xl border border-[#E6E0D6] bg-[#FAF8F5] p-1.5 shadow-xs"
+                    className="relative overflow-hidden rounded-xl border border-[#E6E0D6] bg-[#F3EFE9]"
                   >
-                    <div className="relative overflow-hidden rounded-lg bg-[#F3EFE9]">
-                      <motion.div
-                        className="flex w-full transform-gpu will-change-transform"
-                        animate={{ x: `-${trackIndex * 100}%` }}
-                        transition={
-                          isResetting || prefersReducedMotion
-                            ? { duration: 0 }
-                            : { duration: SLIDE_DURATION_S, ease: EASE }
+                    <motion.div
+                      className="flex w-full transform-gpu will-change-transform"
+                      animate={{ x: `-${trackIndex * 100}%` }}
+                      transition={
+                        isResetting || prefersReducedMotion
+                          ? { duration: 0 }
+                          : { duration: SLIDE_DURATION_S, ease: EASE }
+                      }
+                      onAnimationComplete={() => {
+                        if (trackIndex === totalSlides) {
+                          snapBackToStart();
                         }
-                        onAnimationComplete={() => {
-                          if (trackIndex === totalSlides) {
-                            snapBackToStart();
-                          }
-                        }}
-                      >
-                        {slidesWithClone.map((slide, idx) => {
-                          const isClone = idx === totalSlides;
-                          return (
-                            <div
-                              key={isClone ? `${slide.id}-clone` : slide.id}
-                              aria-hidden={isClone || undefined}
-                              className="relative aspect-[4/3] w-full shrink-0"
-                            >
-                              <Image
-                                src={slide.image.src}
-                                alt={isClone ? "" : slide.image.alt}
-                                fill
-                                loading="eager"
-                                quality={90}
-                                sizes="(max-width: 640px) 320px, (max-width: 1024px) 280px, 260px"
-                                className={`object-cover ${slide.objectPosition}`}
-                              />
-                            </div>
-                          );
-                        })}
-                      </motion.div>
-                    </div>
+                      }}
+                    >
+                      {slidesWithClone.map((slide, idx) => {
+                        const isClone = idx === totalSlides;
+                        return (
+                          <div
+                            key={isClone ? `${slide.id}-clone` : slide.id}
+                            aria-hidden={isClone || undefined}
+                            className="relative aspect-[4/3] w-full shrink-0"
+                          >
+                            <Image
+                              src={slide.image.src}
+                              alt={isClone ? "" : slide.image.alt}
+                              fill
+                              loading="eager"
+                              quality={90}
+                              sizes="(max-width: 640px) 320px, (max-width: 1024px) 280px, 260px"
+                              className={`object-cover ${slide.objectPosition}`}
+                            />
+                          </div>
+                        );
+                      })}
+                    </motion.div>
                   </div>
                 </div>
               </div>
