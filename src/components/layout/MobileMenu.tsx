@@ -51,7 +51,7 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             aria-label="Close navigation menu"
-            className="fixed inset-0 bg-[#15171D]/45 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-[#1C1B19]/45 backdrop-blur-[1px]"
           />
 
           {/* Slide-in Drawer Panel */}
@@ -86,7 +86,7 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
                     className={`block rounded-xl px-3.5 py-2.5 text-sm font-semibold uppercase tracking-[0.06em] transition-colors ${
                       pathname === "/"
                         ? "bg-[#FCEBED] text-[#B90016]"
-                        : "text-[#15171D] hover:bg-[#F7F7F8]"
+                        : "text-[#1C1B19] hover:bg-[#FAF8F5]"
                     }`}
                   >
                     Home
@@ -109,7 +109,7 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
                           className={`flex-1 rounded-xl px-3.5 py-2.5 text-sm font-semibold uppercase tracking-[0.06em] transition-colors ${
                             isActive
                               ? "bg-[#FCEBED] text-[#B90016]"
-                              : "text-[#15171D] hover:bg-[#F7F7F8]"
+                              : "text-[#1C1B19] hover:bg-[#FAF8F5]"
                           }`}
                         >
                           {item.label}
@@ -123,7 +123,7 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
                             }
                             aria-expanded={isExpanded}
                             aria-label={`Toggle ${item.label} submenu`}
-                            className="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#525866] hover:bg-[#F7F7F8] hover:text-[#15171D]"
+                            className="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#5C5852] hover:bg-[#FAF8F5] hover:text-[#1C1B19]"
                           >
                             <ChevronDown
                               className={`h-4 w-4 transition-transform duration-200 ${
@@ -152,12 +152,12 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
                                 <Link
                                   href={child.href}
                                   onClick={onClose}
-                                  className="block rounded-lg px-2.5 py-2 text-sm text-[#3F4552] transition-colors hover:bg-[#FDF4F5] hover:text-[#B90016]"
+                                  className="block rounded-lg px-2.5 py-2 text-sm text-[#5C5852] transition-colors hover:bg-[#FCEBED]/60 hover:text-[#B90016]"
                                 >
-                                  <span className="block font-medium">
+                                  <span className="block font-medium text-[#1C1B19]">
                                     {child.label}
                                   </span>
-                                  <span className="mt-0.5 block text-xs text-[#6E7482]">
+                                  <span className="mt-0.5 block text-xs text-[#5C5852]">
                                     {child.description}
                                   </span>
                                 </Link>
@@ -177,7 +177,7 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
                     className={`block rounded-xl px-3.5 py-2.5 text-sm font-semibold uppercase tracking-[0.06em] transition-colors ${
                       pathname === "/virtual-tour"
                         ? "bg-[#FCEBED] text-[#B90016]"
-                        : "text-[#15171D] hover:bg-[#F7F7F8]"
+                        : "text-[#1C1B19] hover:bg-[#FAF8F5]"
                     }`}
                   >
                     Virtual Campus Tour
@@ -197,10 +197,10 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
                 Book a Visit
               </CTAButton>
 
-              <div className="flex flex-col gap-1.5 pt-1 text-xs text-[#525866]">
+              <div className="flex flex-col gap-1.5 pt-1 text-xs text-[#5C5852]">
                 <a
                   href={SITE_CONFIG.phones[0].href}
-                  className="inline-flex items-center gap-2 font-medium text-[#15171D] hover:text-[#B90016]"
+                  className="inline-flex items-center gap-2 font-medium text-[#1C1B19] hover:text-[#B90016]"
                 >
                   <Phone
                     className="h-3.5 w-3.5 text-[#B90016]"
@@ -210,7 +210,7 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
                 </a>
                 <a
                   href={SITE_CONFIG.email.href}
-                  className="inline-flex items-center gap-2 font-medium text-[#15171D] hover:text-[#B90016]"
+                  className="inline-flex items-center gap-2 font-medium text-[#1C1B19] hover:text-[#B90016]"
                 >
                   <Mail
                     className="h-3.5 w-3.5 text-[#B90016]"

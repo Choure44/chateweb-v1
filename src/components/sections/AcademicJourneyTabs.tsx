@@ -2,10 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  ArrowRight,
   Atom,
   BookOpen,
   Building2,
@@ -23,6 +21,7 @@ import {
   type AcademicFeatureIconKey,
   type AcademicTabIconKey,
 } from "@/data/home";
+import { CTAButton } from "@/components/ui/CTAButton";
 import { Reveal } from "@/components/ui/Reveal";
 
 interface AcademicJourneyTabsProps {
@@ -178,13 +177,13 @@ export function AcademicJourneyTabs({
           {showHeader ? (
             <div className="mx-auto mb-8 max-w-2xl text-center">
               {eyebrow && (
-                <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#9E0E2A]">
+                <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#B90016]">
                   {eyebrow}
                 </p>
               )}
               <h2
                 id="academic-journey-heading"
-                className="font-heading text-2xl font-semibold uppercase leading-[1.22] tracking-[0.01em] text-[#9E0E2A] sm:text-[1.75rem] lg:text-[2rem]"
+                className="font-heading text-2xl font-semibold uppercase leading-[1.22] tracking-[0.01em] text-[#B90016] sm:text-[1.75rem] lg:text-[2rem]"
               >
                 {title}
               </h2>
@@ -219,7 +218,7 @@ export function AcademicJourneyTabs({
                     bottom: indicator.bottom,
                   }}
                   transition={indicatorTransition}
-                  className="pointer-events-none absolute z-0 transform-gpu rounded-xl bg-gradient-to-r from-[#8E0823] via-[#A60E2B] to-[#B51432] shadow-[0_8px_20px_-6px_rgba(142,8,35,0.52),inset_0_1px_0_rgba(255,255,255,0.22)] will-change-[left,right,top,bottom] sm:rounded-full"
+                  className="pointer-events-none absolute z-0 transform-gpu rounded-xl bg-gradient-to-r from-[#8E0012] to-[#B90016] shadow-[0_8px_20px_-6px_rgba(185,0,22,0.42),inset_0_1px_0_rgba(255,255,255,0.22)] will-change-[left,right,top,bottom] sm:rounded-full"
                 />
               )}
 
@@ -246,21 +245,21 @@ export function AcademicJourneyTabs({
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => handleSelectTab(stage.id, idx)}
-                      className={`relative z-10 inline-flex w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5 font-heading text-sm transition-colors duration-250 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E0E2A] sm:w-auto sm:rounded-full sm:px-6 sm:py-2.5 sm:text-[15px] ${
+                      className={`relative z-10 inline-flex w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5 font-heading text-sm transition-colors duration-250 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B90016] sm:w-auto sm:rounded-full sm:px-6 sm:py-2.5 sm:text-[15px] ${
                         isSelected
                           ? "font-semibold text-white"
-                          : "font-medium text-[#221F26] hover:text-[#9E0E2A]"
+                          : "font-medium text-[#1C1B19] hover:text-[#B90016]"
                       }`}
                     >
                       {!indicator && isSelected && (
                         <span
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 z-0 rounded-xl bg-gradient-to-r from-[#8E0823] via-[#A60E2B] to-[#B51432] shadow-[0_8px_20px_-6px_rgba(142,8,35,0.52)] sm:rounded-full"
+                          className="pointer-events-none absolute inset-0 z-0 rounded-xl bg-gradient-to-r from-[#8E0012] to-[#B90016] shadow-[0_8px_20px_-6px_rgba(185,0,22,0.42)] sm:rounded-full"
                         />
                       )}
                       <TabIcon
                         className={`relative z-10 h-4 w-4 shrink-0 ${
-                          isSelected ? "text-white" : "text-[#3F3B44]"
+                          isSelected ? "text-white" : "text-[#5C5852]"
                         }`}
                         strokeWidth={1.9}
                         aria-hidden="true"
@@ -288,12 +287,12 @@ export function AcademicJourneyTabs({
             {/* Subtle outer curved accent line on the left */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-1 top-1/2 hidden h-[68%] w-16 -translate-y-1/2 -rotate-[8deg] rounded-l-[40px] border-l-[1.5px] border-[#9E0E2A]/45 sm:block"
+              className="pointer-events-none absolute -left-1 top-1/2 hidden h-[68%] w-16 -translate-y-1/2 -rotate-[8deg] rounded-l-[40px] border-l-[1.5px] border-[#B90016]/40 sm:block"
             />
-            {/* Deep burgundy offset background frame */}
+            {/* Deep Chate red offset background frame */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -rotate-[2.2deg] rounded-[30px] bg-gradient-to-br from-[#A60E2B] via-[#8E0823] to-[#6D0419] shadow-[0_18px_36px_-16px_rgba(110,8,28,0.45)]"
+              className="pointer-events-none absolute inset-0 -rotate-[2.2deg] rounded-[30px] bg-gradient-to-br from-[#B90016] to-[#8E0012] shadow-[0_18px_36px_-16px_rgba(142,0,18,0.4)]"
             />
 
             {/* Foreground photo with crisp white rounded border */}
@@ -319,9 +318,9 @@ export function AcademicJourneyTabs({
             </div>
           </div>
 
-          {/* Right Premium Ivory-White Information Card */}
+          {/* Right Information Card */}
           <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-[26px] border border-[#E6E0D6] bg-[#FAF8F5] p-6 shadow-[0_14px_34px_-22px_rgba(28,27,25,0.16)] sm:p-8 lg:p-10">
+            <div className="relative overflow-hidden rounded-2xl border border-[#E6E0D6] bg-[#FAF8F5] p-6 shadow-[0_14px_34px_-22px_rgba(28,27,25,0.16)] sm:p-8 lg:p-10">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={currentTab.id}
@@ -333,26 +332,26 @@ export function AcademicJourneyTabs({
                 >
                   {/* Eyebrow + fine horizontal rule */}
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#9E0E2A]">
+                    <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#B90016]">
                       {currentTab.grades}
                     </span>
                     <span
                       aria-hidden="true"
-                      className="h-[1.5px] w-14 rounded-full bg-[#9E0E2A]/65"
+                      className="h-[1.5px] w-14 rounded-full bg-[#B90016]/65"
                     />
                   </div>
 
-                  {/* Two-line main heading with burgundy accent phrase */}
-                  <h3 className="mt-3.5 font-heading text-xl font-bold uppercase leading-[1.2] tracking-[0.01em] text-[#1B1822] sm:text-[1.65rem] lg:text-[1.85rem]">
+                  {/* Two-line main heading with Chate red accent phrase */}
+                  <h3 className="mt-3.5 font-heading text-xl font-semibold uppercase leading-[1.22] tracking-[0.01em] text-[#1C1B19] sm:text-[1.65rem] lg:text-[1.85rem]">
                     {currentTab.headlineLead}
                     <br />
-                    <span className="text-[#9E0E2A]">
+                    <span className="text-[#B90016]">
                       {currentTab.headlineAccent}
                     </span>
                   </h3>
 
                   {/* Supporting description */}
-                  <p className="mt-3.5 max-w-lg text-sm leading-[1.72] text-[#44404A] sm:text-[15px]">
+                  <p className="mt-3.5 max-w-lg text-sm leading-[1.75] text-[#5C5852] sm:text-[15px]">
                     {currentTab.summary}
                   </p>
 
@@ -362,7 +361,7 @@ export function AcademicJourneyTabs({
                     className="my-6 h-px w-full bg-[#E6E0D6]"
                   />
 
-                  {/* Three feature rows with circular blush-burgundy icon backgrounds */}
+                  {/* Three feature rows with circular blush-red icon backgrounds */}
                   <ul className="space-y-3.5">
                     {currentTab.highlights.map((item, idx) => {
                       const iconKey = currentTab.highlightIcons[idx] ?? "book-open";
@@ -370,11 +369,11 @@ export function AcademicJourneyTabs({
                       return (
                         <li
                           key={item}
-                          className="flex items-center gap-3.5 text-sm font-medium text-[#2A2630] sm:text-[15px]"
+                          className="flex items-center gap-3.5 text-sm font-medium text-[#1C1B19] sm:text-[15px]"
                         >
                           <span
                             aria-hidden="true"
-                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5DFE3] text-[#9E0E2A]"
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FCEBED] text-[#B90016]"
                           >
                             <FeatureIcon className="h-[18px] w-[18px]" strokeWidth={1.9} />
                           </span>
@@ -384,20 +383,14 @@ export function AcademicJourneyTabs({
                     })}
                   </ul>
 
-                  {/* Premium burgundy CTA button with right circular arrow badge */}
+                  {/* Shared Chate primary CTA button */}
                   <div className="mt-7">
-                    <Link
+                    <CTAButton
                       href={currentTab.ctaHref}
-                      className="group inline-flex w-full items-center justify-between gap-4 rounded-full bg-gradient-to-r from-[#8E0823] via-[#A60E2B] to-[#B51432] py-2 pl-6 pr-2 font-heading text-sm font-semibold text-white shadow-[0_12px_24px_-10px_rgba(142,8,35,0.55)] transition-[transform,box-shadow,filter] duration-200 hover:brightness-105 hover:shadow-[0_16px_28px_-10px_rgba(142,8,35,0.65)] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E0E2A] sm:w-auto sm:justify-start sm:text-[15px]"
+                      className="w-full sm:w-auto"
                     >
-                      <span>{currentTab.ctaLabel}</span>
-                      <span
-                        aria-hidden="true"
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/18 transition-transform duration-200 group-hover:translate-x-0.5"
-                      >
-                        <ArrowRight className="h-4 w-4 text-white" strokeWidth={2.2} />
-                      </span>
-                    </Link>
+                      {currentTab.ctaLabel}
+                    </CTAButton>
                   </div>
                 </motion.div>
               </AnimatePresence>

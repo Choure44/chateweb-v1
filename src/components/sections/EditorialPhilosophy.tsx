@@ -214,7 +214,7 @@ export function EditorialPhilosophy() {
                   <div key={fact.figure} className={paddingClass}>
                     <span
                       aria-hidden="true"
-                      className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F5E4E7] text-[#7A1D2B]"
+                      className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FCEBED] text-[#B90016]"
                     >
                       <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
                     </span>
@@ -254,7 +254,7 @@ export function EditorialPhilosophy() {
                         ? { duration: 0 }
                         : { duration: 0.36, ease: [0.22, 1, 0.36, 1] }
                     }
-                    className="pointer-events-none absolute inset-y-1.5 left-1.5 z-0 w-[calc(50%-0.375rem)] transform-gpu rounded-full bg-gradient-to-r from-[#8E0823] via-[#A60E2B] to-[#B51432] shadow-[0_8px_20px_-6px_rgba(142,8,35,0.52),inset_0_1px_0_rgba(255,255,255,0.22)] will-change-transform"
+                    className="pointer-events-none absolute inset-y-1.5 left-1.5 z-0 w-[calc(50%-0.375rem)] transform-gpu rounded-full bg-gradient-to-r from-[#8E0012] to-[#B90016] shadow-[0_8px_20px_-6px_rgba(185,0,22,0.42),inset_0_1px_0_rgba(255,255,255,0.22)] will-change-transform"
                   />
                   {(["parents", "students"] as const).map((key) => {
                     const isSelected = audience === key;
@@ -266,15 +266,15 @@ export function EditorialPhilosophy() {
                         role="tab"
                         aria-selected={isSelected}
                         onClick={() => handleSelectAudience(key)}
-                        className={`relative z-10 inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 font-heading text-sm transition-colors duration-250 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E0E2A] sm:px-5 sm:text-[15px] ${
+                        className={`relative z-10 inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 font-heading text-sm transition-colors duration-250 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B90016] sm:px-5 sm:text-[15px] ${
                           isSelected
                             ? "font-semibold text-white"
-                            : "font-medium text-[#221F26] hover:text-[#9E0E2A]"
+                            : "font-medium text-[#1C1B19] hover:text-[#B90016]"
                         }`}
                       >
                         <TabIcon
                           className={`h-4 w-4 shrink-0 ${
-                            isSelected ? "text-white" : "text-[#3F3B44]"
+                            isSelected ? "text-white" : "text-[#5C5852]"
                           }`}
                           strokeWidth={1.9}
                           aria-hidden="true"

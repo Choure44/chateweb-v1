@@ -17,7 +17,7 @@
   --color-ink-muted: #5c5852;
   --color-border-subtle: #e6e0d6;
 
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-heading: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-editorial: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
@@ -34,7 +34,7 @@
   }
 
   body {
-    line-height: 1.75;
+    line-height: 1.72;
     letter-spacing: 0.004em;
   }
 
@@ -49,7 +49,7 @@
   }
 
   p {
-    line-height: 1.78;
+    line-height: 1.75;
   }
 
   :focus-visible {
@@ -96,7 +96,7 @@ article[id] {
 }
 
 .residential-dot-pattern {
-  background-color: #f3f0e9;
+  background-color: #f3efe9;
   background-image: radial-gradient(#d9d0c1 1.15px, transparent 1.15px);
   background-size: 22px 22px;
 }

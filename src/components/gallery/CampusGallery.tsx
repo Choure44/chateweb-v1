@@ -135,7 +135,7 @@ export function CampusGallery({
                   />
 
                   <span
-                    className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#15171D]/70 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                    className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1C1B19]/70 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                     aria-hidden="true"
                   >
                     <Expand className="h-3.5 w-3.5" />
@@ -217,7 +217,7 @@ export function CampusGallery({
                       type="button"
                       onClick={showPrev}
                       aria-label="Previous photograph"
-                      className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#15171D]/80 text-white transition-colors hover:bg-[#B90016]"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#1C1B19]/80 text-white transition-colors hover:bg-[#B90016]"
                     >
                       <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                     </button>
@@ -225,7 +225,7 @@ export function CampusGallery({
                       type="button"
                       onClick={showNext}
                       aria-label="Next photograph"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#15171D]/80 text-white transition-colors hover:bg-[#B90016]"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#1C1B19]/80 text-white transition-colors hover:bg-[#B90016]"
                     >
                       <ChevronRight className="h-5 w-5" aria-hidden="true" />
                     </button>

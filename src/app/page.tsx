@@ -40,12 +40,12 @@ export default function HomePage() {
             <Reveal className="lg:col-span-5">
               <h2
                 id="residential-story-heading"
-                className="font-heading text-2xl font-bold leading-[1.25] tracking-[-0.015em] text-[#B80017] sm:text-[1.625rem]"
+                className="font-heading text-2xl font-semibold uppercase leading-[1.22] tracking-[0.01em] text-[#B90016] sm:text-[1.75rem] lg:text-[2rem]"
               >
                 {RESIDENTIAL_STORY.eyebrow}
               </h2>
 
-              <p className="mt-4 text-[15px] leading-[1.78] text-[#4A4640] sm:text-base">
+              <p className="mt-4 text-[15px] leading-[1.75] text-[#5C5852] sm:text-base">
                 {RESIDENTIAL_STORY.description}
               </p>
 
@@ -55,19 +55,19 @@ export default function HomePage() {
                   return (
                     <div
                       key={item.label}
-                      className="flex items-center gap-4 rounded-2xl border border-[#ECE7DE] bg-white px-4 py-3.5 shadow-[0_6px_18px_-12px_rgba(28,27,25,0.14)]"
+                      className="flex items-center gap-4 rounded-2xl border border-[#E6E0D6] bg-white px-4 py-3.5 shadow-[0_6px_18px_-12px_rgba(28,27,25,0.14)]"
                     >
                       <span
                         aria-hidden="true"
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FCEBED] text-[#B80017]"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FCEBED] text-[#B90016]"
                       >
                         <Icon className="h-5 w-5" strokeWidth={1.9} />
                       </span>
                       <div className="min-w-0">
-                        <dt className="font-heading text-sm font-bold text-[#1C1B19]">
+                        <dt className="font-heading text-sm font-semibold text-[#1C1B19]">
                           {item.label}
                         </dt>
-                        <dd className="mt-0.5 text-sm leading-snug text-[#5C5852]">
+                        <dd className="mt-0.5 text-sm leading-[1.7] text-[#5C5852]">
                           {item.detail}
                         </dd>
                       </div>
@@ -92,7 +92,7 @@ export default function HomePage() {
                 <div className="relative sm:col-span-2">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -right-3.5 -top-3.5 h-[58%] w-[46%] rounded-[24px] bg-[#B80017] sm:-right-4 sm:-top-4"
+                    className="pointer-events-none absolute -right-3.5 -top-3.5 h-[58%] w-[46%] rounded-[24px] bg-[#B90016] sm:-right-4 sm:-top-4"
                   />
                   <div className="relative aspect-[16/10] overflow-hidden rounded-tl-[96px] rounded-tr-[20px] rounded-br-[20px] rounded-bl-[20px] border-[6px] border-white bg-white shadow-[0_18px_40px_-20px_rgba(28,27,25,0.28)] sm:rounded-tl-[130px]">
                     <Image

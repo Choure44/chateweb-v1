@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Plus_Jakarta_Sans, Poppins } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { SITE_CONFIG } from "@/data/site";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { TopBar } from "@/components/layout/TopBar";
@@ -13,13 +13,6 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-poppins",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -66,7 +59,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${plusJakartaSans.variable}`}>
+    <html lang="en" className={poppins.variable}>
       <body className="flex min-h-screen flex-col bg-white font-sans text-[#1C1B19] antialiased">
         <MotionProvider>
           <a

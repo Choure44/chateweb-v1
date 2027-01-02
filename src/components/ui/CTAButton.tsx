@@ -24,11 +24,11 @@ const VARIANT_CLASSES: Record<CTAButtonVariant, string> = {
   primary:
     "bg-[#B90016] text-white border border-[#B90016] hover:bg-[#8E0012] hover:border-[#8E0012] shadow-xs",
   secondary:
-    "bg-white text-[#15171D] border border-[#CFD3DC] hover:border-[#B90016] hover:text-[#B90016] hover:bg-[#FDF4F5]",
+    "bg-white text-[#1C1B19] border border-[#E6E0D6] hover:border-[#B90016] hover:text-[#B90016] hover:bg-[#FCEBED]/60",
   "outline-red":
     "bg-white text-[#B90016] border border-[#B90016] hover:bg-[#FCEBED]",
   white:
-    "bg-white text-[#15171D] border border-white hover:bg-[#FCEBED] hover:text-[#B90016] shadow-xs",
+    "bg-white text-[#1C1B19] border border-white hover:bg-[#FCEBED] hover:text-[#B90016] shadow-xs",
 };
 
 // Consolidated shared button metrics so primary/secondary CTAs share one cohesive system

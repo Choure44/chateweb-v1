@@ -133,7 +133,7 @@ export function VirtualTourViewer() {
 
                 {/* Top Viewer Status Pill (hidden on small screens to avoid crowding image) */}
                 <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2 sm:left-4 sm:right-4 sm:top-4">
-                  <span className="hidden items-center gap-2 rounded-full border border-white/15 bg-[#15171D]/85 px-3 py-1 text-xs font-semibold text-white backdrop-blur-xs sm:inline-flex">
+                  <span className="hidden items-center gap-2 rounded-full border border-white/15 bg-[#1C1B19]/85 px-3 py-1 text-xs font-semibold text-white backdrop-blur-xs sm:inline-flex">
                     <Compass
                       className="h-3.5 w-3.5 text-[#FCEBED]"
                       aria-hidden="true"
@@ -148,7 +148,7 @@ export function VirtualTourViewer() {
                       aria-label={
                         isZoomed ? "Reset view zoom" : "Zoom in on view"
                       }
-                      className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#15171D]/80 text-white transition-colors hover:bg-[#B90016]"
+                      className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#1C1B19]/80 text-white transition-colors hover:bg-[#B90016]"
                     >
                       {isZoomed ? (
                         <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -175,7 +175,7 @@ export function VirtualTourViewer() {
                       type="button"
                       onClick={goPrev}
                       aria-label="Previous campus location"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#15171D]/85 text-white transition-colors hover:border-[#B90016] hover:bg-[#B90016] sm:h-10 sm:w-10"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#1C1B19]/85 text-white transition-colors hover:border-[#B90016] hover:bg-[#B90016] sm:h-10 sm:w-10"
                     >
                       <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                     </button>
@@ -183,7 +183,7 @@ export function VirtualTourViewer() {
                       type="button"
                       onClick={goNext}
                       aria-label="Next campus location"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#15171D]/85 text-white transition-colors hover:border-[#B90016] hover:bg-[#B90016] sm:h-10 sm:w-10"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#1C1B19]/85 text-white transition-colors hover:border-[#B90016] hover:bg-[#B90016] sm:h-10 sm:w-10"
                     >
                       <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                     </button>

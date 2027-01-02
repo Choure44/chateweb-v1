@@ -153,7 +153,7 @@ export function ContactForm({
           <div>
             <label
               htmlFor={`${mode}-name`}
-              className="block text-xs font-semibold text-[#15171D] sm:text-sm"
+              className="block text-xs font-semibold text-[#1C1B19] sm:text-sm"
             >
               {mode === "admissions" ? "Parent / Guardian Name" : "Your Name"}{" "}
               <span className="text-[#B90016]" aria-hidden="true">
@@ -172,7 +172,7 @@ export function ContactForm({
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? `${mode}-name-error` : undefined}
               className={`${inputBaseClass} ${
-                errors.name ? "border-[#B90016] bg-[#FDF4F5]" : "border-[#D5D8DF]"
+                errors.name ? "border-[#B90016] bg-[#FCEBED]/60" : "border-[#E6E0D6]"
               }`}
             />
             {errors.name && (
@@ -191,7 +191,7 @@ export function ContactForm({
           <div>
             <label
               htmlFor={`${mode}-phone`}
-              className="block text-xs font-semibold text-[#15171D] sm:text-sm"
+              className="block text-xs font-semibold text-[#1C1B19] sm:text-sm"
             >
               Phone Number{" "}
               <span className="text-[#B90016]" aria-hidden="true">
@@ -210,7 +210,7 @@ export function ContactForm({
               aria-invalid={Boolean(errors.phone)}
               aria-describedby={errors.phone ? `${mode}-phone-error` : undefined}
               className={`${inputBaseClass} ${
-                errors.phone ? "border-[#B90016] bg-[#FDF4F5]" : "border-[#D5D8DF]"
+                errors.phone ? "border-[#B90016] bg-[#FCEBED]/60" : "border-[#E6E0D6]"
               }`}
             />
             {errors.phone && (
@@ -249,7 +249,7 @@ export function ContactForm({
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? `${mode}-email-error` : undefined}
             className={`${inputBaseClass} ${
-              errors.email ? "border-[#B90016] bg-[#FDF4F5]" : "border-[#D5D8DF]"
+              errors.email ? "border-[#B90016] bg-[#FCEBED]/60" : "border-[#E6E0D6]"
             }`}
           />
           {errors.email && (
@@ -270,7 +270,7 @@ export function ContactForm({
             <div>
               <label
                 htmlFor="admissions-class"
-                className="block text-xs font-semibold text-[#15171D] sm:text-sm"
+                className="block text-xs font-semibold text-[#1C1B19] sm:text-sm"
               >
                 Class Seeking Admission{" "}
                 <span className="text-[#B90016]" aria-hidden="true">
@@ -288,8 +288,8 @@ export function ContactForm({
                 }
                 className={`${inputBaseClass} ${
                   errors.studentClass
-                    ? "border-[#B90016] bg-[#FDF4F5]"
-                    : "border-[#D5D8DF]"
+                    ? "border-[#B90016] bg-[#FCEBED]/60"
+                    : "border-[#E6E0D6]"
                 }`}
               >
                 <option value="">Select class (5 to 12)</option>
@@ -318,7 +318,7 @@ export function ContactForm({
             <div>
               <label
                 htmlFor="admissions-boarding"
-                className="block text-xs font-semibold text-[#15171D] sm:text-sm"
+                className="block text-xs font-semibold text-[#1C1B19] sm:text-sm"
               >
                 Residential Preference
               </label>
@@ -327,7 +327,7 @@ export function ContactForm({
                 name="boardingOption"
                 value={values.boardingOption}
                 onChange={(e) => handleChange("boardingOption", e.target.value)}
-                className={`${inputBaseClass} border-[#D5D8DF]`}
+                className={`${inputBaseClass} border-[#E6E0D6]`}
               >
                 <option value="Residential Hostel">
                   Residential Hostel (Boys / Girls)
@@ -345,7 +345,7 @@ export function ContactForm({
           <div>
             <label
               htmlFor="contact-enquiry-type"
-              className="block text-xs font-semibold text-[#15171D] sm:text-sm"
+              className="block text-xs font-semibold text-[#1C1B19] sm:text-sm"
             >
               Enquiry Subject
             </label>
@@ -354,7 +354,7 @@ export function ContactForm({
               name="enquiryType"
               value={values.enquiryType}
               onChange={(e) => handleChange("enquiryType", e.target.value)}
-              className={`${inputBaseClass} border-[#D5D8DF]`}
+              className={`${inputBaseClass} border-[#E6E0D6]`}
             >
               <option value="Campus Visit">Book a Campus Visit</option>
               <option value="Admissions Enquiry">Admissions Enquiry (Classes 5–12)</option>
@@ -393,8 +393,8 @@ export function ContactForm({
             aria-describedby={errors.message ? `${mode}-message-error` : undefined}
             className={`${inputBaseClass} resize-y ${
               errors.message
-                ? "border-[#B90016] bg-[#FDF4F5]"
-                : "border-[#D5D8DF]"
+                ? "border-[#B90016] bg-[#FCEBED]/60"
+                : "border-[#E6E0D6]"
             }`}
           />
           {errors.message && (
